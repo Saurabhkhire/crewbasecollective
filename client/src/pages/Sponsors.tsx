@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Loader2, Play } from "lucide-react";
 import { SponsorDisplay } from "@/components/SponsorDisplay";
 import { loadData } from "@/lib/api";
 import { PARTNER_TYPE_LABELS } from "@/lib/utils";
@@ -87,6 +88,9 @@ export default function SponsorsPage() {
       <p className="section-subtitle">
         Organizations that have sponsored and partnered on live Crewbase Collective events.
       </p>
+      <Link to="/packages" className="btn-primary mt-6">
+        <Play size={16} /> See sponsor packages
+      </Link>
 
       {!loaded ? (
         <div className="mt-12 flex justify-center">

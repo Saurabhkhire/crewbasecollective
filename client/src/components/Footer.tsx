@@ -16,6 +16,7 @@ type CommunityLinks = {
 const exploreLinks = [
   { href: "/events", label: "Events" },
   { href: "/sponsors", label: "Sponsors & Partners" },
+  { href: "/packages", label: "Sponsor Packages" },
   { href: "/people", label: "Community" },
   { href: "/get-involved", label: "Get Involved" },
 ];

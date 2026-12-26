@@ -64,6 +64,16 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | PUT | `/companies` | `{ id, ...fields }` |
 | DELETE | `/companies` | `{ id }` — removes from `companies.json` only; event sponsor/partner rows pointing at it are **not** cleaned up |
 
+### Sponsor packages
+| Method | Path | Body |
+|--------|------|------|
+| GET | `/sponsor-packages` | → all packages, drafts included |
+| POST | `/sponsor-packages` | `{ title, tagline?, eventId?, isPublished, tiers[] }` (`eventId: null` = generic) |
+| PUT | `/sponsor-packages/:id` | same body; replaces the whole package, keeps its slug |
+| DELETE | `/sponsor-packages/:id` | — |
+
+`tiers[]`: `{ id, name, amount, prizeAmount, benefits: [{ id, title, detail? }] }`. Whole dollars, `prizeAmount` ≤ `amount`. `400 { error }` holds one readable message.
+
 ### People
 | Method | Path | Body |
 |--------|------|------|

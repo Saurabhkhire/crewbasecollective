@@ -1,7 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-// Separate /aim-hack-visual hackathon site (docs/AIM_HACK_VISUAL.md). To remove it, delete this line and the plugin below.
-import { aimHackVisual } from "./aim-hack-visual.vite";
 import path from "node:path";
 import {
   existsSync,
@@ -32,6 +30,7 @@ function spaFallbacks(): Plugin {
         "people",
         "get-involved",
         "join",
+        "packages",
       ];
       for (const route of staticRoutes) {
         write(`${route}.html`);
@@ -53,8 +52,21 @@ function spaFallbacks(): Plugin {
         }
       }
 
+      let packageCount = 0;
+      const packagesPath = path.join(dest, "data", "sponsor-packages.json");
+      if (existsSync(packagesPath)) {
+        const raw = JSON.parse(readFileSync(packagesPath, "utf8")) as {
+          packages?: { slug: string }[];
+        };
+        for (const { slug } of raw.packages ?? []) {
+          write(path.join("packages", `${slug}.html`));
+          write(path.join("packages", slug, "index.html"));
+          packageCount += 1;
+        }
+      }
+
       console.log(
-        `SPA fallbacks: ${staticRoutes.length} pages + ${eventCount} events`
+        `SPA fallbacks: ${staticRoutes.length} pages + ${eventCount} events + ${packageCount} sponsor decks`
       );
     },
   };
@@ -64,7 +76,6 @@ export default defineConfig({
   plugins: [
     react(),
     spaFallbacks(),
-    aimHackVisual(__dirname), // separate /aim-hack-visual site; remove with the import above
   ],
   resolve: {
     alias: {

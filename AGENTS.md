@@ -90,11 +90,9 @@ Config: copy `server/.env.example` → `server/.env` (Supabase + SMTP; all optio
 
 ---
 
-## 5b. Separate project in this repo: `/aim-hack-visual` (ignore it for main-app work)
+## 5b. `aim-hack-visual.html` (archived hackathon site)
 
-The "AI Multiplayer Hackathon" site at crewbasecollective.com/aim-hack-visual is a **separate, standalone project** that only shares this repo and the Vercel deployment. It is not part of the Crewbase Collective app.
-- **When working on the main app** (client/src, cms, server, data, routes, URLs, nav, styles): do **not** read, edit, refactor or account for these paths: `client/public/aim-hack-visual/`, `client/api/aim-hack-chat.ts`, `client/aim-hack-visual.vite.ts`, `client/.env.aim-hack.example`, `docs/AIM_HACK_VISUAL.md`, and the two marked lines in `client/vite.config.ts`.
-- **When working on the hackathon site**: stay inside those paths. Full file list, keys and a removal checklist: [docs/AIM_HACK_VISUAL.md](docs/AIM_HACK_VISUAL.md).
+The old "AI Multiplayer Hackathon" site, packed into one file at the repo root. Double-click to open it; it needs no server and is **not deployed**. It shares nothing with the app, so ignore it for app work. Editing notes are in the comment at the top of the file.
 
 ---
 
@@ -109,7 +107,8 @@ The "AI Multiplayer Hackathon" site at crewbasecollective.com/aim-hack-visual is
 7. **Competition-only features**: tracks, prizes, judges, judge/speaker invite & certificate emails only apply when `isCompetitionEvent(type)` (`hackathon` or `pitch_competition`).
 8. **Deleting a person or company doesn't cascade.** `deletePerson` / `deleteCompany` only edit `people.json` / `companies.json`; events keep the dangling IDs, and the public build may show them as **"Unknown"** (e.g. judges). Remove the person from events first, or clean up event rows afterwards.
 9. **Public output shows only `confirmed` assignments** (`isConfirmed()`); `maybe` / `no_response` stay CMS-only.
-10. **RocketRide rules** in `.claude/rules/rocketride.md` / `.cursor/rules/rocketride.mdc` are generic tooling docs; RocketRide is **not used** by this codebase today.
+10. **Sponsor package slugs never change** after creation (unlike event slugs), so deck links already sent to sponsors keep working. Everything in a published package is public, including the prize / operation cost split. A package whose event was deleted is left out of the public JSON.
+11. **RocketRide rules** in `.claude/rules/rocketride.md` / `.cursor/rules/rocketride.mdc` are generic tooling docs; RocketRide is **not used** by this codebase today.
 
 ---
 

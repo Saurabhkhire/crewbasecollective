@@ -12,6 +12,8 @@ import {
   type Person,
   type RoleStatus,
   type SiteSettings,
+  type SponsorPackage,
+  type SponsorPackagesFile,
   type EmailTemplateDraft,
   type SmtpSettings,
   type SmtpAccount,
@@ -130,6 +132,10 @@ function peoplePath() {
   return path.join(DATA_DIR, "people.json");
 }
 
+function sponsorPackagesPath() {
+  return path.join(DATA_DIR, "sponsor-packages.json");
+}
+
 function settingsPath() {
   return path.join(DATA_DIR, "settings.json");
 }
@@ -198,6 +204,77 @@ export function resolveExistingCompanyName(companyName?: string | null): {
   const match = listCompanies().find((c) => c.name.toLowerCase() === name.toLowerCase());
   if (match) return { companyId: match.id, companyName: match.name };
   return { companyId: null, companyName: name };
+}
+
+// ─── Sponsor packages ────────────────────────────────────────────────────────
+
+export type SponsorPackageInput = Omit<SponsorPackage, "id" | "slug" | "createdAt" | "updatedAt">;
+
+export function listSponsorPackages(): SponsorPackage[] {
+  return readJson<SponsorPackagesFile>(sponsorPackagesPath(), { packages: [] }).packages;
+}
+
+function saveSponsorPackages(packages: SponsorPackage[]) {
+  writeJson(sponsorPackagesPath(), { packages });
+}
+
+export function createSponsorPackage(input: SponsorPackageInput): SponsorPackage {
+  const ts = nowIso();
+  const row: SponsorPackage = {
+    id: newId(),
+    slug: slugify(input.title),
+    ...input,
+    createdAt: ts,
+    updatedAt: ts,
+  };
+  saveSponsorPackages([...listSponsorPackages(), row]);
+  return row;
+}
+
+export function updateSponsorPackage(
+  id: string,
+  input: SponsorPackageInput
+): SponsorPackage | null {
+  const packages = listSponsorPackages();
+  const idx = packages.findIndex((p) => p.id === id);
+  if (idx < 0) return null;
+  packages[idx] = { ...packages[idx], ...input, updatedAt: nowIso() };
+  saveSponsorPackages(packages);
+  return packages[idx];
+}
+
+export function deleteSponsorPackage(id: string): boolean {
+  const packages = listSponsorPackages();
+  const next = packages.filter((p) => p.id !== id);
+  if (next.length === packages.length) return false;
+  saveSponsorPackages(next);
+  return true;
+}
+
+/** Published packages only. A package whose event was deleted is left out. */
+function buildSponsorPackagesPublic(events: EventRecord[]) {
+  const byId = new Map(events.map((r) => [r.event.id, r.event]));
+  return listSponsorPackages()
+    .filter((p) => p.isPublished && (!p.eventId || byId.has(p.eventId)))
+    .map((p) => {
+      const event = p.eventId ? byId.get(p.eventId)! : null;
+      return {
+        slug: p.slug,
+        title: p.title,
+        tagline: p.tagline,
+        event: event && {
+          name: event.name,
+          // Only link to the event page if that page exists.
+          slug: event.isPublished ? event.slug : null,
+          eventDate: event.eventDate,
+          endDate: event.endDate,
+          startTime: event.startTime,
+          endTime: event.endTime,
+          location: event.location,
+        },
+        tiers: p.tiers,
+      };
+    });
 }
 
 // ─── People ──────────────────────────────────────────────────────────────────
@@ -1360,8 +1437,16 @@ export function buildDerivedData() {
   for (const f of fs.readdirSync(eventsOut)) {
     if (f.endsWith(".json")) fs.unlinkSync(path.join(eventsOut, f));
   }
+  const sponsorPackages = buildSponsorPackagesPublic(events);
+  writeJson(path.join(PUBLIC_DATA_DIR, "sponsor-packages.json"), { packages: sponsorPackages });
+
   for (const record of published) {
-    writeJson(path.join(eventsOut, `${record.event.slug}.json`), buildPublicEventDetail(record));
+    writeJson(path.join(eventsOut, `${record.event.slug}.json`), {
+      ...buildPublicEventDetail(record),
+      sponsorPackages: sponsorPackages
+        .filter((p) => p.event?.slug === record.event.slug)
+        .map((p) => ({ slug: p.slug, title: p.title })),
+    });
   }
 
   writeJson(path.join(PUBLIC_DATA_DIR, "sponsors.json"), buildSponsorsPublic());

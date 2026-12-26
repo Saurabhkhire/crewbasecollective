@@ -7,6 +7,8 @@ import HomePage from "@/pages/Home";
 import EventsPage from "@/pages/Events";
 import EventDetailPage from "@/pages/EventDetail";
 import SponsorsPage from "@/pages/Sponsors";
+import SponsorPackagesPage from "@/pages/SponsorPackages";
+import SponsorDeckPage from "@/pages/SponsorDeck";
 import PeoplePage from "@/pages/People";
 import GetInvolvedPage from "@/pages/GetInvolved";
 import NotFoundPage from "@/pages/NotFound";
@@ -30,11 +32,13 @@ function PublicLayout() {
 export default function App() {
   return (
     <Routes>
+      <Route path="/packages/:slug" element={<SponsorDeckPage />} />
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/events/:slug" element={<EventDetailPage />} />
         <Route path="/sponsors" element={<SponsorsPage />} />
+        <Route path="/packages" element={<SponsorPackagesPage />} />
         <Route path="/people" element={<PeoplePage />} />
         <Route path="/join" element={<Navigate to="/get-involved" replace />} />
         <Route path="/get-involved" element={<GetInvolvedPage />} />

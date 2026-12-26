@@ -97,6 +97,16 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 
 ---
 
+## WF-12 — Create a sponsor package / pitch deck
+
+1. For one event: Events → **Manage** → **Sponsor packages** tab. For a generic package: **Sponsor Packages** in the menu
+2. For each tier: name, amount, split between prizes and operation costs (slider or dollars), and benefit blocks
+3. **Preview deck** plays it with unsaved changes included
+4. Tick **Show in public** (in the editor or directly in the list; untick to hide it again), then `npm run publish:content`
+5. Send sponsors `/packages/{slug}`. Upcoming events also get a "Sponsor this event" button on their page
+
+---
+
 ## WF-11 — One-time export from old Postgres (historical)
 
 1. `DATABASE_URL` in `server/.env` (encode `@` as `%40`)

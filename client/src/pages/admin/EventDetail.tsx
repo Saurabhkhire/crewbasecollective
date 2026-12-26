@@ -14,9 +14,11 @@ import { type PersonSubRole, EVENT_ADD_MAIN_ROLES, MAIN_ROLES_WITH_SUB_ROLES, pa
 import { SubRoleMultiSelect } from "@/components/admin/SubRoleMultiSelect";
 import { buildEventPeopleGroups, EVENT_MAIN_ROLES } from "@/lib/event-people";
 import LocationPicker from "@/components/LocationPicker";
+import { SponsorPackagesManager } from "@/pages/admin/SponsorPackages";
 
 type Tab =
   | "basics"
+  | "packages"
   | "tracks"
   | "sponsors"
   | "partners"
@@ -181,7 +183,7 @@ const EVENT_TYPES = [
   "other",
 ];
 
-const entityMap: Record<Exclude<Tab, "basics">, string> = {
+const entityMap: Record<Exclude<Tab, "basics" | "packages">, string> = {
   tracks: "track",
   sponsors: "sponsor",
   partners: "partner",
@@ -198,6 +200,8 @@ const entityMap: Record<Exclude<Tab, "basics">, string> = {
 };
 
 const TAB_HELP: Record<Tab, string> = {
+  packages:
+    "Sponsor tiers, amounts and benefits for this event. Tick \"Show in public\" on a package to put its pitch deck on the website.",
   basics: "Edit name, type, date, times, location, cover, registration and group links.",
   tracks: "Hackathon / pitch tracks — name and description.",
   sponsors: "Select a company, representatives, and status. Drag to reorder. Reps stay in sync with Judges. Only confirmed sponsors/reps show publicly.",
@@ -371,6 +375,7 @@ export default function AdminEventDetail() {
   const [event, setEvent] = useState<EventData | null>(null);
   const [data, setData] = useState<SubData | null>(null);
   const [tab, setTab] = useState<Tab>("basics");
+  const [packageCount, setPackageCount] = useState(0);
   const [companies, setCompanies] = useState<
     { id: string; name: string; information: string | null; logoUrl: string | null; website?: string | null }[]
   >([]);
@@ -555,6 +560,7 @@ export default function AdminEventDetail() {
           "tracks",
           "sponsors",
           "partners",
+          "packages",
           "prizes",
           "schedule",
           "speakers",
@@ -570,6 +576,7 @@ export default function AdminEventDetail() {
           "basics",
           "sponsors",
           "partners",
+          "packages",
           "schedule",
           "speakers",
           "hosts",
@@ -1002,7 +1009,7 @@ export default function AdminEventDetail() {
   };
 
   const reorderItems = async (orderedIds: string[]) => {
-    if (!eventId || tab === "basics") return;
+    if (!eventId || tab === "basics" || tab === "packages") return;
     setError("");
     try {
       const collection = tab === "volunteers" ? "hosts" : tab;
@@ -1038,6 +1045,7 @@ export default function AdminEventDetail() {
     { key: "tracks", label: "Tracks", show: isCompetition },
     { key: "sponsors", label: "Sponsors", show: true },
     { key: "partners", label: "Partners", show: true },
+    { key: "packages", label: "Sponsor packages", show: true },
     { key: "prizes", label: "Prizes", show: isCompetition },
     { key: "schedule", label: "Schedule", show: true },
     { key: "speakers", label: "Speakers", show: true },
@@ -2761,7 +2769,7 @@ export default function AdminEventDetail() {
   };
 
   const renderList = () => {
-    if (tab === "basics") return null;
+    if (tab === "basics" || tab === "packages") return null;
 
     if (tab === "people" && data) {
       const allGroups = buildEventPeopleGroups(data, people);
@@ -3484,7 +3492,9 @@ export default function AdminEventDetail() {
                 (
                 {t.key === "people"
                   ? buildEventPeopleGroups(data, people).length
-                  : ((data[t.key as keyof SubData] as Item[]) || []).length}
+                  : t.key === "packages"
+                    ? packageCount
+                    : ((data[t.key as keyof SubData] as Item[]) || []).length}
                 )
               </span>
             )}
@@ -3507,9 +3517,22 @@ export default function AdminEventDetail() {
         <p className="mt-2 text-sm text-amber-400">Add people under Admin → People first.</p>
       )}
 
-      <div className="card mt-4">{renderAddForm()}</div>
-      {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
-      <div className="mt-4">{renderList()}</div>
+      {/* Stays mounted, so switching tabs keeps a package you are still editing. */}
+      <div className="mt-4" hidden={tab !== "packages"}>
+        <SponsorPackagesManager
+          key={event.id}
+          eventId={event.id}
+          active={tab === "packages"}
+          onCount={setPackageCount}
+        />
+      </div>
+      {tab !== "packages" && (
+        <>
+          <div className="card mt-4">{renderAddForm()}</div>
+          {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+          <div className="mt-4">{renderList()}</div>
+        </>
+      )}
 
       {emailPerson && event && (
         <SendEmailModal

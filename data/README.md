@@ -12,6 +12,7 @@ Edit via the local CMS (`npm run dev:cms`), then publish with `npm run publish:c
 data/
 ├── companies.json          # sponsor/partner companies (~78 as of 2026-10)
 ├── people.json             # people directory (~121)
+├── sponsor-packages.json   # sponsor packages / pitch decks
 ├── settings.json           # CMS settings: sub-roles, community links, SMTP, email templates
 ├── assets/                 # pitch-deck.pdf for sponsorship emails
 ├── events/

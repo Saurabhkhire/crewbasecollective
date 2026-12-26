@@ -580,6 +580,41 @@ export interface PeopleFile {
   people: Person[];
 }
 
+/** One benefit block on a sponsor tier, written by hand in the CMS. */
+export interface SponsorBenefit {
+  id: string;
+  title: string;
+  detail: string | null;
+}
+
+export interface SponsorTier {
+  id: string;
+  name: string;
+  /** Whole US dollars. */
+  amount: number;
+  /** Part of `amount` that goes to prizes; the rest covers operation costs. */
+  prizeAmount: number;
+  benefits: SponsorBenefit[];
+}
+
+export interface SponsorPackage {
+  id: string;
+  /** Set once on create and never changed, so deck links sent to sponsors keep working. */
+  slug: string;
+  title: string;
+  tagline: string | null;
+  /** null = generic package, not tied to one event. */
+  eventId: string | null;
+  isPublished: boolean;
+  tiers: SponsorTier[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SponsorPackagesFile {
+  packages: SponsorPackage[];
+}
+
 export function newId(): string {
   return crypto.randomUUID();
 }

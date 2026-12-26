@@ -1,11 +1,12 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { Calendar, Building2, Users, Settings } from "lucide-react";
+import { Calendar, Building2, Presentation, Users, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/BrandLogo";
 
 const adminLinks = [
   { href: "/admin/events", label: "Events", icon: Calendar },
   { href: "/admin/companies", label: "Sponsors & Partners", icon: Building2 },
+  { href: "/admin/packages", label: "Sponsor Packages", icon: Presentation },
   { href: "/admin/people", label: "People", icon: Users },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

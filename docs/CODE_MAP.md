@@ -18,6 +18,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `Crewbase Collective.png` | 🟢 | Brand artwork |
 | `logos/` | 🟡 | Raw logo files waiting to be uploaded via the CMS (untracked) |
 | `output/sponsorship-mockups/` | 🟡 | Design mockups for sponsorship tiers (not used by the site) |
+| `aim-hack-visual.html` | 🟡 | Archived hackathon site in one file. Opens locally, not deployed |
 | `dist/` | 🔧 | Vercel output (copy of `client/dist`), gitignored |
 
 ## `api/` — Vercel serverless entry
@@ -31,6 +32,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | Path | Purpose |
 |------|---------|
 | `companies.json` | All sponsor/partner companies |
+| `sponsor-packages.json` | Sponsor packages: tiers, amounts, split, benefits (created on first save) |
 | `people.json` | All people (includes private email/phone/notes/roles) |
 | `events/{uuid}.json` | One full `EventRecord` per event |
 | `settings.json` | Sub-roles, community links, SMTP config, email templates |
@@ -51,7 +53,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | File | Purpose |
 |------|---------|
 | `main.tsx` | React entry, wraps `App` in `BrowserRouter` |
-| `App.tsx` | Public routes: `/`, `/events`, `/events/:slug`, `/sponsors`, `/people`, `/get-involved` (`/join` redirects), 404 |
+| `App.tsx` | Public routes: `/`, `/events`, `/events/:slug`, `/sponsors`, `/people`, `/packages`, `/packages/:slug` (full-screen deck), `/get-involved` (`/join` redirects), 404 |
 | `index.css` | Dark theme CSS variables + shared utility classes |
 
 ### `client/src/pages/` (public)
@@ -61,6 +63,8 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `Events.tsx` | events-index | Upcoming / past event lists |
 | `EventDetail.tsx` | `events/{slug}.json` (falls back to index lookup) | Full event page: schedule, sponsors, partners, prizes, judges, speakers, hosts, photos, links; hides empty sections |
 | `Sponsors.tsx` | sponsors | Sponsors, partners, venue & community partners |
+| `SponsorPackages.tsx` | sponsor-packages | `/packages`: list of public packages |
+| `SponsorDeck.tsx` | sponsor-packages | `/packages/:slug`: plays one package with `PitchDeck` |
 | `People.tsx` | people | Directory grouped by involvement (uses `PeopleList`) |
 | `GetInvolved.tsx` | community-links | Community links (Discord, WhatsApp, Luma) + the request forms (`RequestForms`) |
 | `NotFound.tsx` | — | 404 |
@@ -72,6 +76,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `Events.tsx` | Event list, create, delete, filters |
 | `EventDetail.tsx` | Big event editor with tabs: basics, tracks, sponsors, partners, prizes, schedule, speakers, judges, hosts, volunteers, associated, people, links, photos. Talks to `/api/admin/events/:id/detail` |
 | `Companies.tsx` | Company CRUD + logo upload + involvement view |
+| `SponsorPackages.tsx` | Sponsor package list + editor (tiers, split slider, benefit blocks), show/hide in public, deck preview. `SponsorPackagesManager` is also the "Sponsor packages" tab in `EventDetail.tsx` |
 | `People.tsx` | People CRUD, role assignments, filters, Send email |
 | `Settings.tsx` | Sub-roles, community links, SMTP, email templates, pitch-deck upload |
 
@@ -84,6 +89,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `EventMultiSelect.tsx` | Pick events inside request forms |
 | `PeopleList.tsx` | Grouped people directory |
 | `SponsorDisplay.tsx` | Sponsor/partner block (name, logo on light plate, description) |
+| `PitchDeck.tsx`, `pitch-deck.css` | Playable sponsor deck (autoplay, arrow keys, swipe, full screen); used by the public page and the CMS preview |
 | `LocationPicker.tsx` | Place search (via `/api/places/search`) + `mapsUrlForLocation()` |
 | `Modal.tsx` | Generic modal |
 | `BrandLogo.tsx` | Logo (`mark` or `full`) |
@@ -106,6 +112,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `api.ts` | `api()` — JSON fetch for `/api/*`; `loadData()` — no-cache fetch for `/data/*.json` |
 | `upload.ts` | Client helpers for CMS upload endpoints |
 | `utils.ts` | `cn()`, local-date parsing/formatting, past/upcoming split, enum label maps |
+| `sponsor-packages.ts` | Public package types, `formatMoney()`, `priceRange()` |
 | `roles.ts` | Fixed roles, sub-role helpers (client copy of server logic) |
 | `event-people.ts` | Aggregates all of an event's role rows into one row per person (admin People tab) |
 | `event-links.ts` | Normalize Luma/Eventbrite links (array or legacy single field) |
@@ -180,6 +187,3 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `schema.sql` | 🟢 `subscribers` table |
 | `cleanup-content.sql` | 🟡 SQL version of content-table cleanup |
 
-## Separate project: `/aim-hack-visual` (not part of this app)
-
-`client/public/aim-hack-visual/`, `client/api/aim-hack-chat.ts`, `client/aim-hack-visual.vite.ts`, `client/.env.aim-hack.example` belong to the standalone AI Multiplayer Hackathon site. Ignore them when working on the main app. See [AIM_HACK_VISUAL.md](AIM_HACK_VISUAL.md).

@@ -52,6 +52,7 @@ Think of it as a filing cabinet with three drawers:
 3. **`events/`** — one file **per event**. Inside each file is *everything* about that event: date, place, tracks, sponsors, prizes, schedule, judges, speakers, hosts, photos, links.
 
 Plus:
+- **`sponsor-packages.json`** — sponsor packages: tiers, prices and benefits. Public ones play like a slideshow at `/packages`.
 - **`images/`** — logos (`companies/`), event cover pictures (`covers/`), and event photo galleries (`events/{event-name}/`).
 - **`settings.json`** — CMS settings: extra role names (MC, photographer…), community links (Discord, Luma), email setup, email templates.
 - **`assets/`** — the sponsorship pitch-deck PDF attached to sponsor emails.

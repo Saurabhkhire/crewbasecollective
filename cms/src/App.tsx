@@ -4,6 +4,7 @@ import AdminCompanies from "@/pages/admin/Companies";
 import AdminPeople from "@/pages/admin/People";
 import AdminEvents from "@/pages/admin/Events";
 import AdminEventDetail from "@/pages/admin/EventDetail";
+import AdminSponsorPackages from "@/pages/admin/SponsorPackages";
 import AdminSettings from "@/pages/admin/Settings";
 
 /** Reuses client admin pages — same /admin/* paths. */
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="people" element={<AdminPeople />} />
         <Route path="events" element={<AdminEvents />} />
         <Route path="events/:id" element={<AdminEventDetail />} />
+        <Route path="packages" element={<AdminSponsorPackages />} />
         <Route path="emails" element={<Navigate to="/admin/settings" replace />} />
         <Route path="settings" element={<AdminSettings />} />
       </Route>

@@ -71,6 +71,38 @@ crewbasecollective/
 
 ---
 
+### `data/sponsor-packages.json`
+
+```json
+{
+  "packages": [
+    {
+      "id": "uuid",
+      "slug": "sponsor-our-hackathon-abc123",
+      "title": "Sponsor our hackathon",
+      "tagline": null,
+      "eventId": "event-uuid, or null for a generic package",
+      "isPublished": false,
+      "tiers": [
+        {
+          "id": "uuid",
+          "name": "Gold",
+          "amount": 7500,
+          "prizeAmount": 4500,
+          "benefits": [{ "id": "uuid", "title": "100-150 participants", "detail": null }]
+        }
+      ],
+      "createdAt": "ISO-8601",
+      "updatedAt": "ISO-8601"
+    }
+  ]
+}
+```
+
+Operation costs are `amount - prizeAmount`. Array order is display order. `slug` never changes.
+
+---
+
 ### `data/people.json`
 
 ```json
@@ -187,6 +219,7 @@ Built by `buildDerivedData()` in `server/src/data/repository.ts`:
 | `events-index.json` | Published events only (`isPublished: true`) | `/events`, home, request forms |
 | `events/{slug}.json` | Denormalized event (names, logos resolved) | `/events/:slug` |
 | `sponsors.json` | Companies grouped as `sponsors`, `partners`, `venuePartners`, `communityPartners` | `/sponsors`, home |
+| `sponsor-packages.json` | Published packages, with event name/date/place resolved | `/packages`, `/packages/:slug` |
 | `people.json` | `id, username, linkedin, title, companyName` + computed `judged`, `spoke`, `sponsored`, `partnered`, `hosted`, `volunteered` event lists | `/people`, home |
 | `community-links.json` | `settings.json → communityLinks` (`whatsapp`, `discord`, `x`, `lumaCalendar`) | footer, `/get-involved` |
 

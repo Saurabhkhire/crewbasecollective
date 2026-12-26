@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { z } from "zod";
 import {
   adminEventDetail,
@@ -6,13 +6,16 @@ import {
   createCompany,
   createEvent,
   createPerson,
+  createSponsorPackage,
   deleteCompany,
   deleteEvent,
   deletePerson,
+  deleteSponsorPackage,
   getEventRecord,
   listCompanies,
   listEventRecords,
   listPeople,
+  listSponsorPackages,
   mainRolesForPerson,
   subRolesForPerson,
   eventInvolvementsForPerson,
@@ -22,6 +25,7 @@ import {
   updateCompany,
   updateEventBasics,
   updatePerson,
+  updateSponsorPackage,
   reorderEventCollection,
   type ReorderableCollection,
   getSiteSettings,
@@ -233,6 +237,90 @@ cmsRouter.delete("/companies", (req, res) => {
     return;
   }
   deleteCompany(id);
+  rebuild();
+  res.json({ success: true });
+});
+
+// ─── Sponsor packages ────────────────────────────────────────────────────────
+
+const sponsorPackageSchema = z.object({
+  title: z.string().trim().min(1, "Give the package a title"),
+  tagline: z
+    .string()
+    .trim()
+    .nullish()
+    .transform((v) => v || null),
+  eventId: z
+    .string()
+    .nullish()
+    .transform((v) => v || null),
+  isPublished: z.boolean(),
+  tiers: z.array(
+    z
+      .object({
+        id: z.string().min(1),
+        name: z.string().trim().min(1, "Every tier needs a name"),
+        amount: z.number().int("Use whole dollars").min(0, "Amounts can't be negative"),
+        prizeAmount: z.number().int("Use whole dollars").min(0, "Amounts can't be negative"),
+        benefits: z.array(
+          z.object({
+            id: z.string().min(1),
+            title: z.string().trim().min(1, "Every benefit needs text"),
+            detail: z
+              .string()
+              .trim()
+              .nullish()
+              .transform((v) => v || null),
+          })
+        ),
+      })
+      .refine((t) => t.prizeAmount <= t.amount, "Prizes can't be more than the tier amount")
+  ),
+});
+
+/** Validates the body; on failure sends a 400 and returns null. */
+function parseSponsorPackage(req: Request, res: Response) {
+  const parsed = sponsorPackageSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0].message });
+    return null;
+  }
+  if (parsed.data.isPublished && !parsed.data.tiers.length) {
+    res.status(400).json({ error: "Add at least one tier before publishing" });
+    return null;
+  }
+  return parsed.data;
+}
+
+cmsRouter.get("/sponsor-packages", (_req, res) => {
+  res.json(listSponsorPackages());
+});
+
+cmsRouter.post("/sponsor-packages", (req, res) => {
+  const data = parseSponsorPackage(req, res);
+  if (!data) return;
+  const row = createSponsorPackage(data);
+  rebuild();
+  res.status(201).json(row);
+});
+
+cmsRouter.put("/sponsor-packages/:id", (req, res) => {
+  const data = parseSponsorPackage(req, res);
+  if (!data) return;
+  const row = updateSponsorPackage(req.params.id, data);
+  if (!row) {
+    res.status(404).json({ error: "Package not found" });
+    return;
+  }
+  rebuild();
+  res.json(row);
+});
+
+cmsRouter.delete("/sponsor-packages/:id", (req, res) => {
+  if (!deleteSponsorPackage(req.params.id)) {
+    res.status(404).json({ error: "Package not found" });
+    return;
+  }
   rebuild();
   res.json({ success: true });
 });

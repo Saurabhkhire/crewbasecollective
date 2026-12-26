@@ -25,6 +25,7 @@ import {
   PRIZE_PLACEMENT_LABELS,
   PARTNER_TYPE_LABELS,
   externalUrl,
+  isEventPast,
 } from "@/lib/utils";
 import { mapsUrlForLocation } from "@/components/LocationPicker";
 import { SponsorDisplay } from "@/components/SponsorDisplay";
@@ -51,6 +52,7 @@ interface EventDetail {
     eventbriteLink: string | null;
     groupLink: string | null;
   };
+  sponsorPackages?: { slug: string; title: string }[];
   tracks: { id: string; name: string; description: string | null }[];
   sponsors: {
     id: string;
@@ -690,7 +692,7 @@ export default function EventDetailPage() {
             )}
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap gap-3">
             {primaryRegisterUrl ? (
               <a
                 href={primaryRegisterUrl}
@@ -705,6 +707,12 @@ export default function EventDetailPage() {
                 Register
               </button>
             )}
+            {!isEventPast(event) &&
+              data.sponsorPackages?.map((p) => (
+                <Link key={p.slug} to={`/packages/${p.slug}`} className="btn-secondary inline-flex">
+                  {data.sponsorPackages!.length > 1 ? p.title : "Sponsor this event"}
+                </Link>
+              ))}
           </div>
         </div>
 
