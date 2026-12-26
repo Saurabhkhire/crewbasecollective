@@ -1,8 +1,8 @@
 {
   "event": {
     "id": "dab2fe64-d501-4541-ae62-de744d6e7cb9",
-    "slug": "winterhack-2026-christmas-and-new-year-edition-mskpounm",
-    "name": "WinterHack 2026: Christmas and New Year Edition",
+    "slug": "agentverse-winterhack-christmas-special-my42sj9b",
+    "name": "Agentverse WinterHack (Christmas Special)",
     "type": "hackathon",
     "description": "",
     "theme": "",
@@ -14,15 +14,15 @@
     "location": "AWS Builders Loft, 525 Market St, San Francisco, CA 94015",
     "locationLat": null,
     "locationLng": null,
-    "coverImageUrl": "",
+    "coverImageUrl": "/images/covers/agentverse-winterhack-christmas-special.png",
     "coverPageUrl": "",
     "lumaLinks": [],
     "eventbriteLinks": [],
     "groupLink": "",
     "isPartnerEvent": false,
-    "isPublished": false,
+    "isPublished": true,
     "createdAt": "2026-08-08T18:32:32.761Z",
-    "updatedAt": "2026-08-08T18:33:08.916Z",
+    "updatedAt": "2026-12-26T07:06:04.800Z",
     "lumaLink": null,
     "eventbriteLink": null
   },
@@ -37,5 +37,7 @@
   "staffRoles": [],
   "links": [],
   "photos": [],
-  "liveState": null
+  "liveState": null,
+  "externals": [],
+  "associated": []
 }

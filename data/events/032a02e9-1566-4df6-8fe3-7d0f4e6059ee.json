@@ -1,8 +1,8 @@
 {
   "event": {
     "id": "032a02e9-1566-4df6-8fe3-7d0f4e6059ee",
-    "slug": "festiverse-2026-worlds-biggest-festival-hackathon-mskpopbq",
-    "name": "Festiverse 2026: Worlds Biggest Festival Hackathon",
+    "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+    "name": "Multiplayer AI Hackathon (Thanksgiving Special)",
     "type": "hackathon",
     "description": "",
     "theme": "",
@@ -14,15 +14,15 @@
     "location": "AWS Builders Loft, 525 Market St, San Francisco, CA 94015",
     "locationLat": null,
     "locationLng": null,
-    "coverImageUrl": "",
+    "coverImageUrl": "/images/covers/multiplayer-ai-hackathon-thanksgiving-special.png",
     "coverPageUrl": "",
     "lumaLinks": [],
     "eventbriteLinks": [],
     "groupLink": "",
     "isPartnerEvent": false,
-    "isPublished": false,
+    "isPublished": true,
     "createdAt": "2026-08-08T18:29:59.496Z",
-    "updatedAt": "2026-08-08T18:33:02.009Z",
+    "updatedAt": "2026-12-26T07:06:12.348Z",
     "lumaLink": null,
     "eventbriteLink": null
   },
@@ -37,5 +37,7 @@
   "staffRoles": [],
   "links": [],
   "photos": [],
-  "liveState": null
+  "liveState": null,
+  "externals": [],
+  "associated": []
 }
