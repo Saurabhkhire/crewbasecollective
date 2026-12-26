@@ -10,6 +10,8 @@ export type EventType =
   | "other";
 
 export type PartnerType =
+  /** A company hosting the event: shown under "Hosts", not "Partners". */
+  | "host"
   | "venue"
   | "ventures"
   | "community"
@@ -150,13 +152,12 @@ export interface Person {
   linkedin: string | null;
   /** Legacy field */
   role: string;
-  title: string | null;
   /** Local-only */
   phone: string | null;
   /** Local-only admin notes */
   notes: string | null;
+  /** A saved sponsor or partner organization. Job titles and other employers are not collected. */
   companyId: string | null;
-  companyName: string | null;
   /** Local-only role assignments (replaces tags) */
   roles: PersonRoleAssignment[];
   createdAt: string;
@@ -211,7 +212,14 @@ export interface SmtpSettings {
   brevo: SmtpAccount;
 }
 
+export interface EventPageLink {
+  source: string;
+  url: string;
+}
+
 export interface SiteSettings {
+  /** Names offered for event page links, next to Luma and Eventbrite */
+  linkSources: string[];
   /** Configurable sub-roles (MC, photographer, venue finder, …) */
   subRoles: PersonSubRole[];
   communityLinks: {
@@ -358,10 +366,11 @@ export const DEFAULT_SMTP_SETTINGS: SmtpSettings = {
 };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  linkSources: ["Partiful"],
   subRoles: [...DEFAULT_SUB_ROLES],
   communityLinks: {
-    whatsapp: "",
-    discord: "https://discord.gg/3ptzZKgjud",
+    whatsapp: "https://chat.whatsapp.com/Ftl8e8ds49Z1vPMaTsORUq",
+    discord: "https://discord.gg/ernN9PSfk5",
     x: "",
     lumaCalendar: "https://luma.com/calendar/cal-3A00RBKfF0vkoAd",
   },
@@ -381,10 +390,17 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   },
 };
 
+export interface Subtrack {
+  id: string;
+  name: string;
+  description: string | null;
+}
+
 export interface Track {
   id: string;
   name: string;
   description: string | null;
+  subtracks: Subtrack[];
   sortOrder: number;
 }
 
@@ -393,8 +409,15 @@ export interface EventSponsorRep {
   status: RoleStatus;
 }
 
+export interface SponsorResource {
+  label: string;
+  url: string;
+}
+
 export interface EventSponsor {
   id: string;
+  /** Docs, credits, API keys… for participants of this event. Public. */
+  resources: SponsorResource[];
   companyId: string;
   personId: string | null;
   status: RoleStatus;
@@ -447,14 +470,11 @@ export interface ScheduleItem {
   speakers: ScheduleSpeaker[];
 }
 
+/** A speaker has no time slot. Older event files still carry eventDay/startTime/endTime; unused. */
 export interface EventSpeaker {
   id: string;
   userId: string;
-  eventDay: string | null;
-  startTime: string | null;
-  endTime: string | null;
   topic: string | null;
-  isSkipped: boolean;
   status: RoleStatus;
   sortOrder: number;
 }
@@ -539,11 +559,18 @@ export interface EventBasics {
   coverPageUrl: string | null;
   lumaLinks: string[];
   eventbriteLinks: string[];
+  /** Event pages elsewhere (Partiful, own site); `source` is the name shown on the button. */
+  pageLinks: EventPageLink[];
   /** @deprecated Legacy single link — use lumaLinks */
   lumaLink?: string | null;
   /** @deprecated Legacy single link — use eventbriteLinks */
   eventbriteLink?: string | null;
   groupLink: string | null;
+  /** All tracks as plain text, instead of or next to the track list */
+  tracksText: string | null;
+  rules: string | null;
+  submission: string | null;
+  judging: string | null;
   isPartnerEvent: boolean;
   /** Show on the public events page / home (single visibility flag) */
   isPublished: boolean;
@@ -606,6 +633,10 @@ export interface SponsorPackage {
   /** null = generic package, not tied to one event. */
   eventId: string | null;
   isPublished: boolean;
+  /** Background of the first slide; without one the event cover is used. */
+  coverImageUrl: string | null;
+  /** Pictures from past events, shown on their own slide. */
+  photos: string[];
   tiers: SponsorTier[];
   createdAt: string;
   updatedAt: string;
@@ -633,6 +664,23 @@ export function normalizeLinkList(
   return single ? [single] : [];
 }
 
+/** Drops rows without a web address; the address must be one a public page may link to. */
+export function normalizePageLinks(links: unknown): EventPageLink[] {
+  if (!Array.isArray(links)) return [];
+  return links
+    .map((l) => ({ source: String(l?.source ?? "").trim() || "event page", url: String(l?.url ?? "").trim() }))
+    .filter((l) => /^https?:\/\/\S+$/i.test(l.url));
+}
+
+/** Luma and Eventbrite are always offered, so they are not kept in this list. */
+export function normalizeLinkSources(sources: unknown): string[] {
+  if (!Array.isArray(sources)) return [...DEFAULT_SITE_SETTINGS.linkSources];
+  const seen = new Set(["luma", "eventbrite"]);
+  return sources
+    .map((s) => String(s).trim().slice(0, 40))
+    .filter((s) => s && !seen.has(s.toLowerCase()) && Boolean(seen.add(s.toLowerCase())));
+}
+
 export function normalizeEventBasics(event: EventBasics): EventBasics {
   const lumaLinks = normalizeLinkList(event.lumaLinks, event.lumaLink);
   const eventbriteLinks = normalizeLinkList(event.eventbriteLinks, event.eventbriteLink);
@@ -644,6 +692,11 @@ export function normalizeEventBasics(event: EventBasics): EventBasics {
     ...rest,
     lumaLinks,
     eventbriteLinks,
+    pageLinks: normalizePageLinks(event.pageLinks),
+    tracksText: event.tracksText || null,
+    rules: event.rules || null,
+    submission: event.submission || null,
+    judging: event.judging || null,
     lumaLink: lumaLinks[0] ?? null,
     eventbriteLink: eventbriteLinks[0] ?? null,
     isPublished: rest.isPublished !== false,
@@ -700,6 +753,11 @@ export function emptyEvent(partial: {
       coverPageUrl: null,
       lumaLinks: [],
       eventbriteLinks: [],
+      pageLinks: [],
+      tracksText: null,
+      rules: null,
+      submission: null,
+      judging: null,
       groupLink: null,
       isPartnerEvent: false,
       isPublished: true,

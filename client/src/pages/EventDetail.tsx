@@ -12,6 +12,7 @@ import {
   Loader2,
   Handshake,
   Link2,
+  Play,
   type LucideIcon,
 } from "lucide-react";
 import { loadData } from "@/lib/api";
@@ -25,11 +26,10 @@ import {
   PRIZE_PLACEMENT_LABELS,
   PARTNER_TYPE_LABELS,
   externalUrl,
-  isEventPast,
 } from "@/lib/utils";
 import { mapsUrlForLocation } from "@/components/LocationPicker";
 import { SponsorDisplay } from "@/components/SponsorDisplay";
-import { normalizeEventLinks } from "@/lib/event-links";
+import { linksFromEvent, type EventLink } from "@/lib/event-links";
 
 interface EventDetail {
   event: {
@@ -48,22 +48,38 @@ interface EventDetail {
     coverImageUrl: string | null;
     lumaLinks?: string[];
     eventbriteLinks?: string[];
+    pageLinks?: EventLink[];
     lumaLink: string | null;
     eventbriteLink: string | null;
     groupLink: string | null;
+    tracksText?: string | null;
+    rules?: string | null;
+    submission?: string | null;
+    judging?: string | null;
   };
-  sponsorPackages?: { slug: string; title: string }[];
-  tracks: { id: string; name: string; description: string | null }[];
+  sponsorPackages?: {
+    slug: string;
+    title: string;
+    tagline: string | null;
+    coverImageUrl: string | null;
+    tierNames: string[];
+  }[];
+  tracks: {
+    id: string;
+    name: string;
+    description: string | null;
+    subtracks?: { id: string; name: string; description: string | null }[];
+  }[];
   sponsors: {
     id: string;
     companyName: string;
     companyWebsite: string | null;
     companyLogo: string | null;
     companyDescription: string | null;
+    resources?: { label: string; url: string }[];
     representatives: {
       username: string;
       linkedin: string | null;
-      role?: string | null;
       companyName?: string | null;
     }[];
   }[];
@@ -77,7 +93,6 @@ interface EventDetail {
     representatives?: {
       username: string;
       linkedin: string | null;
-      role?: string | null;
       companyName?: string | null;
     }[];
   }[];
@@ -99,18 +114,13 @@ interface EventDetail {
   speakers: {
     username: string;
     linkedin: string | null;
-    eventDay: string | null;
-    startTime: string | null;
-    endTime: string | null;
     topic: string | null;
-    title?: string | null;
     companyName?: string | null;
   }[];
   judges: {
     username: string;
     linkedin: string | null;
     role: string | null;
-    title?: string | null;
     companyName: string | null;
   }[];
   hosts: {
@@ -119,7 +129,6 @@ interface EventDetail {
     hostType: string;
     customType: string | null;
     role: string | null;
-    title?: string | null;
     companyName?: string | null;
   }[];
   volunteers?: {
@@ -128,14 +137,12 @@ interface EventDetail {
     hostType: string;
     customType: string | null;
     role: string | null;
-    title?: string | null;
     companyName?: string | null;
   }[];
   team?: {
     username: string;
     linkedin: string | null;
     subRole: string;
-    title?: string | null;
     companyName?: string | null;
   }[];
   links: { id: string; label: string; url: string }[];
@@ -252,6 +259,25 @@ function PersonLink({ name, linkedin }: { name: string; linkedin: string | null 
   return <span className="font-medium text-white">{name}</span>;
 }
 
+const LINK_RE = /(https?:\/\/[^\s()<>]+[^\s()<>.,;:!?])/g;
+
+/** Text as it was written, with web addresses made clickable. */
+function BandText({ text }: { text: string }) {
+  return (
+    <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-[var(--muted)]">
+      {text.split(LINK_RE).map((part, i) =>
+        i % 2 ? (
+          <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="text-[var(--cyan)] hover:underline">
+            {part}
+          </a>
+        ) : (
+          part
+        )
+      )}
+    </p>
+  );
+}
+
 function roleAtCompany(role?: string | null, company?: string | null) {
   const r = role?.trim() || "";
   const c = company?.trim() || "";
@@ -261,13 +287,24 @@ function roleAtCompany(role?: string | null, company?: string | null) {
   return "";
 }
 
-function PersonRow({ name, linkedin, meta }: { name: string; linkedin: string | null; meta: string }) {
+function PersonRow({
+  name,
+  linkedin,
+  meta,
+  topic,
+}: {
+  name: string;
+  linkedin: string | null;
+  meta: string;
+  topic?: string | null;
+}) {
   return (
     <li className="border-b border-[var(--border)] py-3.5 last:border-0 last:pb-0">
       <p className="text-[15px] leading-relaxed text-[var(--muted)]">
         <PersonLink name={name} linkedin={linkedin} />
         {meta ? <span className="text-[var(--muted)]"> · {meta}</span> : null}
       </p>
+      {topic?.trim() ? <p className="mt-0.5 text-[15px] text-white">{topic}</p> : null}
     </li>
   );
 }
@@ -339,12 +376,10 @@ function PlatformLinkButton({
   href,
   kind,
   label,
-  index,
 }: {
   href: string;
   kind: PlatformKind | "luma" | "eventbrite";
   label: string;
-  index?: number;
 }) {
   const url = externalUrl(href);
   if (!url) return null;
@@ -357,7 +392,6 @@ function PlatformLinkButton({
       className={`inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-white ring-1 transition hover:brightness-110 ${style.bg} ${style.ring}`}
     >
       {label}
-      {typeof index === "number" && index > 0 ? ` ${index + 1}` : ""}
     </a>
   );
 }
@@ -521,28 +555,12 @@ export default function EventDetailPage() {
     [data]
   );
 
-  const speakersByDay = useMemo(() => {
-    if (!data) return [];
-    const withTimes = data.speakers.filter((s) => s.startTime);
-    const withoutTimes = data.speakers.filter((s) => !s.startTime);
-    const days = withTimes.length > 0 ? groupByDay(withTimes) : [];
-    if (withoutTimes.length > 0) {
-      days.push({
-        dayKey: "other",
-        heading: withTimes.length > 0 ? "Also speaking" : "",
-        items: withoutTimes,
-      });
-    }
-    return days;
-  }, [data]);
-
   const sponsorReps = useMemo(() => {
     if (!data) return [];
     const seen = new Set<string>();
     const reps: {
       username: string;
       linkedin: string | null;
-      role: string | null;
       companyName: string;
     }[] = [];
     for (const sponsor of data.sponsors) {
@@ -553,7 +571,6 @@ export default function EventDetailPage() {
         reps.push({
           username: rep.username,
           linkedin: rep.linkedin,
-          role: rep.role || null,
           companyName: rep.companyName || sponsor.companyName,
         });
       }
@@ -567,7 +584,6 @@ export default function EventDetailPage() {
     const reps: {
       username: string;
       linkedin: string | null;
-      role: string | null;
       companyName: string;
     }[] = [];
     for (const partner of data.partners) {
@@ -578,7 +594,6 @@ export default function EventDetailPage() {
         reps.push({
           username: rep.username,
           linkedin: rep.linkedin,
-          role: rep.role || null,
           companyName: rep.companyName || partner.companyName || "",
         });
       }
@@ -609,7 +624,8 @@ export default function EventDetailPage() {
     data;
 
   const venuePartners = partners.filter((p) => p.partnerType === "venue");
-  const otherPartners = partners.filter((p) => p.partnerType !== "venue");
+  const companyHosts = partners.filter((p) => p.partnerType === "host");
+  const otherPartners = partners.filter((p) => p.partnerType !== "venue" && p.partnerType !== "host");
   const regularHosts = hosts.filter((h) => h.hostType !== "volunteer");
   const volunteers =
     data.volunteers && data.volunteers.length > 0
@@ -625,17 +641,13 @@ export default function EventDetailPage() {
     ? `${formatTime(event.startTime)}${event.endTime ? ` – ${formatTime(event.endTime)}` : ""}`
     : null;
 
-  const lumaLinks = normalizeEventLinks(event.lumaLinks, event.lumaLink);
-  const eventbriteLinks = normalizeEventLinks(event.eventbriteLinks, event.eventbriteLink);
+  const pages = linksFromEvent(event);
+  const tracksText = event.tracksText?.trim();
   const groupUrl = externalUrl(event.groupLink);
   const groupKind = groupUrl ? platformFromUrl(groupUrl) : null;
 
-  const hasRegistrationLinks = Boolean(
-    lumaLinks.length || eventbriteLinks.length || groupUrl
-  );
-
-  const primaryRegisterUrl =
-    lumaLinks[0] || eventbriteLinks[0] || groupUrl || null;
+  const primaryRegisterUrl = pages[0]?.url || groupUrl || null;
+  const hasRegistrationLinks = Boolean(primaryRegisterUrl);
 
   const mapsUrl = event.location
     ? mapsUrlForLocation(event.location, event.locationLat, event.locationLng)
@@ -707,12 +719,6 @@ export default function EventDetailPage() {
                 Register
               </button>
             )}
-            {!isEventPast(event) &&
-              data.sponsorPackages?.map((p) => (
-                <Link key={p.slug} to={`/packages/${p.slug}`} className="btn-secondary inline-flex">
-                  {data.sponsorPackages!.length > 1 ? p.title : "Sponsor this event"}
-                </Link>
-              ))}
           </div>
         </div>
 
@@ -720,26 +726,18 @@ export default function EventDetailPage() {
           {hasRegistrationLinks && (
             <EventBand title="Registration" icon={Link2} tone="default">
               <div className="flex flex-wrap gap-3">
-                {lumaLinks.map((href, i) => (
-                  <PlatformLinkButton
-                    key={`luma-${i}-${href}`}
-                    href={href}
-                    kind="luma"
-                    label={lumaLinks.length > 1 ? `Registration ${i + 1}` : "Register on Luma"}
-                    index={i}
-                  />
-                ))}
-                {eventbriteLinks.map((href, i) => (
-                  <PlatformLinkButton
-                    key={`eb-${i}-${href}`}
-                    href={href}
-                    kind="eventbrite"
-                    label={
-                      eventbriteLinks.length > 1 ? `Registration ${i + 1}` : "Register on Eventbrite"
-                    }
-                    index={i}
-                  />
-                ))}
+                {pages.map(({ source, url }, i) => {
+                  const same = pages.filter((p) => p.source === source);
+                  const kind = source.toLowerCase();
+                  return (
+                    <PlatformLinkButton
+                      key={`${i}-${url}`}
+                      href={url}
+                      kind={kind === "luma" || kind === "eventbrite" ? kind : "group"}
+                      label={`Register on ${source}${same.length > 1 ? ` ${same.indexOf(pages[i]) + 1}` : ""}`}
+                    />
+                  );
+                })}
                 {groupUrl && groupKind && (
                   <PlatformLinkButton
                     href={groupUrl}
@@ -759,9 +757,38 @@ export default function EventDetailPage() {
 
           {event.description && (
             <EventBand title="Description" tone="default">
-              <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-[var(--muted)]">
-                {event.description}
-              </p>
+              <BandText text={event.description} />
+            </EventBand>
+          )}
+
+          {!!data.sponsorPackages?.length && (
+            <EventBand title="Sponsor deck" icon={Play} tone="sponsors">
+              <div className="space-y-5">
+                {data.sponsorPackages.map((p) => (
+                  <Link
+                    key={p.slug}
+                    to={`/packages/${p.slug}`}
+                    className="group grid items-center gap-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                  >
+                    {p.coverImageUrl && (
+                      <img
+                        src={p.coverImageUrl}
+                        alt=""
+                        loading="lazy"
+                        className="aspect-video w-full rounded-xl object-cover"
+                      />
+                    )}
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">{p.title}</h3>
+                      {p.tagline && <p className="mt-1 text-[15px] text-[var(--muted)]">{p.tagline}</p>}
+                      <p className="mt-1 text-sm text-[var(--muted)]">Tiers: {p.tierNames.join(", ")}</p>
+                      <span className="btn-secondary mt-4 inline-flex items-center gap-2">
+                        <Play size={16} /> Play the deck
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </EventBand>
           )}
 
@@ -771,9 +798,10 @@ export default function EventDetailPage() {
             </EventBand>
           )}
 
-          {tracks.length > 0 && (
+          {(tracks.length > 0 || tracksText) && (
             <EventBand title="Tracks" tone="default">
               <div className="space-y-5">
+                {tracksText && <BandText text={tracksText} />}
                 {tracks.map((track) => (
                   <div
                     key={track.id}
@@ -785,6 +813,40 @@ export default function EventDetailPage() {
                         {track.description}
                       </p>
                     )}
+                    {!!track.subtracks?.length && (
+                      <ul className="mt-3 space-y-3 border-l border-[var(--border)] pl-4">
+                        {track.subtracks.map((sub) => (
+                          <li key={sub.id}>
+                            <h4 className="text-[15px] font-medium text-white">{sub.name}</h4>
+                            {sub.description && (
+                              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[var(--muted)]">
+                                {sub.description}
+                              </p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </EventBand>
+          )}
+
+          {companyHosts.length > 0 && (
+            <EventBand title="Hosts" icon={Handshake} tone="sponsors">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {companyHosts.map((p, i) => (
+                  <div
+                    key={i}
+                    className="min-h-[240px] rounded-xl border border-[var(--border)] bg-[rgba(2,7,13,0.45)] p-4"
+                  >
+                    <SponsorDisplay
+                      name={p.companyName}
+                      website={p.companyWebsite}
+                      logo={p.companyLogo}
+                      description={p.companyDescription}
+                    />
                   </div>
                 ))}
               </div>
@@ -805,6 +867,25 @@ export default function EventDetailPage() {
                       logo={s.companyLogo}
                       description={s.companyDescription}
                     />
+                    {!!s.resources?.length && (
+                      <div className="mt-4 border-t border-[var(--border)] pt-3">
+                        <p className="text-sm font-semibold text-white">Resources</p>
+                        <ul className="mt-1 space-y-1">
+                          {s.resources.map((r) => (
+                            <li key={r.url}>
+                              <a
+                                href={r.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="break-words text-sm text-[var(--cyan)] hover:underline"
+                              >
+                                {r.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -930,49 +1011,26 @@ export default function EventDetailPage() {
 
           {speakers.length > 0 && (
             <EventBand title="Speakers" icon={Mic} tone="people">
-              <div className="space-y-8">
-                {speakersByDay.map((day) => (
-                  <div key={day.dayKey || "speakers"}>
-                    {day.heading && (
-                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#7dd3fc]">
-                        {day.heading}
-                      </h3>
-                    )}
-                    <TimelineList>
-                      {day.items.map((s, index) => {
-                        const meta = roleAtCompany(s.title, s.companyName);
-                        const topic = s.topic?.trim();
-                        const time =
-                          s.startTime && s.endTime
-                            ? `${formatClockFromIso(s.startTime)} – ${formatClockFromIso(s.endTime)}`
-                            : null;
-                        const identity = (
-                          <>
-                            <PersonLink name={s.username} linkedin={s.linkedin} />
-                            {meta ? (
-                              <span className="font-normal text-[var(--muted)]"> · {meta}</span>
-                            ) : null}
-                          </>
-                        );
-                        return (
-                          <TimelineItem
-                            key={`${s.username}-${s.startTime}-${index}`}
-                            isLast={index === day.items.length - 1}
-                            time={time}
-                            title={identity}
-                            subtitle={
-                              topic ? (
-                                <span className="font-semibold text-white">{topic}</span>
-                              ) : undefined
-                            }
-                          />
-                        );
-                      })}
-                    </TimelineList>
-                  </div>
+              <ul>
+                {speakers.map((s, i) => (
+                  <PersonRow
+                    key={i}
+                    name={s.username}
+                    linkedin={s.linkedin}
+                    meta={s.companyName ?? ""}
+                    topic={s.topic}
+                  />
                 ))}
-              </div>
+              </ul>
             </EventBand>
+          )}
+
+          {(["rules", "submission", "judging"] as const).map((key) =>
+            event[key] ? (
+              <EventBand key={key} title={key[0].toUpperCase() + key.slice(1)} tone="default">
+                <BandText text={event[key]!} />
+              </EventBand>
+            ) : null
           )}
 
           {judges.length > 0 && (
@@ -983,7 +1041,7 @@ export default function EventDetailPage() {
                     key={i}
                     name={j.username}
                     linkedin={j.linkedin}
-                    meta={roleAtCompany(j.role || j.title, j.companyName)}
+                    meta={j.companyName ?? ""}
                   />
                 ))}
               </ul>
@@ -998,7 +1056,7 @@ export default function EventDetailPage() {
                     key={i}
                     name={r.username}
                     linkedin={r.linkedin}
-                    meta={roleAtCompany(r.role, r.companyName)}
+                    meta={r.companyName}
                   />
                 ))}
               </ul>
@@ -1013,7 +1071,7 @@ export default function EventDetailPage() {
                     key={i}
                     name={r.username}
                     linkedin={r.linkedin}
-                    meta={roleAtCompany(r.role, r.companyName)}
+                    meta={r.companyName}
                   />
                 ))}
               </ul>
@@ -1021,14 +1079,14 @@ export default function EventDetailPage() {
           )}
 
           {regularHosts.length > 0 && (
-            <EventBand title="Hosts" icon={Users} tone="people">
+            <EventBand title="Hosted by" icon={Users} tone="people">
               <ul>
                 {regularHosts.map((h, i) => (
                   <PersonRow
                     key={i}
                     name={h.username}
                     linkedin={h.linkedin}
-                    meta={roleAtCompany(h.role || h.title, h.companyName)}
+                    meta={roleAtCompany(h.role, h.companyName)}
                   />
                 ))}
               </ul>
@@ -1043,7 +1101,7 @@ export default function EventDetailPage() {
                     key={i}
                     name={h.username}
                     linkedin={h.linkedin}
-                    meta={roleAtCompany(h.role || h.title, h.companyName)}
+                    meta={roleAtCompany(h.role, h.companyName)}
                   />
                 ))}
               </ul>
@@ -1058,7 +1116,7 @@ export default function EventDetailPage() {
                     key={i}
                     name={member.username}
                     linkedin={member.linkedin}
-                    meta={roleAtCompany(member.subRole || member.title, member.companyName)}
+                    meta={roleAtCompany(member.subRole, member.companyName)}
                   />
                 ))}
               </ul>

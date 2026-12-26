@@ -4,9 +4,18 @@
       "id": "96b0389e-2b86-46eb-975d-7302a06f6b83",
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-      "title": "Founder",
-      "companyName": "Crewbase Collective",
+      "companyName": null,
       "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -102,6 +111,36 @@
         }
       ],
       "hosted": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        },
+        {
+          "eventName": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+          "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+          "eventDate": "2026-12-05"
+        },
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        },
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        },
+        {
+          "eventName": "AI Video Night",
+          "slug": "ai-video-night-my4b9vvs",
+          "eventDate": "2026-11-03"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -220,7 +259,6 @@
       "id": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
       "username": "Colin Lowenberg",
       "linkedin": "https://www.linkedin.com/in/wifi/",
-      "title": "DevRel",
       "companyName": "Nebius",
       "judged": [
         {
@@ -245,6 +283,11 @@
         }
       ],
       "spoke": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -386,7 +429,6 @@
       "id": "a1e9ec7d-2ffd-4013-9c07-08fbd9aedc03",
       "username": "Tony Chwang",
       "linkedin": "https://www.linkedin.com/in/tony-chang-0430/",
-      "title": "Co Founder",
       "companyName": "InsForge",
       "judged": [
         {
@@ -473,7 +515,6 @@
       "id": "7d7cae25-6b4b-40f4-a43d-68d6a33f1888",
       "username": "Can Lyu",
       "linkedin": "https://www.linkedin.com/in/can-lyu-3039aa140/",
-      "title": "Software Developer",
       "companyName": "InsForge",
       "judged": [
         {
@@ -510,7 +551,6 @@
       "id": "50bd11f2-553a-4155-bacb-f9bb484163b1",
       "username": "Wei Dou",
       "linkedin": "https://www.linkedin.com/in/wei-dou-2b15a628b/",
-      "title": "Software Developer",
       "companyName": "InsForge",
       "judged": [
         {
@@ -558,8 +598,7 @@
       "id": "7f036918-17f4-4402-a977-6d93745eaad1",
       "username": "Anna Zakowska",
       "linkedin": "https://www.linkedin.com/in/zakowska/",
-      "title": "Investor and Managing Partner",
-      "companyName": "Dragons and Angels Fund",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Wizard Hackathon",
@@ -577,9 +616,18 @@
       "id": "967ce10f-2d9b-4aba-a4c0-b2bc2f08665e",
       "username": "Merve Isler",
       "linkedin": "https://www.linkedin.com/in/misslers/",
-      "title": "Ecosystem Builder",
-      "companyName": "AI Builders",
+      "companyName": null,
       "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -639,7 +687,6 @@
       "id": "10d0005c-ca54-4047-ae5b-61a9e6553aef",
       "username": "Gunjan Ramateke",
       "linkedin": "https://www.linkedin.com/in/gunjan-ramteke-18276642/",
-      "title": "Strategic Partnerships Development Manager",
       "companyName": "Amazon",
       "judged": [
         {
@@ -663,8 +710,7 @@
       "id": "c716e34b-4658-4229-971d-337dafd266ad",
       "username": "Apurva Jain",
       "linkedin": "https://www.linkedin.com/in/apurva-jain22/",
-      "title": "Software Engineer",
-      "companyName": "META",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Wizard Hackathon",
@@ -682,8 +728,7 @@
       "id": "241daa56-01c2-4360-bd89-9ce28b538eb8",
       "username": "Dhruvil Darji",
       "linkedin": "https://www.linkedin.com/in/dhruvildarji/",
-      "title": "Senior Software Engineer",
-      "companyName": "NVDIA",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Wizard Hackathon",
@@ -701,8 +746,7 @@
       "id": "f919531a-c213-4c13-91d1-9f82f7e7f0cd",
       "username": "Shouvik Sharma",
       "linkedin": "https://www.linkedin.com/in/shouvik-sharma/",
-      "title": "Software Engineer",
-      "companyName": "Chime",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -725,9 +769,13 @@
       "id": "13511e40-7954-49b4-b052-99c3fdb4c400",
       "username": "Vince Kohli",
       "linkedin": "https://www.linkedin.com/in/vincekohli/",
-      "title": "Strategic Advisor",
-      "companyName": "Google Deepmind",
+      "companyName": null,
       "judged": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -775,8 +823,7 @@
       "id": "01f599b9-aba3-4925-a14e-b2a6ac5278b2",
       "username": "Abhi Vasanth",
       "linkedin": "https://www.linkedin.com/in/abhinandanvasanthin/",
-      "title": "Senior Data Engineer",
-      "companyName": "Pacific Gas and Electric Company",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Sports World Cup Hackathon",
@@ -870,7 +917,6 @@
       "id": "c9427e44-23c3-41b4-892c-bc9ceeeb11df",
       "username": "Ayush Ojha",
       "linkedin": "https://www.linkedin.com/in/ayushozha/",
-      "title": "Devrel",
       "companyName": "Wasmer",
       "judged": [
         {
@@ -998,8 +1044,7 @@
       "id": "cc853936-97be-4466-aa48-ef2df44199e3",
       "username": "Martina Beg",
       "linkedin": "https://www.linkedin.com/in/martinabeg/",
-      "title": "GTM Lead",
-      "companyName": "Abaka AI",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [
@@ -1018,8 +1063,7 @@
       "id": "9df2ae20-42b2-4402-817c-e86584b16a53",
       "username": "Ann Cai",
       "linkedin": "https://www.linkedin.com/in/qianjiangwork/",
-      "title": "Product Designer",
-      "companyName": "Microsoft",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Wizard Hackathon",
@@ -1037,8 +1081,7 @@
       "id": "2f59f73a-bf58-415b-a57c-6032b2d403f4",
       "username": "Mahek Pervez",
       "linkedin": "https://www.linkedin.com/in/mahekparvez/",
-      "title": "Tech Content Creator",
-      "companyName": "Instagram",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Wizard Hackathon",
@@ -1056,8 +1099,7 @@
       "id": "70ee12c4-b8b1-4e2f-8222-94be68325a31",
       "username": "Kolliakal Rupesh",
       "linkedin": "https://www.linkedin.com/in/kollaikalrupesh/",
-      "title": "Applied AI Engineer",
-      "companyName": "WayLine",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1080,8 +1122,7 @@
       "id": "e4cd14e9-fc89-434b-bd7e-f61ec32df501",
       "username": "Katherine Brough",
       "linkedin": "https://www.linkedin.com/in/katherine-brough-751682113",
-      "title": "Founder",
-      "companyName": "NuPath AI",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1104,9 +1145,13 @@
       "id": "a6f949f8-76ce-4ab5-9b56-7e5734cbcf7f",
       "username": "Anya Ozmen",
       "linkedin": "https://www.linkedin.com/in/anyakaryaozmen/",
-      "title": "Founder",
-      "companyName": "Gameer",
+      "companyName": null,
       "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -1143,8 +1188,7 @@
       "id": "469b38c7-fdd4-4dca-aac6-324b2465ee30",
       "username": "Zhi Ling",
       "linkedin": "https://www.linkedin.com/in/zhilinglim/",
-      "title": "Founder",
-      "companyName": "Attrilo",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Zero Human Startup Hackathon",
@@ -1172,8 +1216,7 @@
       "id": "1c4e8541-8a18-4ee6-9fe8-a9c59b5ef2e7",
       "username": "Elaine H",
       "linkedin": "https://www.linkedin.com/in/elaine-hladik/",
-      "title": "Founding Grwth",
-      "companyName": "Clera",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1197,8 +1240,7 @@
       "id": "16de374b-2c62-47b3-aa5e-f2168a2fdcbc",
       "username": "Eeshan Gulhati",
       "linkedin": "https://www.linkedin.com/in/eshaangulati/",
-      "title": "Founder",
-      "companyName": "Argide",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1216,8 +1258,7 @@
       "id": "ba049bb6-5502-4d46-81dd-cb0d9a079c0d",
       "username": "Devinder Sodhi",
       "linkedin": "https://www.linkedin.com/in/devindersodhi/",
-      "title": "Founder",
-      "companyName": "Learning Layer Labs",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1235,8 +1276,7 @@
       "id": "e79c5014-59c9-4f6c-90e8-1d8a0fc2f7c7",
       "username": "Dathan Guiley",
       "linkedin": "https://www.linkedin.com/in/dathan-guiley/",
-      "title": "Founder",
-      "companyName": "WildLife Agency LLC",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1254,8 +1294,7 @@
       "id": "0b3f9617-f260-4187-a555-062ab8689b40",
       "username": "Ruomeng Sun",
       "linkedin": "https://www.linkedin.com/in/ruomengsun/",
-      "title": "GTM",
-      "companyName": "Photon.codes",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1279,7 +1318,6 @@
       "id": "2ebe8a14-50a7-4576-bc2c-c1ca508814ee",
       "username": "Harnoor Singh",
       "linkedin": "https://www.linkedin.com/in/iharnoor/",
-      "title": "DevRel",
       "companyName": "HydraDB",
       "judged": [
         {
@@ -1311,8 +1349,7 @@
       "id": "a036fe7c-a768-4261-a08d-6bdb458a505c",
       "username": "Katherine Gao",
       "linkedin": "https://www.linkedin.com/in/katherine-siyi-gao-853095204/",
-      "title": "Founder",
-      "companyName": "Stealth",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1330,8 +1367,7 @@
       "id": "3c95a6ff-9bb1-45de-b010-ca066adfb8c2",
       "username": "Haruka Takamori",
       "linkedin": "https://www.linkedin.com/in/haruka-takamori-morimori/",
-      "title": "Co-Founder",
-      "companyName": "Svyal",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -1349,8 +1385,7 @@
       "id": "27810087-f831-49ab-a042-5450121608fd",
       "username": "Wendy Wang",
       "linkedin": "https://www.linkedin.com/in/wendianwang/",
-      "title": "Computer Teaching Assistant",
-      "companyName": "Welsey College",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -1373,8 +1408,7 @@
       "id": "bb06d11d-5b27-48db-9f30-a81b30cbe339",
       "username": "Fabian C",
       "linkedin": "https://www.linkedin.com/in/fabian-c-544a10276/",
-      "title": "Founding Engineer",
-      "companyName": "Clera",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -1392,7 +1426,6 @@
       "id": "2bf73a5a-0a21-4efb-96ed-4560a0e2044c",
       "username": "Chelsey Huang",
       "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-      "title": "Co-Founder",
       "companyName": "Finchip AI",
       "judged": [
         {
@@ -1412,6 +1445,11 @@
         }
       ],
       "spoke": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        },
         {
           "eventName": "Zero Human Startup Hackathon",
           "slug": "zero-human-startup-hackathon-mvd90q80",
@@ -1494,7 +1532,6 @@
       "id": "3ba0ec20-3861-40da-90c4-41a0e1eabc29",
       "username": "Coco Wang",
       "linkedin": "https://www.linkedin.com/in/coco-wang-28781b87/",
-      "title": "GTM",
       "companyName": "Finchip AI",
       "judged": [],
       "spoke": [],
@@ -1547,7 +1584,6 @@
       "id": "bcb420be-2b7d-40ac-b640-a61bb0194148",
       "username": "Gary Yang",
       "linkedin": "https://www.linkedin.com/in/gary-yangge/",
-      "title": "Founding Partner",
       "companyName": "Finchip AI",
       "judged": [
         {
@@ -1595,7 +1631,6 @@
       "id": "9623f78c-9180-4594-ba43-9dc70f073d6f",
       "username": "Dave Neilsan",
       "linkedin": "https://www.linkedin.com/in/dnielsen/",
-      "title": "Founding Head of DevRel",
       "companyName": "Cognee",
       "judged": [
         {
@@ -1621,7 +1656,6 @@
       "id": "fe33565d-c604-4e00-a041-810631800cfe",
       "username": "Ofer Mendelevitch",
       "linkedin": "https://www.linkedin.com/in/ofermend/",
-      "title": "Head of DevRel",
       "companyName": "BAND",
       "judged": [
         {
@@ -1669,7 +1703,6 @@
       "id": "58551e72-eca6-4e63-bb8e-466194849542",
       "username": "Quinn Leng",
       "linkedin": "https://www.linkedin.com/in/suanmiao/",
-      "title": "Co-Founder",
       "companyName": "Kylon",
       "judged": [
         {
@@ -1707,7 +1740,6 @@
       "id": "6a0cdb5d-4781-4dc9-b308-bc978015a90e",
       "username": "Christina Bowllan",
       "linkedin": "https://www.linkedin.com/in/christina-bowllan-074563177/",
-      "title": "Founding Team",
       "companyName": "Kylon",
       "judged": [
         {
@@ -1790,7 +1822,6 @@
       "id": "e7bbfc41-2193-436f-bce6-a67804dfabc0",
       "username": "Eva Reader",
       "linkedin": "https://www.linkedin.com/in/evareder/",
-      "title": "Founder",
       "companyName": "GrowthMasters",
       "judged": [
         {
@@ -1822,7 +1853,6 @@
       "id": "5bc4a584-3ae5-4950-805e-d7dec6195dd1",
       "username": "Juan Felipe Campos",
       "linkedin": "https://www.linkedin.com/in/juanfelipecampos/",
-      "title": "Founder",
       "companyName": "GrowthMasters",
       "judged": [
         {
@@ -1848,9 +1878,13 @@
       "id": "e7f933ee-cc4d-45f1-bc1a-2fa5860be7b2",
       "username": "Amitabh Das",
       "linkedin": "https://www.linkedin.com/in/das-amitabh/",
-      "title": "Founder",
       "companyName": "Agent OS",
       "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -1951,7 +1985,6 @@
       "id": "7abf0d6b-1aee-4860-b564-1ab69b9e2ed8",
       "username": "Rene Turcios",
       "linkedin": "https://www.linkedin.com/in/reneturcios/",
-      "title": "Ambdassedor",
       "companyName": "Replit",
       "judged": [],
       "spoke": [
@@ -1989,8 +2022,7 @@
       "id": "e7cb1995-2c06-4bc3-9540-1851d883b428",
       "username": "Barada Sahu",
       "linkedin": "https://www.linkedin.com/in/baradas/",
-      "title": "Technical Founder",
-      "companyName": "Mason",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -2008,7 +2040,6 @@
       "id": "6c7ce050-8536-48aa-8697-e0225bf83981",
       "username": "Tejal Rangdal",
       "linkedin": "https://www.linkedin.com/in/tejalrangdal/",
-      "title": "Co-Founder",
       "companyName": "Brain2",
       "judged": [],
       "spoke": [],
@@ -2028,8 +2059,7 @@
       "id": "2a98f550-94d7-441b-9b24-9859e5fb75c3",
       "username": "JJ Caffey",
       "linkedin": "https://www.linkedin.com/in/sarahjjcaffey/",
-      "title": "Angel Investor and Co Founder",
-      "companyName": "Venture Foragers",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Pitch Competition",
@@ -2052,7 +2082,6 @@
       "id": "674351b1-5833-4a82-8871-c66201154e26",
       "username": "Rebecca Burd",
       "linkedin": "https://www.linkedin.com/in/rebecca-burd/",
-      "title": "GTM",
       "companyName": "Tigris Data",
       "judged": [],
       "spoke": [],
@@ -2072,7 +2101,6 @@
       "id": "d010c64f-9835-4a5e-a9bf-78003502b085",
       "username": "Arjun Chintapalli",
       "linkedin": "https://www.linkedin.com/in/arjun-chintapalli/",
-      "title": "Co-Founder",
       "companyName": "Retriver AI",
       "judged": [
         {
@@ -2098,7 +2126,6 @@
       "id": "939c0411-0eae-40d6-a22a-6fc63e750374",
       "username": "Petros Hong",
       "linkedin": "https://www.linkedin.com/in/petroshong/",
-      "title": "DevRel",
       "companyName": "Apify",
       "judged": [
         {
@@ -2148,7 +2175,6 @@
       "id": "e4f59da5-9d7e-4678-9efd-83a0f8055453",
       "username": "Devon Kelly",
       "linkedin": "https://www.linkedin.com/in/devon-kelley-0333a674/",
-      "title": "Founder",
       "companyName": "Kalibr",
       "judged": [
         {
@@ -2174,7 +2200,6 @@
       "id": "e67ec570-5118-4654-978c-2a53bbdedcc6",
       "username": "Bhavani Kalisetty",
       "linkedin": "https://www.linkedin.com/in/bhavani-kalisetty/",
-      "title": "Co-Founder",
       "companyName": "Retriver AI",
       "judged": [
         {
@@ -2200,7 +2225,6 @@
       "id": "49bc8e3c-debd-4579-a9be-6cd567058dd9",
       "username": "Hazal Mestci",
       "linkedin": "https://www.linkedin.com/in/hazalmestci/",
-      "title": "DevRel",
       "companyName": "Render",
       "judged": [
         {
@@ -2226,8 +2250,7 @@
       "id": "e2af9075-633b-48b5-9f4e-ede03672bbb1",
       "username": "Aviral Bharadwaj",
       "linkedin": "https://www.linkedin.com/in/aviral-bhardwaj/",
-      "title": "Founder",
-      "companyName": "Devnovate",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [
@@ -2293,7 +2316,6 @@
       "id": "76666c01-c717-400b-9c66-2fdf6df8905d",
       "username": "Lukas Bekr",
       "linkedin": "https://www.linkedin.com/in/lukasbekr/",
-      "title": "DevRel",
       "companyName": "Apify",
       "judged": [
         {
@@ -2325,7 +2347,6 @@
       "id": "f481c0e0-c88f-4ecd-b329-e0ed512b4035",
       "username": "Marijan Cipcic",
       "linkedin": "https://www.linkedin.com/in/marijan-cipcic-9bab3049/",
-      "title": "DevRel",
       "companyName": "Daytona",
       "judged": [
         {
@@ -2351,7 +2372,6 @@
       "id": "39c7927a-d6e1-4dff-ae5a-6b0de2904ff5",
       "username": "Borna Perak",
       "linkedin": "https://www.linkedin.com/in/bornaperak/",
-      "title": "DevRel",
       "companyName": "Daytona",
       "judged": [
         {
@@ -2383,7 +2403,6 @@
       "id": "c8d7e836-bbd7-4ae8-8fca-15af3d3bfb50",
       "username": "Madison Lee",
       "linkedin": "https://www.linkedin.com/in/madison-lee-a31234126/",
-      "title": "Founding Partnerships Lead",
       "companyName": "You.com",
       "judged": [
         {
@@ -2420,7 +2439,6 @@
       "id": "71fda600-99d7-423c-a98b-bf83055beaf1",
       "username": "Mariane Bekker",
       "linkedin": "https://www.linkedin.com/in/marianebekker/",
-      "title": "Head of Developer Relationships",
       "companyName": "You.com",
       "judged": [
         {
@@ -2457,7 +2475,6 @@
       "id": "310cd184-dcaf-4d74-ac3a-0032c4b9239e",
       "username": "Mansi More",
       "linkedin": "https://www.linkedin.com/in/mansimore9/",
-      "title": "AI Growth Engineer",
       "companyName": "RocketRide",
       "judged": [
         {
@@ -2538,7 +2555,6 @@
       "id": "92b04cf1-8ccf-49e8-b0c8-9a3544b44ae5",
       "username": "Amina Ebrahim",
       "linkedin": "https://www.linkedin.com/in/aminaebraham/",
-      "title": "Chief Operating Officer",
       "companyName": "Growing Pies",
       "judged": [
         {
@@ -2564,7 +2580,6 @@
       "id": "f018a7e1-c984-4ad5-b9d3-869bd6c63f5f",
       "username": "Robin Meister",
       "linkedin": "https://www.linkedin.com/in/robinmeister/",
-      "title": "Partnership Manager",
       "companyName": "Unlimit",
       "judged": [],
       "spoke": [
@@ -2601,7 +2616,6 @@
       "id": "4a6df53d-5019-43ad-a19e-10e208e26e7b",
       "username": "Gary Qi",
       "linkedin": "https://www.linkedin.com/in/qi-zhen/",
-      "title": "Devrel",
       "companyName": "TRAE",
       "judged": [
         {
@@ -2633,8 +2647,7 @@
       "id": "4082d0c7-8de9-40f4-b80b-1bc657231853",
       "username": "Alice Shikova",
       "linkedin": "https://www.linkedin.com/in/alice-shikova-36a708194/",
-      "title": "Heat of GTM and Relations",
-      "companyName": "Space ID",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -2658,8 +2671,7 @@
       "id": "1e6aa577-f0fb-408e-9e9d-4039d69fc7e4",
       "username": "Pramod Thebe",
       "linkedin": "https://www.linkedin.com/in/pramodthebe/",
-      "title": "Co-Founder",
-      "companyName": "Hi Tuto",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -2712,7 +2724,6 @@
       "id": "5e741a93-4420-4cbe-b002-f65dc37328fb",
       "username": "Natalia Mendez",
       "linkedin": "https://www.linkedin.com/in/natalia-mendez-0425a6212/",
-      "title": "Developer Relations and Events Intern",
       "companyName": "Synk",
       "judged": [],
       "spoke": [],
@@ -2738,7 +2749,6 @@
       "id": "47b22c7f-d158-4ab3-b4e9-d60014f79d1e",
       "username": "Javier Garza",
       "linkedin": "https://www.linkedin.com/in/jjgarza/",
-      "title": "Developer Advocate",
       "companyName": "Synk",
       "judged": [],
       "spoke": [
@@ -2776,7 +2786,6 @@
       "id": "947a945f-84c7-4ef5-893d-33791fb876ed",
       "username": "Ali Can Acar",
       "linkedin": "https://www.linkedin.com/in/alicanacar/",
-      "title": "Founder",
       "companyName": "AutonomLayer",
       "judged": [],
       "spoke": [],
@@ -2802,8 +2811,7 @@
       "id": "c22f56cc-f5ff-49c7-a8ca-6e4cc887d732",
       "username": "Kimson Doan",
       "linkedin": "https://www.linkedin.com/in/kimsondoan/",
-      "title": "Content Strategist",
-      "companyName": "Kataria Digital",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -2821,8 +2829,7 @@
       "id": "994608b0-11c4-4fb3-9238-521f3caf211f",
       "username": "Stella Xiao",
       "linkedin": "https://www.linkedin.com/in/stella-xiao/",
-      "title": "Co Founder",
-      "companyName": "Satorial",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -2840,7 +2847,6 @@
       "id": "89ae7b35-aef0-456e-8d9c-1b9f3d484fd1",
       "username": "Emily Viscia",
       "linkedin": "https://www.linkedin.com/in/emily-viscia-483043269/",
-      "title": "Developer and Events Intern",
       "companyName": "Synk",
       "judged": [],
       "spoke": [],
@@ -2866,8 +2872,7 @@
       "id": "ecfab5f3-8219-46a2-a4fa-d6c078cf48af",
       "username": "Selina Bian",
       "linkedin": "https://www.linkedin.com/in/yingxuan-selina-bian/",
-      "title": "GTM",
-      "companyName": "Stealth",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -2890,8 +2895,7 @@
       "id": "96ec51bb-8b7e-4d78-8203-27ddce7b2a31",
       "username": "Adeep Choomarun",
       "linkedin": "https://www.linkedin.com/in/adeep-chooramun/",
-      "title": "Co Founder & CEO",
-      "companyName": "Venture Bridge Hub",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -2910,8 +2914,7 @@
       "id": "93cb02eb-2a7c-4542-947c-de0bbc13cb24",
       "username": "Angie Diaz",
       "linkedin": "https://www.linkedin.com/in/angie0209/",
-      "title": "Coding Instructor",
-      "companyName": "CodeAdvantage",
+      "companyName": null,
       "judged": [],
       "spoke": [],
       "sponsored": [],
@@ -2929,7 +2932,6 @@
       "id": "c4da02a5-b89a-4d64-873a-1ed9a67f33ef",
       "username": "Sumit Jadgale",
       "linkedin": "https://www.linkedin.com/in/sumitjagdale/",
-      "title": "Founder",
       "companyName": "Sartorial",
       "judged": [
         {
@@ -2995,9 +2997,13 @@
       "id": "3beab1c8-0b4f-412f-b387-ca3305558114",
       "username": "Aria Shi",
       "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
-      "title": "Head of GTM",
       "companyName": "AdaL",
       "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -3010,6 +3016,11 @@
         }
       ],
       "spoke": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -3044,6 +3055,36 @@
       ],
       "hosted": [
         {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        },
+        {
+          "eventName": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+          "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+          "eventDate": "2026-12-05"
+        },
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        },
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        },
+        {
+          "eventName": "AI Video Night",
+          "slug": "ai-video-night-my4b9vvs",
+          "eventDate": "2026-11-03"
+        },
+        {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
           "eventDate": "2026-10-19"
@@ -3066,8 +3107,7 @@
       "id": "0ff4ed95-6d09-4448-95f7-005a1bc03b5e",
       "username": "Julie Zhu",
       "linkedin": "https://www.linkedin.com/in/yunruizhu/",
-      "title": "Head of Design",
-      "companyName": "Meitu",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Build your Co Founder Hackathon",
@@ -3085,7 +3125,6 @@
       "id": "c2ffd60e-ae2f-4289-8e22-c92df4076a50",
       "username": "Clarie Kwon",
       "linkedin": "https://www.linkedin.com/in/hayoungclairekwon/",
-      "title": "CTO",
       "companyName": "San Francisco General Intelligence Laboratory",
       "judged": [
         {
@@ -3109,9 +3148,18 @@
       "id": "815240df-a781-491e-a9e3-83b3f56828d7",
       "username": "Ali Amjad",
       "linkedin": "https://www.linkedin.com/in/ali-amjad-a80732137/",
-      "title": "Research Fellow",
-      "companyName": "R42 Group",
+      "companyName": null,
       "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -3133,7 +3181,6 @@
       "id": "b3565ada-8d9c-4b5a-8535-3f775711aadc",
       "username": "Sean Chiu",
       "linkedin": "https://www.linkedin.com/in/seanchiuai/",
-      "title": "Head of Ambassedor",
       "companyName": "Builder Base",
       "judged": [],
       "spoke": [
@@ -3165,12 +3212,22 @@
       "id": "b939a155-68e5-4bd1-9136-a0f8813a423e",
       "username": "Deepak Chawla",
       "linkedin": "https://www.linkedin.com/in/deepakchawla1307/",
-      "title": "Founder",
       "companyName": "AIHouse",
       "judged": [],
       "spoke": [],
       "sponsored": [],
-      "hosted": [],
+      "hosted": [
+        {
+          "eventName": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+          "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+          "eventDate": "2026-12-05"
+        },
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        }
+      ],
       "partnered": [
         {
           "eventName": "BuildFest: Demos and Challenges",
@@ -3185,7 +3242,6 @@
       "id": "7cb32278-5075-4c6c-a7b4-10ba36d40e4a",
       "username": "Gary Li",
       "linkedin": "https://www.linkedin.com/in/yungang-gary-li/",
-      "title": "Head of Growth",
       "companyName": "Articuler AI",
       "judged": [],
       "spoke": [],
@@ -3229,7 +3285,6 @@
       "id": "00d224c5-5b6f-41af-9927-5f6e5529fb2d",
       "username": "Vin Wanfan",
       "linkedin": "https://www.linkedin.com/in/vinwanfan/",
-      "title": "Founder",
       "companyName": "BridgeUS",
       "judged": [],
       "spoke": [
@@ -3284,12 +3339,26 @@
       "id": "6d4f7208-29cf-4c48-bfe1-251f043a891c",
       "username": "Alex Marin",
       "linkedin": "https://www.linkedin.com/in/alex-marin-83b369113/",
-      "title": "Founder",
       "companyName": "NerdConf",
       "judged": [],
       "spoke": [],
       "sponsored": [],
       "hosted": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        },
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        },
+        {
+          "eventName": "AI Video Night",
+          "slug": "ai-video-night-my4b9vvs",
+          "eventDate": "2026-11-03"
+        },
         {
           "eventName": "BuildFest: Demos and Challenges",
           "slug": "buildfest-demos-and-challenges-muj6rws3",
@@ -3316,7 +3385,6 @@
       "id": "a0e5bad4-947c-4169-8c72-7cc7206a7870",
       "username": "Yezhisai Murugesan",
       "linkedin": "https://www.linkedin.com/in/yezhisaim/",
-      "title": "Founder",
       "companyName": "Ask the W",
       "judged": [
         {
@@ -3381,7 +3449,6 @@
       "id": "e4c98c71-6202-403c-8642-ee0a92ddb1f0",
       "username": "Sofia Kao",
       "linkedin": "https://www.linkedin.com/in/sofia-kao/",
-      "title": "Co-Founder",
       "companyName": "Flatkey",
       "judged": [],
       "spoke": [
@@ -3418,7 +3485,6 @@
       "id": "9ab3236d-008f-4547-ba2f-cc42b43c74d2",
       "username": "Jakob Prince",
       "linkedin": "https://www.linkedin.com/in/jakobprince/",
-      "title": "AI Strategist",
       "companyName": "PromptQL",
       "judged": [
         {
@@ -3461,7 +3527,6 @@
       "id": "9f5f0ff5-b502-4277-a350-f2644fa4dffa",
       "username": "Stefano Manesse",
       "linkedin": "https://www.linkedin.com/in/stefano-manese/",
-      "title": "Events Coordinator",
       "companyName": "N8N",
       "judged": [],
       "spoke": [],
@@ -3481,12 +3546,16 @@
       "id": "6226d658-17e8-4088-8bf0-1e5d31f4e2d9",
       "username": "Annie Liao",
       "linkedin": "https://www.linkedin.com/in/annieliaoo/",
-      "title": "Founder",
       "companyName": "BuildClub",
       "judged": [],
       "spoke": [],
       "sponsored": [],
       "hosted": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -3513,7 +3582,6 @@
       "id": "501267ae-fd25-4999-a3ab-33d53ca48df4",
       "username": "Kaia Colban",
       "linkedin": "https://www.linkedin.com/in/kaia-colban-13a415a2/",
-      "title": "CPO",
       "companyName": "Lore",
       "judged": [],
       "spoke": [
@@ -3545,7 +3613,6 @@
       "id": "86cd7615-f0ca-4141-9ce6-6bd901f0acd2",
       "username": "Josh Shulman",
       "linkedin": "https://www.linkedin.com/in/jdshulman/",
-      "title": "Product Marketing Manager",
       "companyName": "We Are Developers",
       "judged": [],
       "spoke": [],
@@ -3565,7 +3632,6 @@
       "id": "4adac916-2caf-43dc-9f5a-e211c4297876",
       "username": "Jason Gellman",
       "linkedin": "https://www.linkedin.com/in/jason-gellman/",
-      "title": "Partnerships and GTM",
       "companyName": "Massive",
       "judged": [],
       "spoke": [
@@ -3591,7 +3657,6 @@
       "id": "d064f858-0926-433e-be80-57492fdfc7b0",
       "username": "Sean Er",
       "linkedin": "https://www.linkedin.com/in/seaner/",
-      "title": "Co Founder & CTO",
       "companyName": "LightSage",
       "judged": [],
       "spoke": [
@@ -3617,7 +3682,6 @@
       "id": "55c65942-2550-428b-bd67-f7927bb8d4e6",
       "username": "Michelle Le Ma",
       "linkedin": "https://www.linkedin.com/in/aiglobalcampus/",
-      "title": "Founder",
       "companyName": "AI Global Campus",
       "judged": [],
       "spoke": [],
@@ -3637,8 +3701,7 @@
       "id": "3008c188-39cc-4014-8ad8-8e9da7d110a7",
       "username": "Ash Bao",
       "linkedin": "https://www.linkedin.com/in/ashbao/",
-      "title": "Head of Marketing",
-      "companyName": "Gruve",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Build your Co Founder Hackathon",
@@ -3656,8 +3719,7 @@
       "id": "37705903-375b-4c0c-9c81-7f6169dc6c8f",
       "username": "David Li",
       "linkedin": "https://www.linkedin.com/in/davidy-li/",
-      "title": "Co-Founder",
-      "companyName": "Induction Labs",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Build your Co Founder Hackathon",
@@ -3675,8 +3737,7 @@
       "id": "51dea9d5-ebfb-485b-b9d3-3d490e4d8520",
       "username": "Mia Yang",
       "linkedin": "https://www.linkedin.com/in/miadiyang",
-      "title": "AI Product Manager",
-      "companyName": "Baidu USA",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Build your Co Founder Hackathon",
@@ -3694,8 +3755,7 @@
       "id": "7dd76f6b-6a8e-4031-bba1-0a6bb980ed1c",
       "username": "Ali Amjad",
       "linkedin": "https://www.linkedin.com/in/ali-amjad-a80732137a",
-      "title": "Research Fellow",
-      "companyName": "R42 Group",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Zero Human Startup Hackathon",
@@ -3713,7 +3773,6 @@
       "id": "f57aa942-44ad-4165-ad5a-8600a5bcff68",
       "username": "Dwyane Campbell",
       "linkedin": "https://www.linkedin.com/in/dcampbell1987/",
-      "title": "Founder",
       "companyName": "Medallion Substack",
       "judged": [],
       "spoke": [],
@@ -3745,7 +3804,6 @@
       "id": "e2fc22cb-9496-411b-9cf6-dd98a6473a59",
       "username": "Ash Kumara",
       "linkedin": "https://www.linkedin.com/in/ashkumra/",
-      "title": "Chapter Leader",
       "companyName": "AI Collective",
       "judged": [],
       "spoke": [
@@ -3771,7 +3829,6 @@
       "id": "012d2990-720c-4054-9f42-7079ff65d67c",
       "username": "Irka Pawloski",
       "linkedin": "https://www.linkedin.com/in/irkapawlowski/",
-      "title": "Founder",
       "companyName": "Prelint",
       "judged": [
         {
@@ -3819,7 +3876,6 @@
       "id": "6e829cb6-5dce-46f7-8fcd-26d3e52a644b",
       "username": "Jiayu Shi",
       "linkedin": "https://www.linkedin.com/in/jiayu-jasper-shi/",
-      "title": "Founder",
       "companyName": "Paritok",
       "judged": [
         {
@@ -3867,7 +3923,6 @@
       "id": "20377afb-57ed-4a14-b323-64e8460e44f7",
       "username": "Luzhou Chen",
       "linkedin": "https://www.linkedin.com/in/luzhuochen",
-      "title": "Co-Founder",
       "companyName": "Paritok",
       "judged": [
         {
@@ -3904,7 +3959,6 @@
       "id": "20ebdb4b-22c7-4d7c-8e05-87f940bbb6f2",
       "username": "Seth Cadwell",
       "linkedin": "https://www.linkedin.com/in/oceanseth/",
-      "title": "Founder",
       "companyName": "Masky AI",
       "judged": [
         {
@@ -3936,8 +3990,7 @@
       "id": "51859820-db4d-428f-a84d-8f0d9f037dae",
       "username": "Chetan Jannu",
       "linkedin": "https://www.linkedin.com/in/chetansandeeprenu",
-      "title": "Software Engineer",
-      "companyName": "Superhuman",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Universal Hackathon",
@@ -3955,7 +4008,6 @@
       "id": "1ed3ed9f-0067-403f-ae17-7f1f2aeb97e1",
       "username": "Hannah Kwon",
       "linkedin": "https://www.linkedin.com/in/hannahkwon1/",
-      "title": "Software Engineer",
       "companyName": "Amazon",
       "judged": [
         {
@@ -3979,7 +4031,6 @@
       "id": "4450b872-09cb-4f64-87a6-268c9b3ca160",
       "username": "Sahar Mor",
       "linkedin": "​ https://www.linkedin.com/in/sahar-mor",
-      "title": "Founder",
       "companyName": "Bond AI",
       "judged": [],
       "spoke": [
@@ -3990,7 +4041,18 @@
         }
       ],
       "sponsored": [],
-      "hosted": [],
+      "hosted": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
       "partnered": [
         {
           "eventName": "Universal Hackathon",
@@ -4011,7 +4073,6 @@
       "id": "5cb2660f-1902-47cb-a980-c96be49be67e",
       "username": "​Laura Cruickshanks",
       "linkedin": "https://www.linkedin.com/in/mslauraliu",
-      "title": "Head of Community",
       "companyName": "PromptQL",
       "judged": [
         {
@@ -4037,7 +4098,6 @@
       "id": "ccf7f874-970c-43af-8bf6-655b51200ed2",
       "username": "Aniket Maurya",
       "linkedin": "https://www.linkedin.com/in/aniketmaurya/",
-      "title": "Founder",
       "companyName": "Celesto AI",
       "judged": [
         {
@@ -4069,7 +4129,6 @@
       "id": "3ac3d7f2-96ab-422d-bc3f-16859efce403",
       "username": "Jessica Zhang",
       "linkedin": "https://www.linkedin.com/in/jessicazhang999/?isSelfProfile=false",
-      "title": "Founder",
       "companyName": "GenAI Assembling",
       "judged": [],
       "spoke": [],
@@ -4089,7 +4148,6 @@
       "id": "757e6817-2578-4d89-ada3-b0fd365c76bd",
       "username": "Scarlett Xiao",
       "linkedin": "https://www.linkedin.com/in/xiaog100",
-      "title": "Co-Founder",
       "companyName": "Glasser",
       "judged": [
         {
@@ -4104,6 +4162,11 @@
         }
       ],
       "spoke": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -4124,7 +4187,13 @@
           "companyName": "Glasser"
         }
       ],
-      "hosted": [],
+      "hosted": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
       "partnered": [],
       "volunteered": []
     },
@@ -4132,9 +4201,13 @@
       "id": "936f27da-ef37-4460-80fd-7cb11d244b21",
       "username": "Sarah Hatcher",
       "linkedin": "https://www.linkedin.com/in/sarah-hatcher-ai/",
-      "title": "Founder",
-      "companyName": "Kripke and Human Technology Alliance Institute",
+      "companyName": null,
       "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
         {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
@@ -4156,8 +4229,7 @@
       "id": "60529c75-c5e7-4797-b751-cc6b23e4ecef",
       "username": "Vibhu Dixit",
       "linkedin": "https://www.linkedin.com/in/vibhu-dixit-swe/",
-      "title": "Founding Engineer",
-      "companyName": "Casuro",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Universal Hackathon",
@@ -4175,8 +4247,7 @@
       "id": "e8615a14-661c-4882-8275-7342cc43e0bd",
       "username": "Anna Halianovska",
       "linkedin": "https://www.linkedin.com/in/anna-halianovska-3202723bb",
-      "title": "Operations Manager",
-      "companyName": "Startup Valley",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Universal Hackathon",
@@ -4194,8 +4265,7 @@
       "id": "378851dd-3710-415a-98cc-3928b905b82c",
       "username": "Ravi Kiran",
       "linkedin": "https://www.linkedin.com/in/ravi-kiran-b800991a5/",
-      "title": "Senior Software Engineer",
-      "companyName": "Amazon Web Services",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Universal Hackathon",
@@ -4213,8 +4283,7 @@
       "id": "7e4a80a5-0837-4a49-993f-8c2659229db4",
       "username": "Bhavya Gupta",
       "linkedin": "https://www.linkedin.com/in/bhavyagpt/",
-      "title": "Information Security Officer",
-      "companyName": "Stanford",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Universal Hackathon",
@@ -4225,6 +4294,760 @@
       "spoke": [],
       "sponsored": [],
       "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "9e5f6a8a-536a-41e4-9a48-2ac3e501aacd",
+      "username": "Sarah Wang",
+      "linkedin": "https://www.linkedin.com/in/sarahq-wang/",
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "fde6ab8d-fd32-43cb-89d1-3c695fb2375f",
+      "username": "Shogo Minami",
+      "linkedin": "https://www.linkedin.com/in/shogo-minami-854aa3126/",
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "2234c8fa-c0d5-41f1-b042-05478fe10ef3",
+      "username": "Ishaan Sehgal",
+      "linkedin": "https://www.linkedin.com/in/ishaan-sehgal/",
+      "companyName": "Omnara",
+      "judged": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "f10b52b4-66e4-45dd-8ce2-13d1ffae2c3b",
+      "username": "Adam O'Donnell",
+      "linkedin": "https://www.linkedin.com/in/adamfodonnell/",
+      "companyName": "Auth0",
+      "judged": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "5c6ab865-942f-4dc4-a256-c4927c8c85a2",
+      "username": "Bernhard Hausleitner",
+      "linkedin": "https://www.linkedin.com/in/hausleitnerb/",
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "59823d13-260b-41ea-868e-2ce37d4148ad",
+      "username": "Vishnu Krishnaprasad",
+      "linkedin": "https://www.linkedin.com/in/vishnukrishnaprasad/",
+      "companyName": "Agent37",
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "8f269e57-6a68-4559-99bd-041636cc1693",
+      "username": "Selçuk Atlı",
+      "linkedin": "https://www.linkedin.com/in/selcukatli/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "96ed50fd-d93b-4c6e-ab21-6107eb463ae4",
+      "username": "Faiyam Rahman",
+      "linkedin": "https://www.linkedin.com/in/faiyam-rahman/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "ab06bb92-0612-4bbb-943c-d742affcd5f2",
+      "username": "Bailey Spell",
+      "linkedin": "https://www.linkedin.com/in/bailey-spell-b487ab149/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "df47b23d-c5b6-4a73-ac4b-90fcfa2d5141",
+      "username": "Kobe Wang",
+      "linkedin": "https://www.linkedin.com/in/agentmemory/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "322618e2-05ca-4da5-86cd-5fd1a30caad4",
+      "username": "Syrus Akbary",
+      "linkedin": "https://www.linkedin.com/in/syrusakbary/",
+      "companyName": "Wasmer",
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "7cda97d8-1591-492c-a2d6-7c5689ee810c",
+      "username": "Pandelis Zembashis",
+      "linkedin": "https://www.linkedin.com/in/pandelis/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "1194e3e8-6c6b-4803-a018-9a44a16b4a9c",
+      "username": "Arushi Jain",
+      "linkedin": "https://www.linkedin.com/in/arushijain273/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "66322d30-e5c8-4fc9-9379-7cfd4cedafff",
+      "username": "Om Agarwal",
+      "linkedin": "https://www.linkedin.com/in/omagarwal02/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "91dad58b-d131-4396-85ea-2428a5ab2df8",
+      "username": "Ian Chou",
+      "linkedin": "https://www.linkedin.com/in/ian-chou/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "4d920f21-7110-4d6f-a584-edda483e3a84",
+      "username": "Yura Riphyak",
+      "linkedin": "https://www.linkedin.com/in/riphyak/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "f4f4a617-7b7a-4832-8377-6a9e276f30c4",
+      "username": "Runding Wang",
+      "linkedin": "https://www.linkedin.com/in/runding-wang/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "93e27b79-9ced-4e9b-a527-77e90354763e",
+      "username": "Diana Munoz Laredo",
+      "linkedin": "https://www.linkedin.com/in/diana-munoz-lar/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "fbe2300f-5be4-4016-b8fd-fc9928953cf5",
+      "username": "Vivek Shukla",
+      "linkedin": "https://www.linkedin.com/in/vivek-shukla-354977163/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "4f49de03-82f4-4cbd-b648-674806c4657a",
+      "username": "Liming Wu",
+      "linkedin": "https://www.linkedin.com/in/liming-wu-387bb0151/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "7b4f66e1-5e37-4295-a547-832cede5f135",
+      "username": "Amarachi Amaechi",
+      "linkedin": "https://www.linkedin.com/in/amaechi-amarachi/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        },
+        {
+          "eventName": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+          "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+          "eventDate": "2026-12-05"
+        },
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "d51b9790-f420-4820-b1ed-034f5e1c7209",
+      "username": "Jonathan Liem",
+      "linkedin": "https://www.linkedin.com/in/jonathan-liem/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "YC Agent Builder Demo Night",
+          "slug": "yc-agent-builder-demo-night-my4b9vn1",
+          "eventDate": "2026-12-10"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "4e705402-6872-446c-b178-b4ce70a0d161",
+      "username": "Subash Rajaseelan",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "c623a066-df19-4a9b-b9d2-164a286f7bca",
+      "username": "Jax Koh",
+      "linkedin": "https://www.linkedin.com/in/jaxkoh/",
+      "companyName": "AdaL",
+      "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        },
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "61794d47-c3c8-4b9c-aa97-cf233bfa5361",
+      "username": "Zubair Zafar",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "1892e293-3b9d-4c45-a850-e8f428b992b0",
+      "username": "NarasingaMoorthy V",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        },
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "aa17a635-9aeb-47a8-afd6-36535384366c",
+      "username": "Rakesh Kumar",
+      "linkedin": "https://www.linkedin.com/in/rakesh-visualstrategist/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+          "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+          "eventDate": "2026-12-05"
+        },
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "168a2323-d30e-4bd6-93e2-abaad08452de",
+      "username": "Vaibhavi Pai",
+      "linkedin": "https://www.linkedin.com/in/vaibhavi-pai/",
+      "companyName": "Lyzr",
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+          "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+          "eventDate": "2026-12-05"
+        },
+        {
+          "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+          "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+          "eventDate": "2026-11-19"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "c48732c5-52cd-4117-82d5-499e676b3df4",
+      "username": "Pratima Garg",
+      "linkedin": "https://www.linkedin.com/in/pratima-garg/",
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "spoke": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "e24f5eb4-1a41-470e-a9c9-a87341618dac",
+      "username": "Adnan Mohammed",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "b0923822-1a15-4aa6-a69a-c35afe76b988",
+      "username": "Abhishek Garg",
+      "linkedin": "https://www.linkedin.com/in/abhishek-garg-growth/",
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "76d4de17-94ea-4682-8e6f-20e4702bb035",
+      "username": "Ivan Smiljanic",
+      "linkedin": "https://www.linkedin.com/in/ivansmiljanic/",
+      "companyName": "Innovation Properties Group",
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Full-Stack Agents Hackathon",
+          "slug": "full-stack-agents-hackathon-my4b9vtj",
+          "eventDate": "2026-11-13"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "31a6e5c3-6983-4023-9e81-4df2e7cc1f6d",
+      "username": "Kathy Wang",
+      "linkedin": "https://www.linkedin.com/in/kathytwang/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "e9abe339-f803-4ac1-a39f-50ceaf4116df",
+      "username": "Xavier Huang",
+      "linkedin": "https://www.linkedin.com/in/xavierhuang1234/",
+      "companyName": "LingCode",
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "793bbc1b-d3ad-4285-88c3-18f138c581d6",
+      "username": "Farouk Ramzan",
+      "linkedin": "https://www.linkedin.com/in/faroukramzan/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "7b46857b-3399-4387-9097-6de69d0f70c1",
+      "username": "Kritika Ravichandran",
+      "linkedin": "https://www.linkedin.com/in/kritika-ravichandran-740578104/",
+      "companyName": "Partnr Network",
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Diwali night for AI founders",
+          "slug": "diwali-night-for-ai-founders-my4b9vup",
+          "eventDate": "2026-11-06"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "ca718d63-b14f-4fe6-8fc0-4da4514fc53e",
+      "username": "Lex Mustafin",
+      "linkedin": "https://www.linkedin.com/in/Lexmustafin/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "AI Video Night",
+          "slug": "ai-video-night-my4b9vvs",
+          "eventDate": "2026-11-03"
+        }
+      ],
       "partnered": [],
       "volunteered": []
     }

@@ -29,6 +29,8 @@ export interface PublicSponsorPackage {
   title: string;
   tagline: string | null;
   event: PackageEvent | null;
+  coverImageUrl: string | null;
+  photos: string[];
   tiers: SponsorTier[];
 }
 

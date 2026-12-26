@@ -48,7 +48,7 @@ Finally the teacher **carries the copies to school**: that's `git push`. Vercel 
 Think of it as a filing cabinet with three drawers:
 
 1. **`companies.json`** — one list of every sponsor/partner company (name, logo, website).
-2. **`people.json`** — one list of every person (name, LinkedIn, title, company — plus private email/phone/notes).
+2. **`people.json`** — one list of every person (name, LinkedIn and, if they belong to a saved sponsor or partner, that organization — plus private email/phone/notes).
 3. **`events/`** — one file **per event**. Inside each file is *everything* about that event: date, place, tracks, sponsors, prizes, schedule, judges, speakers, hosts, photos, links.
 
 Plus:
@@ -57,7 +57,7 @@ Plus:
 - **`settings.json`** — CMS settings: extra role names (MC, photographer…), community links (Discord, Luma), email setup, email templates.
 - **`assets/`** — the sponsorship pitch-deck PDF attached to sponsor emails.
 
-Events don't copy a person's details. They just say "person **#abc123** is a judge". When the public copy is built, the librarian looks up #abc123 and writes in their name and LinkedIn. That way if someone changes their title, it updates everywhere.
+Events don't copy a person's details. They just say "person **#abc123** is a judge". When the public copy is built, the librarian looks up #abc123 and writes in their name and LinkedIn. That way if someone changes their LinkedIn, it updates everywhere.
 
 ---
 

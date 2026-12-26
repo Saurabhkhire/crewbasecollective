@@ -24,7 +24,12 @@
     "createdAt": "2026-07-27T04:44:48.617Z",
     "updatedAt": "2026-07-30T21:29:17.510Z",
     "lumaLinks": [],
-    "eventbriteLinks": []
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -34,6 +39,7 @@
       "companyWebsite": "https://aigo.ai/",
       "companyLogo": "/images/companies/aigo-ai.jpg",
       "companyDescription": "Aigo is a Cognitive AI platform focused on building adaptive, self-learning AI systems that go beyond traditional large language models. Instead of relying on massive datasets and probabilistic generation, Aigo emphasizes continuous learning, reasoning, memory, and contextual understanding to create intelligent assistants for enterprise applications",
+      "resources": [],
       "representatives": []
     }
   ],
@@ -60,8 +66,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -69,7 +74,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
@@ -78,8 +82,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Senior Data Engineer",
-      "companyName": "Pacific Gas and Electric Company"
+      "companyName": null
     },
     {
       "username": "Pramod Thebe",
@@ -87,8 +90,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Co-Founder",
-      "companyName": "Hi Tuto"
+      "companyName": null
     }
   ],
   "volunteers": [],

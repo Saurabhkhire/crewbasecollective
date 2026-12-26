@@ -24,7 +24,12 @@
     "createdAt": "2026-08-08T18:29:59.496Z",
     "updatedAt": "2026-12-26T07:06:12.348Z",
     "lumaLink": null,
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [],

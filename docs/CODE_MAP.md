@@ -74,7 +74,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 |------|---------|
 | `Layout.tsx` | Admin shell + nav (Events, Sponsors & Partners → Companies, People, Settings) |
 | `Events.tsx` | Event list, create, delete, filters |
-| `EventDetail.tsx` | Big event editor with tabs: basics, tracks, sponsors, partners, prizes, schedule, speakers, judges, hosts, volunteers, associated, people, links, photos. Talks to `/api/admin/events/:id/detail` |
+| `EventDetail.tsx` | Big event editor with tabs: basics, rules & judging, tracks, sponsors, hosts (companies), partners, prizes, schedule, speakers, judges, hosted by (people), volunteers, associated, people, links, photos. Talks to `/api/admin/events/:id/detail` |
 | `Companies.tsx` | Company CRUD + logo upload + involvement view |
 | `SponsorPackages.tsx` | Sponsor package list + editor (tiers, split slider, benefit blocks), show/hide in public, deck preview. `SponsorPackagesManager` is also the "Sponsor packages" tab in `EventDetail.tsx` |
 | `People.tsx` | People CRUD, role assignments, filters, Send email |
@@ -101,10 +101,14 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 |------|---------|
 | `SendEmailModal.tsx` | Compose/preview/send invite, certificate, sponsorship emails |
 | `PasteImageField.tsx` | Upload by file or clipboard paste; supports named/sequential naming + sync |
+| `EventLinksField.tsx` | Event page links (source + address), each with a Sync button |
+| `EventSync.tsx` | `useEventSync()` and its parts: fills empty form fields from a link, the description, text or a file, and lists found rows to check. Used by Add Event and Basics |
+| `RowsField.tsx` | Small list of rows in a form: subtracks, sponsor resource links |
+| `RulesFields.tsx` | Rules / submission / judging text boxes, in Add Event and the "Rules & judging" tab |
+| `MainRecordFields.tsx` | Company / person details inside event forms; saves to Companies / People |
 | `SortableList.tsx` | Drag-and-drop reorder |
 | `MultiFilterSelect.tsx` | Multi-value filter dropdown + `matchesAnyFilter()` |
 | `SubRoleMultiSelect.tsx` | Sub-role chips |
-| `LinkListField.tsx` | Edit a list of URLs (Luma/Eventbrite) |
 
 ### `client/src/lib/`
 | File | Purpose |
@@ -144,6 +148,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | File | Status | Purpose |
 |------|--------|---------|
 | `src/cms-routes.ts` | 🟢 | All CMS endpoints (see docs/API.md) |
+| `src/import/` | 🟢 | Event import, rules only (no AI): `parse-text.ts`, `parse-page.ts` (Luma, Eventbrite, Partiful, schema.org, plain pages), `parse-table.ts` (CSV, xlsx), `dates.ts`, `draft.ts` (shapes), `match.ts` (finds saved companies/people, drops what the event has), `apply.ts` (saves), `routes.ts` |
 | `src/routes/forms.ts` | 🟢 | `POST /subscribe`, `POST /requests` |
 | `src/data/types.ts` | 🟢 | **Schema**: all types, enums, defaults, `slugify`, `newId`, `emptyEvent` |
 | `src/data/repository.ts` | 🟢 | File I/O for data/, CRUD helpers, role/involvement calculators, `buildDerivedData()` and public builders, settings load/save |

@@ -1,0 +1,378 @@
+{
+  "event": {
+    "id": "00cd4500-a71a-41bb-9f41-917f14d734a9",
+    "slug": "full-stack-agents-hackathon-my4b9vtj",
+    "name": "Full-Stack Agents Hackathon",
+    "type": "hackathon",
+    "description": "Most agents today can talk. Fewer can produce real output, operate real software, and carry context from one session to the next. This hackathon is about building agents that do all three.\n\nBuild a working prototype in one of three tracks: generative video, browser automation, or persistent memory. The day opens with a hands-on technical session on AdaL, the agentic video editor every team will build on. Projects are evaluated by a panel of judges.\n\nWhat to bring\nYour laptop and an idea, or come ready to find one (and a team) on the spot.",
+    "theme": null,
+    "dayLabel": "Fri, Nov 13",
+    "eventDate": "2026-11-13",
+    "endDate": null,
+    "startTime": "14:00",
+    "endTime": "21:00",
+    "location": "FOCUS Innovation Studio, 181 2nd St, San Francisco, CA 94105",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/adalagent-i97q"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": "- Teams of 1 to 4. Solo builders are welcome, and teams can form on site.\n- All projects must be built with AdaL. Create a demo video showcasing your project for the presentation.\n- Other tools can also be used.\n- All code must be written during the event. Existing libraries and APIs are fine.",
+    "submission": "Submit a public repo link and a demo of no more than 2 minutes before 8:00 PM.",
+    "judging": null,
+    "groupLink": "https://discord.gg/NK6pqXJnNf",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.159Z",
+    "updatedAt": "2026-12-26T11:03:31.196Z",
+    "lumaLink": "https://luma.com/adalagent-i97q",
+    "eventbriteLink": null
+  },
+  "tracks": [
+    {
+      "id": "5a2ae0bc-b44a-4e00-80b5-9ef6871e43c5",
+      "name": "AI Video Creation: From Idea to Final Cut",
+      "description": "Build an agent that takes a brief and produces a finished video. It should handle the script, scene generation, voiceover and edit as one end-to-end pipeline.\nExample: Build a video creation agent that takes a product idea, writes a script, generates scenes, adds voiceovers, and produces a ready-to-share video.",
+      "subtracks": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "c5f28d5f-e662-4f3e-88f3-1abe72cf6118",
+      "name": "Browser Automation: Let Agents Do the Browsing",
+      "description": "Build an agent that operates the web on a user's behalf: navigating multi-step flows, extracting structured data, and completing forms reliably across sites. Go-to-market workflows like account research, lead enrichment and CRM updates are fair game.\nExample: Build an agent that discovers relevant events, compares details across websites, fills out registration forms, and helps complete sign-ups.",
+      "subtracks": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "a08e2909-7067-4ebc-a1e2-07accf865156",
+      "name": "Agent Memory: Give Your Agents the Ability to Remember",
+      "description": "Build a memory layer that persists across sessions and across models, keeping decisions, preferences and project history as the agent switches between providers.\nExample: Build a shared memory system that lets you switch between AI models while preserving project history, preferences, decisions, and previous work.",
+      "subtracks": [],
+      "sortOrder": 2
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "b5a99ab8-744f-44c8-8718-801dad7877e6",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "6b087be3-c29c-4ae6-a810-6b25b2f9adc2",
+      "companyId": "5754b51e-8d51-454d-8e5f-c2099baf94d5",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "231446fc-45bc-466c-b666-ef58d304a753",
+      "companyId": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 2,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "91bedad1-3865-4bcb-a133-5b311d555844",
+      "companyId": "83c7b5bb-86f7-4280-97dd-a148e30452b6",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 3,
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "67e4c37c-1ba5-4209-88b3-dab3aae8ba2f",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "representatives": []
+    },
+    {
+      "id": "77100899-a9c3-4194-806e-ef3486fa3046",
+      "companyId": "279bcd4e-d16b-4918-b2c0-974a35d5ec47",
+      "customName": null,
+      "partnerType": "venue",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "representatives": []
+    },
+    {
+      "id": "014ca815-9e23-4c0b-a2a6-137d377495c7",
+      "companyId": "0465a7df-ba22-4853-a13c-c75ab3b274cb",
+      "customName": null,
+      "partnerType": "venue",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 2,
+      "representatives": []
+    },
+    {
+      "id": "6eba529e-4d07-438e-9c00-e0ced2a53e86",
+      "companyId": "17165d13-cf13-47a8-b4e4-fe98da9079bc",
+      "customName": null,
+      "partnerType": "community",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 3,
+      "representatives": []
+    }
+  ],
+  "prizes": [
+    {
+      "id": "5bb1b2b7-5a07-41d7-aed3-9277a0df1309",
+      "trackId": null,
+      "sponsorId": "b5a99ab8-744f-44c8-8718-801dad7877e6",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "first",
+      "customLabel": null,
+      "prizeName": "1 year of AdaL Pro",
+      "amount": "$200 value",
+      "currency": "USD",
+      "sortOrder": 0
+    },
+    {
+      "id": "03f6baab-4763-44c0-bd63-0c3fd50583d0",
+      "trackId": null,
+      "sponsorId": "b5a99ab8-744f-44c8-8718-801dad7877e6",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "second",
+      "customLabel": null,
+      "prizeName": "6 months of AdaL Pro",
+      "amount": "$120 value",
+      "currency": "USD",
+      "sortOrder": 1
+    },
+    {
+      "id": "fbf54cb5-f15a-4aa7-93aa-6412a8105fda",
+      "trackId": null,
+      "sponsorId": "b5a99ab8-744f-44c8-8718-801dad7877e6",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "third",
+      "customLabel": null,
+      "prizeName": "3 months of AdaL Pro",
+      "amount": "$60 value",
+      "currency": "USD",
+      "sortOrder": 2
+    }
+  ],
+  "schedule": [
+    {
+      "id": "03a68cfe-e1fb-47eb-9169-78c3c5320f1f",
+      "startTime": "2026-11-13T22:00:00.000Z",
+      "endTime": "2026-11-13T23:00:00.000Z",
+      "topic": "Check-in and team formation",
+      "sortOrder": 0,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "9bff63aa-b314-45d4-be2d-74b200559d29",
+      "startTime": "2026-11-13T23:00:00.000Z",
+      "endTime": "2026-11-14T00:00:00.000Z",
+      "topic": "Technical session: building agents with AdaL",
+      "sortOrder": 1,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "62d901ad-ecb7-46f0-861c-0aeb613f3c87",
+      "startTime": "2026-11-14T00:00:00.000Z",
+      "endTime": "2026-11-14T03:00:00.000Z",
+      "topic": "Hacking",
+      "sortOrder": 2,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "c4d17fec-f779-455b-bd64-0075ff77104c",
+      "startTime": "2026-11-14T03:00:00.000Z",
+      "endTime": "2026-11-14T04:00:00.000Z",
+      "topic": "Submissions close, judging",
+      "sortOrder": 3,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "66e96cc5-165c-4cbb-bf6b-debf9f3ffdf2",
+      "startTime": "2026-11-14T04:00:00.000Z",
+      "endTime": "2026-11-14T05:00:00.000Z",
+      "topic": "Finalist demos and awards",
+      "sortOrder": 4,
+      "isSkipped": false,
+      "speakers": []
+    }
+  ],
+  "speakers": [],
+  "judges": [
+    {
+      "id": "e7969d47-ed33-4d59-a69d-85cb92d73750",
+      "userId": "967ce10f-2d9b-4aba-a4c0-b2bc2f08665e",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "ed27e586-56b3-4ee3-bdc4-d01a9c47943e",
+      "userId": "c48732c5-52cd-4117-82d5-499e676b3df4",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "836d9a2d-7b52-4328-8d62-3a9d96da4bd9",
+      "userId": "c623a066-df19-4a9b-b9d2-164a286f7bca",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "dad71674-1161-4b4e-87e7-7fc7190f4741",
+      "userId": "96b0389e-2b86-46eb-975d-7302a06f6b83",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "4aa7eb48-b181-4c36-9605-a0288ad7ec57",
+      "userId": "815240df-a781-491e-a9e3-83b3f56828d7",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "37f569a0-0eff-4812-bebd-3cb1fafeec24",
+      "userId": "61794d47-c3c8-4b9c-aa97-cf233bfa5361",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    },
+    {
+      "id": "525fa6e4-7297-48c3-ae1c-4d3d0e216ddf",
+      "userId": "1892e293-3b9d-4c45-a850-e8f428b992b0",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 6
+    },
+    {
+      "id": "9d4b35b3-0828-4076-b15c-75cef0bc6cd6",
+      "userId": "e24f5eb4-1a41-470e-a9c9-a87341618dac",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 7
+    },
+    {
+      "id": "5cfd306c-2d54-4385-8c4a-5639b0ef3704",
+      "userId": "b0923822-1a15-4aa6-a69a-c35afe76b988",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 8
+    }
+  ],
+  "hosts": [
+    {
+      "id": "f6242158-e20d-4d8c-8d03-de4756693c33",
+      "userId": "96b0389e-2b86-46eb-975d-7302a06f6b83",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "01dcd4f8-5fa7-447f-b64d-586769603f1a",
+      "userId": "c623a066-df19-4a9b-b9d2-164a286f7bca",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "c8650aa3-7c32-4e77-9d1f-d382d30abfb8",
+      "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "be48a021-c92b-4c19-86bd-89d507a12f4b",
+      "userId": "76d4de17-94ea-4682-8e6f-20e4702bb035",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "5299c1a6-350f-4adf-accb-1ed389f40f0e",
+      "userId": "757e6817-2578-4d89-ada3-b0fd365c76bd",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "4b747d1f-6f3d-451f-8cc5-96a3e99bede1",
+      "userId": "6226d658-17e8-4088-8bf0-1e5d31f4e2d9",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    },
+    {
+      "id": "1cb33ddc-bb0d-486e-8f93-5c9e32b6402e",
+      "userId": "b0923822-1a15-4aa6-a69a-c35afe76b988",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 6
+    },
+    {
+      "id": "9eda3479-b48b-4c0a-85e2-b31f010e2f6e",
+      "userId": "4450b872-09cb-4f64-87a6-268c9b3ca160",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 7
+    }
+  ],
+  "associated": [],
+  "staffRoles": [],
+  "links": [],
+  "photos": [],
+  "liveState": null
+}

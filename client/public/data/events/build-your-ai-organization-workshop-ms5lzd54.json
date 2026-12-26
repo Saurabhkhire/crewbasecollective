@@ -24,7 +24,12 @@
     "createdAt": "2026-07-27T05:05:23.050Z",
     "updatedAt": "2026-08-07T09:15:07.878Z",
     "lumaLinks": [],
-    "eventbriteLinks": []
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -34,17 +39,16 @@
       "companyWebsite": "https://kylon.io/",
       "companyLogo": "/images/companies/kylon.png",
       "companyDescription": "​Kylon is an AI agent team that runs your entire business.",
+      "resources": [],
       "representatives": [
         {
           "username": "Christina Bowllan",
           "linkedin": "https://www.linkedin.com/in/christina-bowllan-074563177/",
-          "role": "Founding Team",
           "companyName": "Kylon"
         },
         {
           "username": "Quinn Leng",
           "linkedin": "https://www.linkedin.com/in/suanmiao/",
-          "role": "Co-Founder",
           "companyName": "Kylon"
         }
       ]
@@ -55,11 +59,11 @@
       "companyWebsite": "https://nebius.com/",
       "companyLogo": "/images/companies/nebius.png",
       "companyDescription": "​Nebius provides full-stack AI cloud infrastructure for developers, startups, enterprises, and research teams. Its platform helps teams build, train, and deploy AI products in a secure, high-performance, and cost-efficient environment.",
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -88,8 +92,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -97,7 +100,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
@@ -106,7 +108,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
       "companyName": "Agent OS"
     },
     {
@@ -115,7 +116,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Co-Founder",
       "companyName": "Kylon"
     },
     {
@@ -124,7 +124,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "DevRel",
       "companyName": "Nebius"
     },
     {
@@ -133,7 +132,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founding Team",
       "companyName": "Kylon"
     },
     {
@@ -142,7 +140,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Co-Founder",
       "companyName": "Finchip AI"
     },
     {
@@ -151,7 +148,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "GTM",
       "companyName": "Finchip AI"
     }
   ],

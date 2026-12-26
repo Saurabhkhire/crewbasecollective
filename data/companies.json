@@ -857,6 +857,138 @@
       "id": "9b7ff73a-03dd-47d2-8a45-42c74cfe8e22",
       "createdAt": "2026-10-17T23:17:38.695Z",
       "updatedAt": "2026-10-17T23:17:38.695Z"
+    },
+    {
+      "name": "Agent37",
+      "website": "https://www.agent37.com",
+      "information": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "createdAt": "2026-12-26T11:03:30.941Z",
+      "updatedAt": "2026-12-26T11:03:30.941Z"
+    },
+    {
+      "name": "Auth0",
+      "website": "https://auth0.com/",
+      "information": "Auth0 helps developers add secure authentication and authorization to their apps and agents.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
+      "createdAt": "2026-12-26T11:03:30.943Z",
+      "updatedAt": "2026-12-26T11:03:30.943Z"
+    },
+    {
+      "name": "Omnara",
+      "website": "https://www.omnara.com/",
+      "information": "Omnara is an open-source, model-agnostic API for building and running agents in production.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "621d61fe-1b67-4743-b16a-240c163a59bf",
+      "createdAt": "2026-12-26T11:03:30.949Z",
+      "updatedAt": "2026-12-26T11:03:30.949Z"
+    },
+    {
+      "name": "Supabase",
+      "website": "https://supabase.com/",
+      "information": "Supabase is an open-source Postgres development platform with a database, authentication, storage and edge functions in one place.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "f07e1e6b-c801-4137-8fb6-1c3a689e5519",
+      "createdAt": "2026-12-26T11:03:30.951Z",
+      "updatedAt": "2026-12-26T11:03:30.951Z"
+    },
+    {
+      "name": "Inflect",
+      "website": "https://joininflect.com",
+      "information": "Tracky by Inflect is building infrastructure to help businesses track sales and traffic from AI platforms like Muse, Instinct, ChatGPT, and more.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "7fc8e3a0-0852-4744-8c81-3379a24061e9",
+      "createdAt": "2026-12-26T11:03:30.955Z",
+      "updatedAt": "2026-12-26T11:03:30.955Z"
+    },
+    {
+      "name": "Finch",
+      "website": "https://www.finchtech.ai",
+      "information": "Finch provides agent skills that give AI agents reusable capabilities for performing specific tasks. Skills can help make agents more useful, structured, and consistent.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
+      "createdAt": "2026-12-26T11:03:31.079Z",
+      "updatedAt": "2026-12-26T11:03:31.079Z"
+    },
+    {
+      "name": "HiDevs",
+      "website": "http://hidevs.xyz",
+      "information": "HiDevs is a Builder Intelligence Platform for the agentic era. It helps developers turn ideas into production-grade AI agents through personalized guidance, intelligent evaluation, continuous feedback and contextual memory.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "9dc1b8a9-6d85-422a-b3cc-adeff42e5646",
+      "createdAt": "2026-12-26T11:03:31.084Z",
+      "updatedAt": "2026-12-26T11:03:31.084Z"
+    },
+    {
+      "name": "Innovation Properties Group",
+      "website": "https://ipgsf.com",
+      "information": "Innovation Properties Group (IPG) is a San Francisco-based commercial real estate firm that helps startups and growing companies find spaces for their next chapter. With deep Bay Area expertise across AI, robotics, technology, and life sciences, IPG guides clients through site selection, lease negotiations, and expansion planning.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "279bcd4e-d16b-4918-b2c0-974a35d5ec47",
+      "createdAt": "2026-12-26T11:03:31.164Z",
+      "updatedAt": "2026-12-26T11:03:31.164Z"
+    },
+    {
+      "name": "FOCUS Innovation Studio",
+      "website": "https://focus-sf.com",
+      "information": null,
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "0465a7df-ba22-4853-a13c-c75ab3b274cb",
+      "createdAt": "2026-12-26T11:03:31.166Z",
+      "updatedAt": "2026-12-26T11:03:31.166Z"
+    },
+    {
+      "name": "Partnr Network",
+      "website": null,
+      "information": "Partnr Network is building India's official International Remote Jobs Portal. They give AI teams anywhere access to role-ready engineers from 2M+ STEM graduates a year.",
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "13e2b37f-2610-464b-b3d5-71fb32a29f6e",
+      "createdAt": "2026-12-26T11:03:31.203Z",
+      "updatedAt": "2026-12-26T11:03:31.203Z"
+    },
+    {
+      "name": "LingCode",
+      "website": null,
+      "information": null,
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "90cffd8d-02c5-4821-8149-05a78b3770ac",
+      "createdAt": "2026-12-26T11:03:31.207Z",
+      "updatedAt": "2026-12-26T11:03:31.207Z"
+    },
+    {
+      "name": "AI Start Academy",
+      "website": null,
+      "information": null,
+      "logoUrl": null,
+      "linkedin": null,
+      "email": null,
+      "id": "12182040-2adf-40f6-a89e-ee0ce42daea0",
+      "createdAt": "2026-12-26T11:03:31.243Z",
+      "updatedAt": "2026-12-26T11:03:31.243Z"
     }
   ]
 }

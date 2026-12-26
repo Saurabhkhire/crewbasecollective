@@ -1,0 +1,289 @@
+{
+  "event": {
+    "id": "d56a77b8-e50f-474a-9f00-b7d65dcd4f24",
+    "slug": "diwali-night-for-ai-founders-my4b9vup",
+    "name": "Diwali night for AI founders",
+    "type": "mixer",
+    "description": "Are you ready for Diwali??\nBecause Diwali is about new beginnings.\nAnd in SF, that usually means someone's starting a company 😛\n\nCome for some yummy Diwali snacks, and stick around to hear from founders on what's next in AI 👀\n\nSpecial guests: Vince Kohli, Alex Marin and Jun Jiang.\n\nTonight's Diwali sweets are courtesy of Partnr Network. If you're hiring engineers or building for students, go find Kritika!",
+    "theme": null,
+    "dayLabel": "Fri, Nov 6",
+    "eventDate": "2026-11-06",
+    "endDate": null,
+    "startTime": "17:30",
+    "endTime": "20:00",
+    "location": "SoMa, San Francisco, CA",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/adalagent-gzch"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null,
+    "groupLink": null,
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.201Z",
+    "updatedAt": "2026-12-26T11:03:31.235Z",
+    "lumaLink": "https://luma.com/adalagent-gzch",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [
+    {
+      "id": "b4edc373-08a7-46e6-bd01-67a500cf6aca",
+      "companyId": "13e2b37f-2610-464b-b3d5-71fb32a29f6e",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "1e9c96aa-db8e-4f0b-a6b9-bac587afaf6a",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "representatives": []
+    },
+    {
+      "id": "72f07179-515f-4ee8-9b13-b3b79c790975",
+      "companyId": "83c7b5bb-86f7-4280-97dd-a148e30452b6",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "representatives": []
+    },
+    {
+      "id": "6e0c4195-5362-4b5f-8eca-1d282b0c5e31",
+      "companyId": "5754b51e-8d51-454d-8e5f-c2099baf94d5",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 2,
+      "representatives": []
+    },
+    {
+      "id": "92db37f1-08b7-4919-89bb-11fe6f4379df",
+      "companyId": "90cffd8d-02c5-4821-8149-05a78b3770ac",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 3,
+      "representatives": []
+    },
+    {
+      "id": "1ac5e955-7776-4920-9be4-302eb85bb788",
+      "companyId": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 4,
+      "representatives": []
+    },
+    {
+      "id": "1408dfe1-0ef1-4b7d-a7ab-c0b541808a6b",
+      "companyId": "639dff36-56e2-4c49-8708-c6e6572a2319",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 5,
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [
+    {
+      "id": "42aa34cb-025d-491b-a957-b3e4b29d95da",
+      "startTime": "2026-11-07T01:30:00.000Z",
+      "endTime": "2026-11-07T02:15:00.000Z",
+      "topic": "Doors open (there will be Diwali snacks!)",
+      "sortOrder": 0,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "7a71f19b-411b-4673-887d-313fa0da5be2",
+      "startTime": "2026-11-07T02:15:00.000Z",
+      "endTime": "2026-11-07T03:00:00.000Z",
+      "topic": "Founder intros",
+      "sortOrder": 1,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "f8ba6adc-4d23-4537-b545-dfe693506b5d",
+      "startTime": "2026-11-07T03:00:00.000Z",
+      "endTime": "2026-11-07T03:15:00.000Z",
+      "topic": "Founder panel",
+      "sortOrder": 2,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "1008be95-0c8d-4f0c-ae35-67fb0d18c193",
+      "startTime": "2026-11-07T03:15:00.000Z",
+      "endTime": "2026-11-07T03:30:00.000Z",
+      "topic": "NERDWORKING (guided networking experience by NERDCONF)",
+      "sortOrder": 3,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "4b210508-8f40-424a-b930-866dba8cb2c6",
+      "startTime": "2026-11-07T03:30:00.000Z",
+      "endTime": "2026-11-07T04:00:00.000Z",
+      "topic": "Mingle",
+      "sortOrder": 4,
+      "isSkipped": false,
+      "speakers": []
+    }
+  ],
+  "speakers": [
+    {
+      "id": "d8f1a430-e4e9-4565-afc9-2026e09994cc",
+      "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
+      "topic": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "fa4b70b4-fceb-47ad-a341-88924e4378b0",
+      "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
+      "topic": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "baa61cc1-5309-4bcc-9e51-a1ca34806617",
+      "userId": "c48732c5-52cd-4117-82d5-499e676b3df4",
+      "topic": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "5f911a11-1899-4437-815e-cc39577545c0",
+      "userId": "2bf73a5a-0a21-4efb-96ed-4560a0e2044c",
+      "topic": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "71b6098e-2e2d-461c-9f33-c0ef4cc2e817",
+      "userId": "757e6817-2578-4d89-ada3-b0fd365c76bd",
+      "topic": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "56f2a670-283e-4c1a-87a9-159bf0ea2ac0",
+      "userId": "31a6e5c3-6983-4023-9e81-4df2e7cc1f6d",
+      "topic": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    },
+    {
+      "id": "d41780ff-acbf-484e-a47c-715bda896254",
+      "userId": "e9abe339-f803-4ac1-a39f-50ceaf4116df",
+      "topic": null,
+      "status": "confirmed",
+      "sortOrder": 6
+    }
+  ],
+  "judges": [],
+  "hosts": [
+    {
+      "id": "10ffe7a9-3741-4064-877d-f35619681464",
+      "userId": "96b0389e-2b86-46eb-975d-7302a06f6b83",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "132c1f59-9074-49ad-9659-7f332903cd50",
+      "userId": "31a6e5c3-6983-4023-9e81-4df2e7cc1f6d",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "d24dcc83-23a0-469b-9e49-4d66c9e76a5c",
+      "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "2c765270-ac94-4c41-9c34-20d52fa43217",
+      "userId": "c623a066-df19-4a9b-b9d2-164a286f7bca",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "d8f0dff7-9c2d-4320-9d4d-4f11f90e74bb",
+      "userId": "e9abe339-f803-4ac1-a39f-50ceaf4116df",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "2f86413c-1a57-4bb4-babf-8cb69738b65d",
+      "userId": "6d4f7208-29cf-4c48-bfe1-251f043a891c",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    },
+    {
+      "id": "82612685-abca-46ef-bf4a-500c3aae1d85",
+      "userId": "793bbc1b-d3ad-4285-88c3-18f138c581d6",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 6
+    },
+    {
+      "id": "7b760fe7-5faf-4c86-851d-96bb15abaa07",
+      "userId": "7b46857b-3399-4387-9097-6de69d0f70c1",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 7
+    }
+  ],
+  "associated": [],
+  "staffRoles": [],
+  "links": [],
+  "photos": [],
+  "liveState": null
+}

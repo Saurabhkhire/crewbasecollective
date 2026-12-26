@@ -24,7 +24,12 @@
     "createdAt": "2026-07-27T05:03:00.105Z",
     "updatedAt": "2026-08-08T08:08:36.426Z",
     "lumaLinks": [],
-    "eventbriteLinks": []
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -34,11 +39,11 @@
       "companyWebsite": "https://autonomlayer.com/",
       "companyLogo": "/images/companies/autonomlayer.png",
       "companyDescription": "​AutonomLayer is an autonomous AI software engineering platform that goes beyond traditional AI coding assistants. Instead of requiring continuous prompting, it independently plans work, generates and refines prompts, writes code, tests, debugs, reviews, and iterates until an application is production-ready.",
+      "resources": [],
       "representatives": [
         {
           "username": "Ali Can Acar",
           "linkedin": "https://www.linkedin.com/in/alicanacar/",
-          "role": "Founder",
           "companyName": "AutonomLayer"
         }
       ]
@@ -49,23 +54,21 @@
       "companyWebsite": "https://snyk.io/",
       "companyLogo": "/images/companies/synk.jpg",
       "companyDescription": "​Snyk helps developers build securely by automatically finding and fixing vulnerabilities in code, open-source dependencies, containers, and infrastructure. It's an essential part of modern software development, ensuring that AI-generated code is secure before it reaches production.",
+      "resources": [],
       "representatives": [
         {
           "username": "Javier Garza",
           "linkedin": "https://www.linkedin.com/in/jjgarza/",
-          "role": "Developer Advocate",
           "companyName": "Synk"
         },
         {
           "username": "Natalia Mendez",
           "linkedin": "https://www.linkedin.com/in/natalia-mendez-0425a6212/",
-          "role": "Developer Relations and Events Intern",
           "companyName": "Synk"
         },
         {
           "username": "Emily Viscia",
           "linkedin": "https://www.linkedin.com/in/emily-viscia-483043269/",
-          "role": "Developer and Events Intern",
           "companyName": "Synk"
         }
       ]
@@ -76,17 +79,16 @@
       "companyWebsite": "https://finchip.ai/",
       "companyLogo": "/images/companies/finchip-ai.jpg",
       "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "resources": [],
       "representatives": [
         {
           "username": "Coco Wang",
           "linkedin": "https://www.linkedin.com/in/coco-wang-28781b87/",
-          "role": "GTM",
           "companyName": "Finchip AI"
         },
         {
           "username": "Chelsey Huang",
           "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-          "role": "Co-Founder",
           "companyName": "Finchip AI"
         }
       ]
@@ -115,8 +117,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -124,7 +125,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
@@ -133,7 +133,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
       "companyName": "Agent OS"
     },
     {
@@ -142,7 +141,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "GTM",
       "companyName": "Finchip AI"
     },
     {
@@ -151,7 +149,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Co-Founder",
       "companyName": "Finchip AI"
     },
     {
@@ -160,7 +157,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
       "companyName": "AutonomLayer"
     },
     {
@@ -169,7 +165,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Developer Advocate",
       "companyName": "Synk"
     },
     {
@@ -178,7 +173,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Developer Relations and Events Intern",
       "companyName": "Synk"
     },
     {
@@ -187,7 +181,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Developer and Events Intern",
       "companyName": "Synk"
     }
   ],

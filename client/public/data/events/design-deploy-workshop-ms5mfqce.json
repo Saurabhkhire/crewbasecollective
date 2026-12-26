@@ -24,7 +24,12 @@
     "createdAt": "2026-07-27T05:01:14.531Z",
     "updatedAt": "2026-07-30T21:29:17.527Z",
     "lumaLinks": [],
-    "eventbriteLinks": []
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -34,11 +39,11 @@
       "companyWebsite": "https://insforge.dev/",
       "companyLogo": "/images/companies/insforge.png",
       "companyDescription": "​InsForge is building agent-native cloud infrastructure for modern AI development. It brings together model gateway, compute, deployment, database, authentication, and more so AI coding agents can operate across the full development workflow.",
+      "resources": [],
       "representatives": [
         {
           "username": "Tony Chwang",
           "linkedin": "https://www.linkedin.com/in/tony-chang-0430/",
-          "role": "Co Founder",
           "companyName": "InsForge"
         }
       ]
@@ -49,18 +54,17 @@
       "companyWebsite": "https://replit.com/",
       "companyLogo": "/images/companies/replit.png",
       "companyDescription": "​Replit helps builders create, collaborate, and deploy software directly from the browser. At Wizard Hackathon, Replit gives participants credits to move faster from idea to working product.",
+      "resources": [],
       "representatives": [
         {
           "username": "Rene Turcios",
           "linkedin": "https://www.linkedin.com/in/reneturcios/",
-          "role": "Ambdassedor",
           "companyName": "Replit"
         },
         {
           "username": "Saurabh Khire",
           "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-          "role": "Founder",
-          "companyName": "Crewbase Collective"
+          "companyName": "Replit"
         }
       ]
     },
@@ -70,6 +74,7 @@
       "companyWebsite": "https://lovable.dev/",
       "companyLogo": "/images/companies/lovable.png",
       "companyDescription": "Lovable is an AI-powered application development platform that enables users to build full-stack web applications using natural language. By describing an idea in plain English, developers and non-developers can generate production-ready applications with frontend, backend, database integration, and authentication—without starting from scratch.",
+      "resources": [],
       "representatives": []
     },
     {
@@ -78,6 +83,7 @@
       "companyWebsite": "https://aistudio.google.com/",
       "companyLogo": "/images/companies/google-ai-studio.jpg",
       "companyDescription": "Google AI Studio is Google's web-based platform for building, testing, and deploying applications powered by Gemini AI models. It provides an intuitive environment for prompt engineering, model experimentation, and API integration, making it easy to prototype and integrate generative AI into applications.",
+      "resources": [],
       "representatives": []
     }
   ],
@@ -104,8 +110,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -113,7 +118,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
@@ -122,8 +126,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Senior Data Engineer",
-      "companyName": "Pacific Gas and Electric Company"
+      "companyName": null
     },
     {
       "username": "Amitabh Das",
@@ -131,7 +134,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
       "companyName": "Agent OS"
     }
   ],

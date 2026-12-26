@@ -68,9 +68,14 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | Method | Path | Body |
 |--------|------|------|
 | GET | `/sponsor-packages` | → all packages, drafts included |
-| POST | `/sponsor-packages` | `{ title, tagline?, eventId?, isPublished, tiers[] }` (`eventId: null` = generic) |
+| POST | `/sponsor-packages` | `{ title, tagline?, eventId?, isPublished, coverImageUrl?, photos[], tiers[] }` (`eventId: null` = generic) |
 | PUT | `/sponsor-packages/:id` | same body; replaces the whole package, keeps its slug |
 | DELETE | `/sponsor-packages/:id` | — |
+| GET | `/event-photos` | pictures in each event's image folder, to pick for a deck |
+| POST | `/import/text` | `{ text, kind?, eventId? }` — a link, event text or pasted cells → `{ draft, matches, already }`; saves nothing. With `eventId`, rows the event already has are left out (`already` counts them) |
+| POST | `/import/file` | multipart `file` (.csv, .tsv, .xlsx, 5 MB), `kind?`, `eventId?` → same |
+| POST | `/import/apply` | `{ eventId, status, draft }` — adds the rows (no basics) to an existing event. `replace: true` on a company/person row replaces saved details; otherwise only empty ones are filled. Never touches images |
+| GET | `/import/template.csv` | example file with every column |
 
 `tiers[]`: `{ id, name, amount, prizeAmount, benefits: [{ id, title, detail? }] }`. Whole dollars, `prizeAmount` ≤ `amount`. `400 { error }` holds one readable message.
 
@@ -78,7 +83,7 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | Method | Path | Body |
 |--------|------|------|
 | GET | `/people` | → people + computed main roles, sub-roles, event involvements |
-| POST | `/people` | person fields (`username`, `email`, `linkedin`, `title`, `companyId`/`companyName`, `roles`, …) |
+| POST | `/people` | person fields (`username`, `email`, `linkedin`, `companyId`, `roles`, …). Job titles and free-text employers are ignored |
 | PUT | `/people` | `{ id, ...fields }` |
 | DELETE | `/people` | `{ id }` — removes from `people.json` only; event rows with that `userId` are **not** cleaned up |
 
@@ -98,12 +103,12 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 
 | `entity` | Collection in event file |
 |----------|--------------------------|
-| `track` | `tracks` |
-| `sponsor` | `sponsors` (+ `representatives`) |
-| `partner` | `partners` (+ `representatives`) |
+| `track` | `tracks` (`name`, `description`, `subtracks: [{ name, description }]`) |
+| `sponsor` | `sponsors` (+ `representatives`, `resources: [{ label, url }]`; rows without an http(s) address are dropped) |
+| `partner` | `partners` (+ `representatives`); `partnerType: "host"` = company host |
 | `prize` | `prizes` |
 | `schedule` / `schedule_speaker` | `schedule` / its `speakers` |
-| `speaker` | `speakers` |
+| `speaker` | `speakers` (`userId`, `topic?`, `status`; no times) |
 | `judge` | `judges` |
 | `host` | `hosts` (volunteers are hosts with `hostType: "volunteer"`) |
 | `associated` | `associated` (admin-only) |
@@ -113,7 +118,6 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | `reorder` | reorder any collection (`reorderEventCollection`) |
 | `reorder_schedule` | reorder schedule |
 | `reassign_schedule` | mark schedule slots that already ended as `isSkipped`; set `liveState.liveReassignmentAt` |
-| `reassign_speakers` | mark speakers whose `endTime` passed as `isSkipped` |
 | `sync_gallery` | re-scan `images/events/{name}/` into `photos` |
 
 ### Settings

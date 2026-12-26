@@ -39,6 +39,7 @@ function CompanyGrid({ items }: { items: PublicCompany[] }) {
 
 function partnerSectionTitle(type: string): string {
   const titles: Record<string, string> = {
+    host: "Hosts",
     venue: "Venue Partners",
     ventures: "Ventures Partners",
     community: "Community Partners",

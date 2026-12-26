@@ -26,7 +26,12 @@
     "createdAt": "2026-08-08T18:11:21.051Z",
     "updatedAt": "2026-10-18T03:14:49.016Z",
     "lumaLink": "https://luma.com/i8976ew3789",
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -36,11 +41,11 @@
       "companyWebsite": "https://nebius.com/",
       "companyLogo": "/images/companies/nebius.png",
       "companyDescription": "​Nebius provides full-stack AI cloud infrastructure for developers, startups, enterprises, and research teams. Its platform helps teams build, train, and deploy AI products in a secure, high-performance, and cost-efficient environment.",
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -51,11 +56,11 @@
       "companyWebsite": "https://adalagent.ai/",
       "companyLogo": "/images/companies/adal.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Aria Shi",
           "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
-          "role": "Head of GTM",
           "companyName": "AdaL"
         }
       ]
@@ -66,11 +71,11 @@
       "companyWebsite": "https://tenki.cloud/",
       "companyLogo": "/images/companies/tenki.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -81,11 +86,11 @@
       "companyWebsite": "https://askthew.com/",
       "companyLogo": "/images/companies/ask-the-w.png",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Yezhisai Murugesan",
           "linkedin": "https://www.linkedin.com/in/yezhisaim/",
-          "role": "Founder",
           "companyName": "Ask the W"
         }
       ]
@@ -96,11 +101,11 @@
       "companyWebsite": "https://aisa.one/",
       "companyLogo": "/images/companies/aisa-one.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -119,7 +124,6 @@
         {
           "username": "Aviral Bharadwaj",
           "linkedin": "https://www.linkedin.com/in/aviral-bhardwaj/",
-          "role": "Founder",
           "companyName": "Devnovate"
         }
       ]
@@ -136,7 +140,6 @@
         {
           "username": "Sumit Jadgale",
           "linkedin": "https://www.linkedin.com/in/sumitjagdale/",
-          "role": "Founder",
           "companyName": "Sartorial"
         }
       ]
@@ -153,7 +156,6 @@
         {
           "username": "Vin Wanfan",
           "linkedin": "https://www.linkedin.com/in/vinwanfan/",
-          "role": "Founder",
           "companyName": "BridgeUS"
         }
       ]
@@ -170,7 +172,6 @@
         {
           "username": "Gary Li",
           "linkedin": "https://www.linkedin.com/in/yungang-gary-li/",
-          "role": "Head of Growth",
           "companyName": "Articuler AI"
         }
       ]
@@ -187,7 +188,6 @@
         {
           "username": "Michelle Le Ma",
           "linkedin": "https://www.linkedin.com/in/aiglobalcampus/",
-          "role": "Founder",
           "companyName": "AI Global Campus"
         }
       ]
@@ -242,31 +242,19 @@
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-      "eventDay": "2026-09-28",
-      "startTime": "2026-09-28T19:30:00.000Z",
-      "endTime": "2026-09-28T19:40:00.000Z",
       "topic": "Coding with AdaL",
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Colin Lowenberg",
       "linkedin": "https://www.linkedin.com/in/wifi/",
-      "eventDay": "2026-09-28",
-      "startTime": "2026-09-28T19:40:00.000Z",
-      "endTime": "2026-09-28T19:55:00.000Z",
       "topic": "Code review with Tenki, Cloud compute with Nebius and Store with AIsa",
-      "title": "DevRel",
       "companyName": "Nebius"
     },
     {
       "username": "Yezhisai Murugesan",
       "linkedin": "https://www.linkedin.com/in/yezhisaim/",
-      "eventDay": "2026-09-28",
-      "startTime": "2026-09-28T19:55:00.000Z",
-      "endTime": "2026-09-28T20:00:00.000Z",
       "topic": "Ideas to Execution using Ask the W",
-      "title": "Founder",
       "companyName": "Ask the W"
     }
   ],
@@ -275,78 +263,67 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Yezhisai Murugesan",
       "linkedin": "https://www.linkedin.com/in/yezhisaim/",
       "role": null,
-      "title": "Founder",
       "companyName": "Ask the W"
     },
     {
       "username": "Colin Lowenberg",
       "linkedin": "https://www.linkedin.com/in/wifi/",
       "role": null,
-      "title": "DevRel",
       "companyName": "Nebius"
     },
     {
       "username": "Vince Kohli",
       "linkedin": "https://www.linkedin.com/in/vincekohli/",
       "role": null,
-      "title": "Strategic Advisor",
-      "companyName": "Google Deepmind"
+      "companyName": null
     },
     {
       "username": "Sumit Jadgale",
       "linkedin": "https://www.linkedin.com/in/sumitjagdale/",
       "role": null,
-      "title": "Founder",
       "companyName": "Sartorial"
     },
     {
       "username": "Mia Yang",
       "linkedin": "https://www.linkedin.com/in/miadiyang",
       "role": null,
-      "title": "AI Product Manager",
-      "companyName": "Baidu USA"
+      "companyName": null
     },
     {
       "username": "Ash Bao",
       "linkedin": "https://www.linkedin.com/in/ashbao/",
       "role": null,
-      "title": "Head of Marketing",
-      "companyName": "Gruve"
+      "companyName": null
     },
     {
       "username": "Anya Ozmen",
       "linkedin": "https://www.linkedin.com/in/anyakaryaozmen/",
       "role": null,
-      "title": "Founder",
-      "companyName": "Gameer"
+      "companyName": null
     },
     {
       "username": "David Li",
       "linkedin": "https://www.linkedin.com/in/davidy-li/",
       "role": null,
-      "title": "Co-Founder",
-      "companyName": "Induction Labs"
+      "companyName": null
     },
     {
       "username": "Merve Isler",
       "linkedin": "https://www.linkedin.com/in/misslers/",
       "role": null,
-      "title": "Ecosystem Builder",
-      "companyName": "AI Builders"
+      "companyName": null
     },
     {
       "username": "Julie Zhu",
       "linkedin": "https://www.linkedin.com/in/yunruizhu/",
       "role": null,
-      "title": "Head of Design",
-      "companyName": "Meitu"
+      "companyName": null
     }
   ],
   "hosts": [
@@ -356,8 +333,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Selina Bian",
@@ -365,8 +341,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "GTM",
-      "companyName": "Stealth"
+      "companyName": null
     },
     {
       "username": "Angie Diaz",
@@ -374,8 +349,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Coding Instructor",
-      "companyName": "CodeAdvantage"
+      "companyName": null
     }
   ],
   "volunteers": [],

@@ -59,19 +59,20 @@ export function formatTime(time: string | null | undefined): string {
   return `${h12}:${mins} ${ampm}`;
 }
 
+/** Schedule times are typed in as clock times on a San Francisco computer; visitors anywhere see that same clock time. */
+const ENTRY_ZONE = "America/Los_Angeles";
+
 export function formatClockFromIso(iso: string): string {
   return new Date(iso).toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
+    timeZone: ENTRY_ZONE,
   });
 }
 
 export function localDateKeyFromIso(iso: string): string {
-  const d = new Date(iso);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  // sv-SE writes dates as YYYY-MM-DD.
+  return new Date(iso).toLocaleDateString("sv-SE", { timeZone: ENTRY_ZONE });
 }
 
 export function externalUrl(url: string | null | undefined): string | null {
@@ -162,6 +163,7 @@ export const PRIZE_PLACEMENT_LABELS: Record<string, string> = {
 };
 
 export const PARTNER_TYPE_LABELS: Record<string, string> = {
+  host: "Host",
   venue: "Venue Partner",
   ventures: "Ventures Partner",
   community: "Community Partner",

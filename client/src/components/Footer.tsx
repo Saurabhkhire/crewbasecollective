@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Calendar, Mail } from "lucide-react";
+import { Calendar, Mail, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { api, loadData } from "@/lib/api";
 
@@ -44,7 +44,8 @@ export function Footer() {
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [message, setMessage] = useState("");
   const [links, setLinks] = useState<CommunityLinks>({
-    discord: "https://discord.gg/3ptzZKgjud",
+    whatsapp: "https://chat.whatsapp.com/Ftl8e8ds49Z1vPMaTsORUq",
+    discord: "https://discord.gg/ernN9PSfk5",
     x: "",
     lumaCalendar: "https://luma.com/calendar/cal-3A00RBKfF0vkoAd",
   });
@@ -56,6 +57,13 @@ export function Footer() {
   }, []);
 
   const socials = [
+    links.whatsapp
+      ? {
+          label: "WhatsApp",
+          href: links.whatsapp,
+          icon: <MessageCircle className="h-4 w-4" aria-hidden />,
+        }
+      : null,
     links.discord
       ? { label: "Discord", href: links.discord, icon: discordIcon }
       : null,

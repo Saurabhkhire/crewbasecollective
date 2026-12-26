@@ -55,11 +55,9 @@ interface Person {
   username: string;
   email: string | null;
   linkedin: string | null;
-  title: string | null;
   phone: string | null;
   notes: string | null;
   companyId: string | null;
-  companyName: string | null;
   roles?: PersonRoleAssignment[];
   mainRoles?: string[];
   subRoles?: string[];
@@ -77,11 +75,9 @@ const emptyForm = {
   username: "",
   email: "",
   linkedin: "",
-  title: "",
   phone: "",
   notes: "",
   companyId: "",
-  companyText: "",
   rolesJson: "[]",
   addRolesJson: "[]",
   addSubRolesJson: "[]",
@@ -234,8 +230,6 @@ export default function AdminPeople() {
         return (
           p.username.toLowerCase().includes(q) ||
           (p.email || "").toLowerCase().includes(q) ||
-          (p.title || "").toLowerCase().includes(q) ||
-          (p.companyName || "").toLowerCase().includes(q) ||
           (p.companyId ? companyNameById.get(p.companyId) || "" : "").toLowerCase().includes(q) ||
           (p.notes || "").toLowerCase().includes(q) ||
           (p.mainRoles || []).some((r) => r.toLowerCase().includes(q)) ||
@@ -254,8 +248,7 @@ export default function AdminPeople() {
   );
 
   const displayCompany = (p: Person) => {
-    if (p.companyId) return companyNameById.get(p.companyId) || p.companyName || "—";
-    return p.companyName || "—";
+    return (p.companyId && companyNameById.get(p.companyId)) || "—";
   };
 
   const toggleExpanded = (id: string) => {
@@ -295,11 +288,9 @@ export default function AdminPeople() {
         username,
         email: form.email.trim() || "",
         linkedin: form.linkedin.trim() || "",
-        title: form.title.trim() || "",
         phone: form.phone.trim() || "",
         notes: form.notes.trim() || "",
         companyId: companyId || "",
-        companyName: companyId ? null : form.companyText.trim() || null,
         roles: directoryRoles,
       };
 
@@ -372,11 +363,9 @@ export default function AdminPeople() {
       username: p.username,
       email: p.email || "",
       linkedin: p.linkedin || "",
-      title: p.title || "",
       phone: p.phone || "",
       notes: p.notes || "",
       companyId: p.companyId || "",
-      companyText: p.companyId ? "" : p.companyName || "",
       rolesJson: JSON.stringify(p.roles || []),
       addRolesJson: "[]",
       addSubRolesJson: "[]",
@@ -447,15 +436,6 @@ export default function AdminPeople() {
               />
             </div>
             <div>
-              <label className="label">Job Title</label>
-              <input
-                className="input-field"
-                placeholder="e.g. Founder, DevRel, Software Engineer"
-                value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
-              />
-            </div>
-            <div>
               <label className="label">Phone Number</label>
               <input
                 className="input-field"
@@ -464,15 +444,15 @@ export default function AdminPeople() {
               />
             </div>
             <div>
-              <label className="label">Company (sponsor org)</label>
+              <label className="label">Sponsor or partner organization</label>
               <select
                 className="input-field"
                 value={form.companyId}
                 onChange={(e) =>
-                  setForm({ ...form, companyId: e.target.value, companyText: "" })
+                  setForm({ ...form, companyId: e.target.value })
                 }
               >
-                <option value="">— None / free text below —</option>
+                <option value="">None</option>
                 {companies.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
@@ -480,17 +460,6 @@ export default function AdminPeople() {
                 ))}
               </select>
             </div>
-            {!form.companyId && (
-              <div>
-                <label className="label">Employer (free text)</label>
-                <input
-                  className="input-field"
-                  placeholder="Optional — not linked to sponsor catalog"
-                  value={form.companyText}
-                  onChange={(e) => setForm({ ...form, companyText: e.target.value })}
-                />
-              </div>
-            )}
             <div className="sm:col-span-2">
               <label className="label">Notes</label>
               <textarea
@@ -792,7 +761,6 @@ export default function AdminPeople() {
                         <p className="font-medium text-zinc-100">{p.username}</p>
                       );
                     })()}
-                    <span className="text-sm text-zinc-500">{p.title || "—"}</span>
                     <span className="text-sm text-zinc-600">{displayCompany(p)}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">

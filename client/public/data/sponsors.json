@@ -13,6 +13,12 @@
       "website": "https://app.theagentos.space/"
     },
     {
+      "id": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "name": "Agent37",
+      "logoUrl": null,
+      "website": "https://www.agent37.com"
+    },
+    {
       "id": "e0044788-b9ef-4038-8078-367cbf8235cf",
       "name": "AIGO AI",
       "logoUrl": "/images/companies/aigo-ai.jpg",
@@ -41,6 +47,12 @@
       "name": "Ask the W",
       "logoUrl": "/images/companies/ask-the-w.png",
       "website": "https://askthew.com/"
+    },
+    {
+      "id": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
+      "name": "Auth0",
+      "logoUrl": null,
+      "website": "https://auth0.com/"
     },
     {
       "id": "33646e72-dd9d-42e5-b978-4c6c5bae1d50",
@@ -89,6 +101,12 @@
       "name": "Enkrypt AI",
       "logoUrl": "/images/companies/enkrypt-ai.png",
       "website": "https://www.enkryptai.com/"
+    },
+    {
+      "id": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
+      "name": "Finch",
+      "logoUrl": null,
+      "website": "https://www.finchtech.ai"
     },
     {
       "id": "e5b483d9-122c-4d16-9b3f-0a73c7520b03",
@@ -235,6 +253,12 @@
       "website": "https://www.paritok.com/"
     },
     {
+      "id": "13e2b37f-2610-464b-b3d5-71fb32a29f6e",
+      "name": "Partnr Network",
+      "logoUrl": null,
+      "website": null
+    },
+    {
       "id": "10971458-9ae4-4caf-a04e-593d316509c4",
       "name": "Prelint",
       "logoUrl": "/images/companies/prelint.jpg",
@@ -345,6 +369,101 @@
   ],
   "partners": [
     {
+      "partnerType": "host",
+      "companies": [
+        {
+          "id": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+          "name": "AdaL",
+          "logoUrl": "/images/companies/adal.jpg",
+          "website": "https://adalagent.ai/"
+        },
+        {
+          "id": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+          "name": "Agent37",
+          "logoUrl": null,
+          "website": "https://www.agent37.com"
+        },
+        {
+          "id": "12182040-2adf-40f6-a89e-ee0ce42daea0",
+          "name": "AI Start Academy",
+          "logoUrl": null,
+          "website": null
+        },
+        {
+          "id": "882365e2-3fe6-4f5b-895c-3a9b7e92148e",
+          "name": "AIHouse",
+          "logoUrl": "/images/companies/aihouse.png",
+          "website": "https://www.aihouze.xyz/"
+        },
+        {
+          "id": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
+          "name": "Auth0",
+          "logoUrl": null,
+          "website": "https://auth0.com/"
+        },
+        {
+          "id": "9df9877e-e9fb-47d1-9cde-8853924ca375",
+          "name": "Bond AI",
+          "logoUrl": "/images/companies/bond-ai.png",
+          "website": "https://bondcommunity.ai/"
+        },
+        {
+          "id": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
+          "name": "Finch",
+          "logoUrl": null,
+          "website": "https://www.finchtech.ai"
+        },
+        {
+          "id": "5754b51e-8d51-454d-8e5f-c2099baf94d5",
+          "name": "Glasser",
+          "logoUrl": "/images/companies/glasser.jpg",
+          "website": "https://glasser.ai/"
+        },
+        {
+          "id": "9dc1b8a9-6d85-422a-b3cc-adeff42e5646",
+          "name": "HiDevs",
+          "logoUrl": null,
+          "website": "http://hidevs.xyz"
+        },
+        {
+          "id": "7fc8e3a0-0852-4744-8c81-3379a24061e9",
+          "name": "Inflect",
+          "logoUrl": null,
+          "website": "https://joininflect.com"
+        },
+        {
+          "id": "90cffd8d-02c5-4821-8149-05a78b3770ac",
+          "name": "LingCode",
+          "logoUrl": null,
+          "website": null
+        },
+        {
+          "id": "639dff36-56e2-4c49-8708-c6e6572a2319",
+          "name": "NerdConf",
+          "logoUrl": "/images/companies/nerdconf.jpg",
+          "website": "https://www.nerdconf.com/"
+        },
+        {
+          "id": "621d61fe-1b67-4743-b16a-240c163a59bf",
+          "name": "Omnara",
+          "logoUrl": null,
+          "website": "https://www.omnara.com/"
+        },
+        {
+          "id": "f07e1e6b-c801-4137-8fb6-1c3a689e5519",
+          "name": "Supabase",
+          "logoUrl": null,
+          "website": "https://supabase.com/"
+        },
+        {
+          "id": "83c7b5bb-86f7-4280-97dd-a148e30452b6",
+          "name": "Tenki",
+          "logoUrl": "/images/companies/tenki.jpg",
+          "website": "https://tenki.cloud/"
+        }
+      ]
+    },
+    {
       "partnerType": "venue",
       "companies": [
         {
@@ -360,6 +479,12 @@
           "website": "https://www.amazon.com/"
         },
         {
+          "id": "0465a7df-ba22-4853-a13c-c75ab3b274cb",
+          "name": "FOCUS Innovation Studio",
+          "logoUrl": null,
+          "website": "https://focus-sf.com"
+        },
+        {
           "id": "ce36b4a9-3b26-4b98-9dcf-1a885ecdaa52",
           "name": "Frontier Tower",
           "logoUrl": "/images/companies/frontier-tower.jpg",
@@ -370,6 +495,12 @@
           "name": "Homebrew Club",
           "logoUrl": "/images/companies/homebrew-club.jpg",
           "website": "https://homebrewclub.berrry.app/"
+        },
+        {
+          "id": "279bcd4e-d16b-4918-b2c0-974a35d5ec47",
+          "name": "Innovation Properties Group",
+          "logoUrl": null,
+          "website": "https://ipgsf.com"
         }
       ]
     },
@@ -495,6 +626,12 @@
       "website": "https://www.amazon.com/"
     },
     {
+      "id": "0465a7df-ba22-4853-a13c-c75ab3b274cb",
+      "name": "FOCUS Innovation Studio",
+      "logoUrl": null,
+      "website": "https://focus-sf.com"
+    },
+    {
       "id": "ce36b4a9-3b26-4b98-9dcf-1a885ecdaa52",
       "name": "Frontier Tower",
       "logoUrl": "/images/companies/frontier-tower.jpg",
@@ -505,6 +642,12 @@
       "name": "Homebrew Club",
       "logoUrl": "/images/companies/homebrew-club.jpg",
       "website": "https://homebrewclub.berrry.app/"
+    },
+    {
+      "id": "279bcd4e-d16b-4918-b2c0-974a35d5ec47",
+      "name": "Innovation Properties Group",
+      "logoUrl": null,
+      "website": "https://ipgsf.com"
     }
   ],
   "communityPartners": [

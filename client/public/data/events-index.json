@@ -25,7 +25,114 @@
       "createdAt": "2026-08-08T18:32:32.761Z",
       "updatedAt": "2026-12-26T07:06:04.800Z",
       "lumaLink": null,
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
+    },
+    {
+      "id": "d3308099-9a6f-4f83-a413-6b446fa4e166",
+      "slug": "yc-agent-builder-demo-night-my4b9vn1",
+      "name": "YC Agent Builder Demo Night",
+      "type": "pitch_competition",
+      "description": "If you are an early-stage founder building AI agents, come spend an evening in San Francisco with other founders doing the same.\nFounders will pitch what they are building, show their agent at work, and take questions from the judges. The rest of the night is for meeting people working on the same problems you are.\n\nWant to pitch? Pick the \"Founder, applying to pitch\" ticket, and we will reach out to finalists before December 5.\n\nPitch formats\nMain stage pitch (5 minutes): about 2 minutes to pitch, with a hard stop at 3, then 2 minutes of live questions from the judges and the room.\nLightning pitch (1 minute): one minute to show what you are building and where it is headed. Open to builders at every stage, from first prototype to paying customers.",
+      "theme": null,
+      "dayLabel": "Thu, Dec 10",
+      "eventDate": "2026-12-10",
+      "endDate": null,
+      "startTime": "17:00",
+      "endTime": "20:00",
+      "location": "SoMa, San Francisco, CA",
+      "locationLat": null,
+      "locationLng": null,
+      "coverImageUrl": "/images/covers/yc-agentic-demo-night.png",
+      "coverPageUrl": null,
+      "lumaLinks": [
+        "https://luma.com/jrphacta"
+      ],
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": "Our judges pick the main stage teams for strong traction, a sharp insight or big potential.",
+      "groupLink": null,
+      "isPartnerEvent": false,
+      "isPublished": true,
+      "createdAt": "2026-12-26T11:03:30.925Z",
+      "updatedAt": "2026-12-26T11:03:31.052Z",
+      "lumaLink": "https://luma.com/jrphacta",
       "eventbriteLink": null
+    },
+    {
+      "id": "7c919deb-dfdc-4b62-9a27-b28eb0f05492",
+      "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+      "name": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+      "type": "hackathon",
+      "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Banglore for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together India sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Lyzr, AdaL, Finch, and Band.\n\nHow the hackathon works\nThe initial build and evaluation phase takes place completely online. Based on final submissions, only the top 10 shortlisted teams will be invited to the offline finale at OJone, Bengaluru on 5 December, where they will demo their multi-agent systems live in front of the jury.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
+      "theme": null,
+      "dayLabel": "Sat, Dec 5",
+      "eventDate": "2026-12-05",
+      "endDate": null,
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "location": "OJone Building, 72, Service Rd, LRDE Layout, Doddanekundi, Marathahalli, Bengaluru, Karnataka 560037, India",
+      "locationLat": null,
+      "locationLng": null,
+      "coverImageUrl": null,
+      "coverPageUrl": null,
+      "lumaLinks": [
+        "https://luma.com/pmntx4p4"
+      ],
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": "- Registration: 10 Nov 2026, 9:00 AM IST (register on the HiDevs platform)\n- Architecture Copilot (optional): 10 Nov 2026, 9:00 AM IST\n- Dr. Agent repo evaluation: 10 Nov 2026, 9:00 AM IST\n- Final submission deadline: 2 Dec 2026, 10:00 PM IST\n- Top finalists announced: 3 Dec 2026, 10:00 PM IST\n- Live finale: 5 Dec 2026 at OJone, Bengaluru",
+      "judging": "The top 10 teams from the online round demo live in front of the jury at the finale.",
+      "groupLink": null,
+      "isPartnerEvent": false,
+      "isPublished": true,
+      "createdAt": "2026-12-26T11:03:31.132Z",
+      "updatedAt": "2026-12-26T11:03:31.148Z",
+      "lumaLink": "https://luma.com/pmntx4p4",
+      "eventbriteLink": null
+    },
+    {
+      "id": "7a9fe810-2bfc-462b-b98e-5f7a94c613ec",
+      "slug": "dating-profile-hackathon-my49j388",
+      "name": "Dating Profile Hackathon",
+      "type": "hackathon",
+      "description": "",
+      "theme": "",
+      "dayLabel": "Sat, Dec 5",
+      "eventDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "startTime": "13:00",
+      "endTime": "18:30",
+      "location": "Corgi Cafe, 9 Claude Ln, San Francisco, CA 94108",
+      "locationLat": null,
+      "locationLng": null,
+      "coverImageUrl": "/images/covers/dating-profile-hackathon.png",
+      "coverPageUrl": "",
+      "lumaLinks": [
+        "https://luma.com/lpo2uxd0"
+      ],
+      "eventbriteLinks": [],
+      "groupLink": "",
+      "isPartnerEvent": false,
+      "isPublished": true,
+      "createdAt": "2026-12-26T10:14:41.432Z",
+      "updatedAt": "2026-12-26T10:14:41.511Z",
+      "lumaLink": "https://luma.com/lpo2uxd0",
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "032a02e9-1566-4df6-8fe3-7d0f4e6059ee",
@@ -52,6 +159,147 @@
       "createdAt": "2026-08-08T18:29:59.496Z",
       "updatedAt": "2026-12-26T07:06:12.348Z",
       "lumaLink": null,
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
+    },
+    {
+      "id": "a1b72621-80d7-4227-a6d8-aee8d1079f28",
+      "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+      "name": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+      "type": "hackathon",
+      "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Silicon Valley for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together San Francisco's sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Agent37, Lyzr, AdaL, Finch, and Band.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
+      "theme": null,
+      "dayLabel": "Thu, Nov 19",
+      "eventDate": "2026-11-19",
+      "endDate": null,
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "location": "Mission District, San Francisco, CA",
+      "locationLat": null,
+      "locationLng": null,
+      "coverImageUrl": null,
+      "coverPageUrl": null,
+      "lumaLinks": [
+        "https://luma.com/bc8etq9q"
+      ],
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": "- Solo builders or a team of two.\n- All projects must be built with sponsor tools to qualify for their prizes.\n- Use AdaL to create demo videos showcasing your projects for presentation.\n- Other tools can also be used.\n- All code must be written during the event. Existing libraries and APIs are fine.",
+      "submission": "Submit a public repo link and a demo of no more than 2 minutes before 3:00 PM on November 19.",
+      "judging": null,
+      "groupLink": "https://chat.whatsapp.com/Gz1CaAcsnfZE9i6WxzbOr1",
+      "isPartnerEvent": false,
+      "isPublished": true,
+      "createdAt": "2026-12-26T11:03:31.075Z",
+      "updatedAt": "2026-12-26T11:03:31.122Z",
+      "lumaLink": "https://luma.com/bc8etq9q",
+      "eventbriteLink": null
+    },
+    {
+      "id": "00cd4500-a71a-41bb-9f41-917f14d734a9",
+      "slug": "full-stack-agents-hackathon-my4b9vtj",
+      "name": "Full-Stack Agents Hackathon",
+      "type": "hackathon",
+      "description": "Most agents today can talk. Fewer can produce real output, operate real software, and carry context from one session to the next. This hackathon is about building agents that do all three.\n\nBuild a working prototype in one of three tracks: generative video, browser automation, or persistent memory. The day opens with a hands-on technical session on AdaL, the agentic video editor every team will build on. Projects are evaluated by a panel of judges.\n\nWhat to bring\nYour laptop and an idea, or come ready to find one (and a team) on the spot.",
+      "theme": null,
+      "dayLabel": "Fri, Nov 13",
+      "eventDate": "2026-11-13",
+      "endDate": null,
+      "startTime": "14:00",
+      "endTime": "21:00",
+      "location": "FOCUS Innovation Studio, 181 2nd St, San Francisco, CA 94105",
+      "locationLat": null,
+      "locationLng": null,
+      "coverImageUrl": null,
+      "coverPageUrl": null,
+      "lumaLinks": [
+        "https://luma.com/adalagent-i97q"
+      ],
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": "- Teams of 1 to 4. Solo builders are welcome, and teams can form on site.\n- All projects must be built with AdaL. Create a demo video showcasing your project for the presentation.\n- Other tools can also be used.\n- All code must be written during the event. Existing libraries and APIs are fine.",
+      "submission": "Submit a public repo link and a demo of no more than 2 minutes before 8:00 PM.",
+      "judging": null,
+      "groupLink": "https://discord.gg/NK6pqXJnNf",
+      "isPartnerEvent": false,
+      "isPublished": true,
+      "createdAt": "2026-12-26T11:03:31.159Z",
+      "updatedAt": "2026-12-26T11:03:31.196Z",
+      "lumaLink": "https://luma.com/adalagent-i97q",
+      "eventbriteLink": null
+    },
+    {
+      "id": "d56a77b8-e50f-474a-9f00-b7d65dcd4f24",
+      "slug": "diwali-night-for-ai-founders-my4b9vup",
+      "name": "Diwali night for AI founders",
+      "type": "mixer",
+      "description": "Are you ready for Diwali??\nBecause Diwali is about new beginnings.\nAnd in SF, that usually means someone's starting a company 😛\n\nCome for some yummy Diwali snacks, and stick around to hear from founders on what's next in AI 👀\n\nSpecial guests: Vince Kohli, Alex Marin and Jun Jiang.\n\nTonight's Diwali sweets are courtesy of Partnr Network. If you're hiring engineers or building for students, go find Kritika!",
+      "theme": null,
+      "dayLabel": "Fri, Nov 6",
+      "eventDate": "2026-11-06",
+      "endDate": null,
+      "startTime": "17:30",
+      "endTime": "20:00",
+      "location": "SoMa, San Francisco, CA",
+      "locationLat": null,
+      "locationLng": null,
+      "coverImageUrl": null,
+      "coverPageUrl": null,
+      "lumaLinks": [
+        "https://luma.com/adalagent-gzch"
+      ],
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null,
+      "groupLink": null,
+      "isPartnerEvent": false,
+      "isPublished": true,
+      "createdAt": "2026-12-26T11:03:31.201Z",
+      "updatedAt": "2026-12-26T11:03:31.235Z",
+      "lumaLink": "https://luma.com/adalagent-gzch",
+      "eventbriteLink": null
+    },
+    {
+      "id": "33611445-73e7-4a86-b9b4-7513cf602b1f",
+      "slug": "ai-video-night-my4b9vvs",
+      "name": "AI Video Night",
+      "type": "workshop",
+      "description": "Make a launch video with AI, live with AdaL\n\nEver wondered how to make a launch video for your product with AI? Join us for a hands-on night where Saurabh shows how he made his hackathon videos with AdaL, then you make one for your own product.\n\nNo video-making experience needed. Bring your laptop and your product, and leave with a launch video you can post the same night.\n\nPrizes\n🥇 Best launch video: 12 months of AdaL Pro\n🙌 People's choice: 6 months of AdaL Pro\n😂 Funniest video: 3 months of AdaL Pro\nEveryone else who makes a video: 2 months of AdaL Pro\n\nWhat to bring\n- Your laptop and charger\n- Your product (a GitHub repo or live link is perfect), or an idea to build on the spot",
+      "theme": null,
+      "dayLabel": "Tue, Nov 3",
+      "eventDate": "2026-11-03",
+      "endDate": null,
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "location": "AI Start Academy, 1769 15th St, San Francisco, CA 94103",
+      "locationLat": null,
+      "locationLng": null,
+      "coverImageUrl": null,
+      "coverPageUrl": null,
+      "lumaLinks": [
+        "https://luma.com/adalagent-hrp8"
+      ],
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": "To claim any prize, post your video on X or LinkedIn tagging @adalagent and drop the link in the AdaL Discord.",
+      "judging": null,
+      "groupLink": "https://discord.gg/tB9FEBp4SV",
+      "isPartnerEvent": false,
+      "isPublished": true,
+      "createdAt": "2026-12-26T11:03:31.240Z",
+      "updatedAt": "2026-12-26T11:03:31.250Z",
+      "lumaLink": "https://luma.com/adalagent-hrp8",
       "eventbriteLink": null
     },
     {
@@ -79,7 +327,12 @@
       "createdAt": "2026-08-08T18:13:05.987Z",
       "updatedAt": "2026-10-18T21:12:23.867Z",
       "lumaLink": null,
-      "eventbriteLink": null
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "a8e0d9f2-bd55-45fb-a9e0-6f0c436edc4e",
@@ -106,7 +359,12 @@
       "createdAt": "2026-08-18T21:55:33.302Z",
       "updatedAt": "2026-10-18T03:11:13.346Z",
       "lumaLink": null,
-      "eventbriteLink": null
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "14a0bff1-6051-45ed-8946-cb39a4d84782",
@@ -135,7 +393,12 @@
       "createdAt": "2026-08-08T18:11:21.051Z",
       "updatedAt": "2026-10-18T03:14:49.016Z",
       "lumaLink": "https://luma.com/i8976ew3789",
-      "eventbriteLink": null
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "ad840a50-5bdd-4a19-b8bb-56cb39c93f17",
@@ -164,7 +427,12 @@
       "createdAt": "2026-09-05T14:44:22.471Z",
       "updatedAt": "2026-09-27T02:15:17.428Z",
       "lumaLink": "https://luma.com/5agzmgqu",
-      "eventbriteLink": null
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "a180b127-6b7c-4418-9ba4-b785b28a7fac",
@@ -193,7 +461,12 @@
       "createdAt": "2026-09-05T14:38:56.072Z",
       "updatedAt": "2026-09-08T08:56:43.093Z",
       "lumaLink": "https://luma.com/pekknf3f",
-      "eventbriteLink": null
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "698b5b15-2256-4abb-95f4-758f4eb2a84d",
@@ -222,7 +495,12 @@
       "createdAt": "2026-07-31T09:47:07.256Z",
       "updatedAt": "2026-08-08T05:36:57.102Z",
       "lumaLink": "https://luma.com/vsl63ftr",
-      "eventbriteLink": null
+      "eventbriteLink": null,
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "5dc60e5c-3be8-4f42-8b28-de48fa1f1a7a",
@@ -249,7 +527,12 @@
       "createdAt": "2026-07-27T05:05:23.050Z",
       "updatedAt": "2026-08-07T09:15:07.878Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "7d7d5ce9-ac13-4d56-b52d-ffd2d324f168",
@@ -276,7 +559,12 @@
       "createdAt": "2026-07-27T05:03:00.105Z",
       "updatedAt": "2026-08-08T08:08:36.426Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "fb33e92a-684b-468d-a7bd-c276bd1fd7a4",
@@ -303,7 +591,12 @@
       "createdAt": "2026-07-27T05:01:14.531Z",
       "updatedAt": "2026-07-30T21:29:17.527Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "2dc9d72c-99b2-4b38-8b26-c94995c2513c",
@@ -330,7 +623,12 @@
       "createdAt": "2026-07-26T10:48:32.629Z",
       "updatedAt": "2026-07-30T21:29:17.517Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "22a921ea-034a-4f59-a57a-da3e892ff495",
@@ -357,7 +655,12 @@
       "createdAt": "2026-07-26T10:48:32.629Z",
       "updatedAt": "2026-08-17T10:15:43.175Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "d534e62b-616a-4dc6-8b8d-a61ed0f72431",
@@ -384,7 +687,12 @@
       "createdAt": "2026-07-27T04:53:55.437Z",
       "updatedAt": "2026-07-30T21:29:17.526Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "0f975043-2ed8-4131-b21a-1568139bbe0d",
@@ -411,7 +719,12 @@
       "createdAt": "2026-07-26T10:48:32.629Z",
       "updatedAt": "2026-08-17T10:16:11.700Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "1148f625-6e64-4105-903a-ac2eebcf9c19",
@@ -438,7 +751,12 @@
       "createdAt": "2026-07-27T04:59:41.047Z",
       "updatedAt": "2026-07-30T21:29:17.513Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "677433be-2f98-4211-b19b-340ff27ca3d2",
@@ -465,7 +783,12 @@
       "createdAt": "2026-07-27T04:56:10.096Z",
       "updatedAt": "2026-07-30T21:29:17.522Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "3111192a-eccb-4cb3-9e98-3df81f599587",
@@ -492,7 +815,12 @@
       "createdAt": "2026-07-27T04:58:01.709Z",
       "updatedAt": "2026-07-30T21:29:17.518Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "b325b460-9231-47c6-b45c-6eefda3799f1",
@@ -519,7 +847,12 @@
       "createdAt": "2026-07-27T04:30:01.626Z",
       "updatedAt": "2026-07-30T21:29:17.525Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "7d9d6ed3-d45a-42ef-ba82-907e6e6155ad",
@@ -546,7 +879,12 @@
       "createdAt": "2026-07-27T04:36:51.947Z",
       "updatedAt": "2026-07-30T23:37:16.836Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "0b89da2b-de93-4ab2-8273-11c767a44672",
@@ -573,7 +911,12 @@
       "createdAt": "2026-07-27T04:44:48.617Z",
       "updatedAt": "2026-07-30T21:29:17.510Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "6de88808-3635-4174-8c3e-33efa07577cb",
@@ -600,7 +943,12 @@
       "createdAt": "2026-07-27T04:19:35.975Z",
       "updatedAt": "2026-07-30T21:29:17.522Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     },
     {
       "id": "27078efe-6607-4280-8b1b-fc801f1be421",
@@ -627,7 +975,12 @@
       "createdAt": "2026-07-26T10:48:32.629Z",
       "updatedAt": "2026-08-17T10:16:27.793Z",
       "lumaLinks": [],
-      "eventbriteLinks": []
+      "eventbriteLinks": [],
+      "pageLinks": [],
+      "tracksText": null,
+      "rules": null,
+      "submission": null,
+      "judging": null
     }
   ]
 }

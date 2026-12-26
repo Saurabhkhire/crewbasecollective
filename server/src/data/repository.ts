@@ -29,6 +29,8 @@ import {
   newId,
   normalizeEventBasics,
   normalizeLinkList,
+  normalizeLinkSources,
+  normalizePageLinks,
   normalizeSubRoles,
   nowIso,
   slugify,
@@ -195,27 +197,41 @@ export function deleteCompany(id: string): boolean {
   return true;
 }
 
-export function resolveExistingCompanyName(companyName?: string | null): {
-  companyId: string | null;
-  companyName: string | null;
-} {
-  const name = companyName?.trim() || null;
-  if (!name) return { companyId: null, companyName: null };
-  const match = listCompanies().find((c) => c.name.toLowerCase() === name.toLowerCase());
-  if (match) return { companyId: match.id, companyName: match.name };
-  return { companyId: null, companyName: name };
-}
-
 // ─── Sponsor packages ────────────────────────────────────────────────────────
 
 export type SponsorPackageInput = Omit<SponsorPackage, "id" | "slug" | "createdAt" | "updatedAt">;
 
 export function listSponsorPackages(): SponsorPackage[] {
-  return readJson<SponsorPackagesFile>(sponsorPackagesPath(), { packages: [] }).packages;
+  return readJson<SponsorPackagesFile>(sponsorPackagesPath(), { packages: [] }).packages.map((p) => ({
+    ...p,
+    coverImageUrl: p.coverImageUrl ?? null,
+    photos: p.photos ?? [],
+  }));
 }
 
 function saveSponsorPackages(packages: SponsorPackage[]) {
   writeJson(sponsorPackagesPath(), { packages });
+}
+
+/**
+ * Pictures picked from an event gallery are copied to images/packages/. Gallery files get renamed
+ * and deleted when that gallery is edited, which would break the deck.
+ */
+function withOwnImages(input: SponsorPackageInput): SponsorPackageInput {
+  const own = (url: string): string => {
+    if (!url.startsWith("/images/") || url.startsWith("/images/packages/")) return url;
+    const source = path.resolve(IMAGES_DIR, url.slice("/images/".length));
+    if (!source.startsWith(IMAGES_DIR + path.sep) || !fs.existsSync(source)) return url;
+    const name = `${newId()}${path.extname(source)}`;
+    fs.mkdirSync(path.join(IMAGES_DIR, "packages"), { recursive: true });
+    fs.copyFileSync(source, path.join(IMAGES_DIR, "packages", name));
+    return `/images/packages/${name}`;
+  };
+  return {
+    ...input,
+    coverImageUrl: input.coverImageUrl && own(input.coverImageUrl),
+    photos: input.photos.map(own),
+  };
 }
 
 export function createSponsorPackage(input: SponsorPackageInput): SponsorPackage {
@@ -223,7 +239,7 @@ export function createSponsorPackage(input: SponsorPackageInput): SponsorPackage
   const row: SponsorPackage = {
     id: newId(),
     slug: slugify(input.title),
-    ...input,
+    ...withOwnImages(input),
     createdAt: ts,
     updatedAt: ts,
   };
@@ -238,7 +254,7 @@ export function updateSponsorPackage(
   const packages = listSponsorPackages();
   const idx = packages.findIndex((p) => p.id === id);
   if (idx < 0) return null;
-  packages[idx] = { ...packages[idx], ...input, updatedAt: nowIso() };
+  packages[idx] = { ...packages[idx], ...withOwnImages(input), updatedAt: nowIso() };
   saveSponsorPackages(packages);
   return packages[idx];
 }
@@ -272,6 +288,8 @@ function buildSponsorPackagesPublic(events: EventRecord[]) {
           endTime: event.endTime,
           location: event.location,
         },
+        coverImageUrl: p.coverImageUrl ?? event?.coverImageUrl ?? null,
+        photos: p.photos,
         tiers: p.tiers,
       };
     });
@@ -291,22 +309,11 @@ export function savePeople(people: Person[]) {
 
 export function createPerson(
   input: Omit<Person, "id" | "createdAt" | "updatedAt" | "role"> & {
-    companyName?: string | null;
     companyId?: string | null;
     roles?: Person["roles"];
   }
 ): Person {
   const people = listPeople();
-  let companyId = input.companyId ?? null;
-  let companyName = input.companyName ?? null;
-  if (companyId) {
-    const match = listCompanies().find((c) => c.id === companyId);
-    if (match) companyName = match.name;
-  } else if (companyName) {
-    const resolved = resolveExistingCompanyName(companyName);
-    companyId = resolved.companyId;
-    companyName = resolved.companyName;
-  }
   const ts = nowIso();
   const row: Person = {
     id: newId(),
@@ -314,11 +321,9 @@ export function createPerson(
     email: input.email ?? null,
     linkedin: input.linkedin ?? null,
     role: "participant",
-    title: input.title ?? null,
     phone: input.phone ?? null,
     notes: input.notes ?? null,
-    companyId,
-    companyName,
+    companyId: input.companyId ?? null,
     roles: Array.isArray(input.roles) ? input.roles : [],
     createdAt: ts,
     updatedAt: ts,
@@ -332,25 +337,10 @@ export function updatePerson(id: string, patch: Partial<Person>): Person | null 
   const people = listPeople();
   const idx = people.findIndex((p) => p.id === id);
   if (idx < 0) return null;
-  let companyId = patch.companyId !== undefined ? patch.companyId : people[idx].companyId;
-  let companyName = patch.companyName !== undefined ? patch.companyName : people[idx].companyName;
-  if (patch.companyId) {
-    const match = listCompanies().find((c) => c.id === patch.companyId);
-    if (match) {
-      companyId = match.id;
-      companyName = match.name;
-    }
-  } else if (patch.companyName !== undefined) {
-    const resolved = resolveExistingCompanyName(patch.companyName);
-    companyId = resolved.companyId;
-    companyName = resolved.companyName;
-  }
   people[idx] = normalizePersonRecord({
     ...people[idx],
     ...patch,
     id,
-    companyId,
-    companyName,
     roles: Array.isArray(patch.roles) ? patch.roles : people[idx].roles || [],
     updatedAt: nowIso(),
   });
@@ -724,7 +714,12 @@ export function createEvent(input: {
       input.eventbriteLinks as string[] | undefined,
       input.eventbriteLink as string | undefined
     ),
+    pageLinks: normalizePageLinks(input.pageLinks),
     groupLink: (input.groupLink as string) ?? null,
+    tracksText: (input.tracksText as string) ?? null,
+    rules: (input.rules as string) ?? null,
+    submission: (input.submission as string) ?? null,
+    judging: (input.judging as string) ?? null,
     isPartnerEvent: Boolean(input.isPartnerEvent),
     dayLabel: dayLabelFromDate(input.eventDate, (input.endDate as string) ?? null),
   });
@@ -739,7 +734,8 @@ export function updateEventBasics(
   const record = getEventRecord(id);
   if (!record) return null;
   const next = { ...record.event, ...patch, id };
-  if (patch.name) next.slug = slugify(patch.name);
+  // Saving the same name again must not give the event a new web address.
+  if (patch.name && patch.name !== record.event.name) next.slug = slugify(patch.name);
   if (patch.eventDate || patch.endDate !== undefined) {
     next.dayLabel = dayLabelFromDate(next.eventDate, next.endDate);
   }
@@ -804,7 +800,7 @@ function companyMap(): Map<string, Company> {
 }
 
 function displayCompany(person: Person, companies: Map<string, Company>): string | null {
-  return person.companyName || (person.companyId ? companies.get(person.companyId)?.name ?? null : null);
+  return (person.companyId && companies.get(person.companyId)?.name) || null;
 }
 
 export function buildPublicEventDetail(record: EventRecord) {
@@ -824,7 +820,6 @@ export function buildPublicEventDetail(record: EventRecord) {
             ? {
                 username: person.username,
                 linkedin: person.linkedin,
-                role: person.title,
                 companyName: displayCompany(person, companies) || company?.name || null,
               }
             : null;
@@ -834,7 +829,6 @@ export function buildPublicEventDetail(record: EventRecord) {
             {
               username: people.get(sponsor.personId)!.username,
               linkedin: people.get(sponsor.personId)!.linkedin,
-              role: people.get(sponsor.personId)!.title,
               companyName: company?.name || null,
             },
           ]
@@ -842,7 +836,6 @@ export function buildPublicEventDetail(record: EventRecord) {
     ].filter(Boolean) as {
       username: string;
       linkedin: string | null;
-      role: string | null;
       companyName: string | null;
     }[];
 
@@ -860,6 +853,7 @@ export function buildPublicEventDetail(record: EventRecord) {
       companyWebsite: company?.website || null,
       companyLogo: company?.logoUrl || null,
       companyDescription: company?.information || null,
+      resources: sponsor.resources,
       representatives: uniqueReps,
     };
   });
@@ -874,7 +868,6 @@ export function buildPublicEventDetail(record: EventRecord) {
           ? {
               username: person.username,
               linkedin: person.linkedin,
-              role: person.title,
               companyName: displayCompany(person, companies) || company?.name || null,
             }
           : null;
@@ -882,7 +875,6 @@ export function buildPublicEventDetail(record: EventRecord) {
       .filter(Boolean) as {
       username: string;
       linkedin: string | null;
-      role: string | null;
       companyName: string | null;
     }[];
     return {
@@ -924,23 +916,13 @@ export function buildPublicEventDetail(record: EventRecord) {
         .filter(Boolean),
     }));
 
-  const speakers = record.speakers
-    .filter((s) => !s.isSkipped && isConfirmed(s.status))
-    .sort(
-      (a, b) =>
-        (a.startTime || "").localeCompare(b.startTime || "") ||
-        (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
-    )
+  const speakers = sortByOrder(record.speakers.filter((s) => isConfirmed(s.status)))
     .map((s) => {
       const person = people.get(s.userId);
       return {
         username: person?.username || "Unknown",
         linkedin: person?.linkedin || null,
-        eventDay: s.eventDay,
-        startTime: s.startTime,
-        endTime: s.endTime,
         topic: s.topic,
-        title: person?.title || null,
         companyName: person ? displayCompany(person, companies) : null,
       };
     });
@@ -952,7 +934,6 @@ export function buildPublicEventDetail(record: EventRecord) {
           username: person?.username || "Unknown",
           linkedin: person?.linkedin || null,
           role: j.role,
-          title: person?.title || null,
           companyName: person ? displayCompany(person, companies) : null,
         };
       })
@@ -968,7 +949,6 @@ export function buildPublicEventDetail(record: EventRecord) {
       hostType: h.hostType,
       customType: h.customType,
       role: subRole && subRoleIsVisible(subRole, settings.subRoles) ? subRole : null,
-      title: person?.title || null,
       companyName: person ? displayCompany(person, companies) : null,
     };
   };
@@ -983,7 +963,6 @@ export function buildPublicEventDetail(record: EventRecord) {
         username: person?.username || "Unknown",
         linkedin: person?.linkedin || null,
         subRole: s.roleKey,
-        title: person?.title || null,
         companyName: person ? displayCompany(person, companies) : null,
       };
     });
@@ -1069,7 +1048,6 @@ function buildPeoplePublic() {
         id: person.id,
         username: person.username,
         linkedin: person.linkedin,
-        title: person.title,
         companyName: displayCompany(person, companies),
         judged,
         spoke,
@@ -1128,6 +1106,7 @@ function buildSponsorsPublic() {
   }
 
   const partnerTypeOrder = [
+    "host",
     "venue",
     "ventures",
     "community",
@@ -1161,7 +1140,7 @@ function buildSponsorsPublic() {
     // Legacy keys for older clients
     venuePartners: partners.find((p) => p.partnerType === "venue")?.companies || [],
     communityPartners: partners
-      .filter((p) => p.partnerType !== "venue")
+      .filter((p) => p.partnerType !== "venue" && p.partnerType !== "host")
       .flatMap((p) => p.companies),
   };
 }
@@ -1327,9 +1306,11 @@ export function getSiteSettings(): SiteSettings {
   };
   const emailTemplates = normalizeEmailTemplates(raw.emailTemplates);
   const smtp = smtpWithEnvFallbacks(normalizeSmtp(raw.smtp));
+  const linkSources = normalizeLinkSources(raw.linkSources);
 
   if (Array.isArray(raw.subRoles) && raw.subRoles.length) {
     return {
+      linkSources,
       subRoles: normalizeSubRoles(raw.subRoles),
       communityLinks,
       smtp,
@@ -1351,6 +1332,7 @@ export function getSiteSettings(): SiteSettings {
     }));
 
   return {
+    linkSources,
     subRoles: migratedSubRoles.length ? migratedSubRoles : [...DEFAULT_SITE_SETTINGS.subRoles],
     communityLinks,
     smtp,
@@ -1370,6 +1352,7 @@ const NON_VISIBLE_SUB_ROLE_KEYS = new Set(
 export function saveSiteSettings(patch: Partial<SiteSettings>): SiteSettings {
   const current = getSiteSettings();
   const next: SiteSettings = {
+    linkSources: patch.linkSources ? normalizeLinkSources(patch.linkSources) : current.linkSources,
     subRoles: patch.subRoles ? normalizeSubRoles(patch.subRoles) : current.subRoles,
     communityLinks: {
       ...current.communityLinks,
@@ -1416,6 +1399,9 @@ function copyImagesToPublic() {
         copyRecursive(path.join(src, entry), path.join(dest, entry));
       }
     } else {
+      // Runs on every save, so pictures that are already there are left alone.
+      const old = fs.statSync(dest, { throwIfNoEntry: false });
+      if (old && old.size === stat.size && old.mtimeMs >= stat.mtimeMs) return;
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.copyFileSync(src, dest);
     }
@@ -1445,7 +1431,13 @@ export function buildDerivedData() {
       ...buildPublicEventDetail(record),
       sponsorPackages: sponsorPackages
         .filter((p) => p.event?.slug === record.event.slug)
-        .map((p) => ({ slug: p.slug, title: p.title })),
+        .map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          tagline: p.tagline,
+          coverImageUrl: p.coverImageUrl,
+          tierNames: p.tiers.map((t) => t.name),
+        })),
     });
   }
 
@@ -1491,6 +1483,7 @@ export function adminEventDetail(record: EventRecord) {
 
     return {
       id: sponsor.id,
+      resources: sponsor.resources,
       companyId: sponsor.companyId,
       personId: sponsor.personId,
       status: sponsor.status,
@@ -1528,11 +1521,15 @@ export function adminEventDetail(record: EventRecord) {
     };
   });
 
-  const speakers = sortByOrder(record.speakers).map((s) => ({
-    ...s,
-    username: people.get(s.userId)?.username || "Unknown",
-    linkedin: people.get(s.userId)?.linkedin || null,
-  }));
+  const speakers = sortByOrder(record.speakers).map((s) => {
+    const person = people.get(s.userId);
+    return {
+      ...s,
+      username: person?.username || "Unknown",
+      linkedin: person?.linkedin || null,
+      companyName: person ? displayCompany(person, companies) : null,
+    };
+  });
 
   const judges = sortByOrder(record.judges).map((j) => ({
     ...j,

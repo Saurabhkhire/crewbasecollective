@@ -1,0 +1,168 @@
+{
+  "event": {
+    "id": "33611445-73e7-4a86-b9b4-7513cf602b1f",
+    "slug": "ai-video-night-my4b9vvs",
+    "name": "AI Video Night",
+    "type": "workshop",
+    "description": "Make a launch video with AI, live with AdaL\n\nEver wondered how to make a launch video for your product with AI? Join us for a hands-on night where Saurabh shows how he made his hackathon videos with AdaL, then you make one for your own product.\n\nNo video-making experience needed. Bring your laptop and your product, and leave with a launch video you can post the same night.\n\nPrizes\n🥇 Best launch video: 12 months of AdaL Pro\n🙌 People's choice: 6 months of AdaL Pro\n😂 Funniest video: 3 months of AdaL Pro\nEveryone else who makes a video: 2 months of AdaL Pro\n\nWhat to bring\n- Your laptop and charger\n- Your product (a GitHub repo or live link is perfect), or an idea to build on the spot",
+    "theme": null,
+    "dayLabel": "Tue, Nov 3",
+    "eventDate": "2026-11-03",
+    "endDate": null,
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "location": "AI Start Academy, 1769 15th St, San Francisco, CA 94103",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/adalagent-hrp8"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": "To claim any prize, post your video on X or LinkedIn tagging @adalagent and drop the link in the AdaL Discord.",
+    "judging": null,
+    "groupLink": "https://discord.gg/tB9FEBp4SV",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.240Z",
+    "updatedAt": "2026-12-26T11:03:31.250Z",
+    "lumaLink": "https://luma.com/adalagent-hrp8",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [
+    {
+      "id": "02a3f2ab-79f8-4fe4-8061-4976d338fbb7",
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "363a07c0-ee56-4062-9cdd-67c5e3530653",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "0dbe87ef-4546-48a2-951c-c67965903444",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "AI Start Academy",
+      "companyWebsite": null,
+      "companyLogo": null,
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "906b417d-9f56-4841-be9d-1ae90d16b1fc",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "NerdConf",
+      "companyWebsite": "https://www.nerdconf.com/",
+      "companyLogo": "/images/companies/nerdconf.jpg",
+      "companyDescription": null,
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [
+    {
+      "id": "4d432cbe-b671-4e3e-80ea-4234c73079ec",
+      "startTime": "2026-11-04T02:00:00.000Z",
+      "endTime": "2026-11-04T02:50:00.000Z",
+      "topic": "Dinner and networking",
+      "speakers": []
+    },
+    {
+      "id": "7f4c1161-8019-43fe-bfb2-5a5d889b8484",
+      "startTime": "2026-11-04T02:50:00.000Z",
+      "endTime": "2026-11-04T03:20:00.000Z",
+      "topic": "Live demo: Saurabh builds a launch video with AdaL",
+      "speakers": []
+    },
+    {
+      "id": "4262c4cf-8194-417e-98d2-a589d578bfb9",
+      "startTime": "2026-11-04T03:20:00.000Z",
+      "endTime": "2026-11-04T04:20:00.000Z",
+      "topic": "Make your own: one hour to build your launch video",
+      "speakers": []
+    },
+    {
+      "id": "cea89bed-de45-4a5e-b7d3-3120ab189912",
+      "startTime": "2026-11-04T04:20:00.000Z",
+      "endTime": "2026-11-04T04:35:00.000Z",
+      "topic": "Screening: the top 5 videos on the big screen",
+      "speakers": []
+    },
+    {
+      "id": "c9af381a-20fe-4e22-960d-38b65c836df5",
+      "startTime": "2026-11-04T04:35:00.000Z",
+      "endTime": "2026-11-04T05:00:00.000Z",
+      "topic": "Judging and winners",
+      "speakers": []
+    }
+  ],
+  "speakers": [],
+  "judges": [],
+  "hosts": [
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Alex Marin",
+      "linkedin": "https://www.linkedin.com/in/alex-marin-83b369113/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "NerdConf"
+    },
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Lex Mustafin",
+      "linkedin": "https://www.linkedin.com/in/Lexmustafin/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [],
+  "photos": [],
+  "sponsorPackages": []
+}

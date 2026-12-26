@@ -1,0 +1,289 @@
+{
+  "event": {
+    "id": "7c919deb-dfdc-4b62-9a27-b28eb0f05492",
+    "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+    "name": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+    "type": "hackathon",
+    "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Banglore for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together India sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Lyzr, AdaL, Finch, and Band.\n\nHow the hackathon works\nThe initial build and evaluation phase takes place completely online. Based on final submissions, only the top 10 shortlisted teams will be invited to the offline finale at OJone, Bengaluru on 5 December, where they will demo their multi-agent systems live in front of the jury.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
+    "theme": null,
+    "dayLabel": "Sat, Dec 5",
+    "eventDate": "2026-12-05",
+    "endDate": null,
+    "startTime": "17:00",
+    "endTime": "21:00",
+    "location": "OJone Building, 72, Service Rd, LRDE Layout, Doddanekundi, Marathahalli, Bengaluru, Karnataka 560037, India",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/pmntx4p4"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": "- Registration: 10 Nov 2026, 9:00 AM IST (register on the HiDevs platform)\n- Architecture Copilot (optional): 10 Nov 2026, 9:00 AM IST\n- Dr. Agent repo evaluation: 10 Nov 2026, 9:00 AM IST\n- Final submission deadline: 2 Dec 2026, 10:00 PM IST\n- Top finalists announced: 3 Dec 2026, 10:00 PM IST\n- Live finale: 5 Dec 2026 at OJone, Bengaluru",
+    "judging": "The top 10 teams from the online round demo live in front of the jury at the finale.",
+    "groupLink": null,
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.132Z",
+    "updatedAt": "2026-12-26T11:03:31.148Z",
+    "lumaLink": "https://luma.com/pmntx4p4",
+    "eventbriteLink": null
+  },
+  "tracks": [
+    {
+      "id": "a8411375-8c4f-4814-a693-369b14e742ee",
+      "name": "Security: Attack & Defend",
+      "description": "Build AI agents that simulate cyberattacks and defend systems against potential threats in a controlled environment.\nRed Agent identifies vulnerabilities, tests system defenses, and exposes security weaknesses. Blue Agent detects threats, analyzes vulnerabilities, and strengthens system security. The Red Agent shares its findings with the Blue Agent, which uses them to detect threats and improve system defenses.\nExample: One agent attempts to breach a test application while the other detects the attack and recommends security fixes.",
+      "subtracks": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "df27ff6a-7694-4a82-9807-a6eaae5f4e68",
+      "name": "Finance: Analyze & Trade",
+      "description": "Build AI agents that research financial markets, identify investment opportunities, and make data-driven trading decisions. Analyst Agent gathers market data, tracks trends, and identifies potential investment opportunities. Trader Agent uses market insights to make decisions and execute simulated trades. The Analyst Agent shares market insights with the Trader Agent, which uses them to make informed trading decisions.\nExample: One agent tracks stock trends and identifies opportunities while another executes simulated trades based on its analysis.",
+      "subtracks": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "744ba8f7-4bd2-4949-a2ee-a5f5e15f128f",
+      "name": "Marketing: Create & Copy",
+      "description": "Build AI agents that work together to create complete marketing campaigns with engaging visuals and compelling content. Visual Agent generates campaign images, promotional creatives, and marketing videos. Copy Agent creates matching headlines, captions, ad copy, and social media content. The Visual Agent shares creative concepts with the Copy Agent, which turns them into matching marketing content.\nExample: Give the agents a product description and get campaign visuals, social media posts, and matching ad copy.",
+      "subtracks": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "78cef080-98f3-4ff3-9a6b-eb045a14f01b",
+      "name": "Voice: Listen & Act",
+      "description": "Build AI agents that talk, listen and take action through natural voice conversations.\nThe Voice Agent handles real-time speech: it understands what the user says, detects intent and replies naturally. The Action Agent carries out the task by booking, looking up, updating or escalating. The Voice Agent passes the user's intent to the Action Agent, which completes the task and sends the result back to be spoken to the user.\nExample: A user calls to book an appointment. One agent handles the conversation while the other checks availability and confirms the booking.",
+      "subtracks": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "9c338ec3-60bd-49ff-9c5a-c676af6e7b42",
+      "name": "Research: Data & Build",
+      "description": "Build AI agents that collect information, analyze data, and turn research into useful applications.\nData Agent searches the web, gathers live information, and organizes it into structured data. Builder Agent transforms the collected data into websites, dashboards, or interactive applications. The Data Agent passes its findings to the Builder Agent, which uses them to create functional, data-driven products.\nExample: One agent collects live industry data while another turns it into an interactive research dashboard.",
+      "subtracks": [],
+      "sortOrder": 4
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "e0223959-44c7-476a-aaed-8b5186127414",
+      "companyName": "BAND",
+      "companyWebsite": "https://www.band.ai/",
+      "companyLogo": "/images/companies/band.png",
+      "companyDescription": "​BAND is an enterprise-grade interaction layer that enables humans and AI agents to collaborate seamlessly. It provides real-time communication, built-in governance, and a structured framework for managing complex multi-agent systems securely and at scale.",
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "9ee49fec-c32e-476b-b541-76a61b4d5994",
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "fbd41653-f34b-424d-ad90-34d629194f45",
+      "companyName": "Finch",
+      "companyWebsite": "https://www.finchtech.ai",
+      "companyLogo": null,
+      "companyDescription": "Finch provides agent skills that give AI agents reusable capabilities for performing specific tasks. Skills can help make agents more useful, structured, and consistent.",
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "9195af91-43c1-414f-83bb-96b1d027ded5",
+      "companyName": "Lyzr",
+      "companyWebsite": "https://www.lyzr.ai/",
+      "companyLogo": "/images/companies/lyzr.jpg",
+      "companyDescription": "Build production-grade, multi-agent AI workflows for sports analytics or coaching insights using a low-code agentic framework.",
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "b0e35e24-bc0d-40a0-b2a3-9909b2eb6856",
+      "companyName": "Agent37",
+      "companyWebsite": "https://www.agent37.com",
+      "companyLogo": null,
+      "companyDescription": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "17347a70-528e-47d9-84c4-c4f4fba43a56",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "AIHouse",
+      "companyWebsite": "https://www.aihouze.xyz/",
+      "companyLogo": "/images/companies/aihouse.png",
+      "companyDescription": "​AIHouse is the community layer powering this ecosystem. Built for founders, researchers, engineers, students, and AI enthusiasts, AI House creates a space where people consistently learn, share, collaborate, and grow together.",
+      "representatives": []
+    },
+    {
+      "id": "f795610d-ad10-4259-845e-62075a0b1d6c",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "HiDevs",
+      "companyWebsite": "http://hidevs.xyz",
+      "companyLogo": null,
+      "companyDescription": "HiDevs is a Builder Intelligence Platform for the agentic era. It helps developers turn ideas into production-grade AI agents through personalized guidance, intelligent evaluation, continuous feedback and contextual memory.",
+      "representatives": []
+    }
+  ],
+  "prizes": [
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of BAND",
+      "amount": "$250 cash",
+      "currency": "USD",
+      "companyName": "BAND"
+    },
+    {
+      "placement": "first",
+      "customLabel": null,
+      "prizeName": "1 year of AdaL Pro",
+      "amount": "$240 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "second",
+      "customLabel": null,
+      "prizeName": "6 months of AdaL Pro",
+      "amount": "$120 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "third",
+      "customLabel": null,
+      "prizeName": "3 months of AdaL Pro",
+      "amount": "$60 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "AdaL Pro plan credits",
+      "amount": "$500 in credits",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Agent37",
+      "amount": "$200 cash + $1,500 in credits",
+      "currency": "USD",
+      "companyName": "Agent37"
+    },
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Lyzr",
+      "amount": "$250 cash + $250 AI tool credit",
+      "currency": "USD",
+      "companyName": "Lyzr"
+    }
+  ],
+  "schedule": [
+    {
+      "id": "c0a40e89-be3c-411e-ba75-e2343b8fe0e1",
+      "startTime": "2026-12-06T01:00:00.000Z",
+      "endTime": "2026-12-06T02:00:00.000Z",
+      "topic": "Demos and judging",
+      "speakers": []
+    },
+    {
+      "id": "b2f8c233-8bd0-4652-a752-f74aa2fdea88",
+      "startTime": "2026-12-06T02:00:00.000Z",
+      "endTime": "2026-12-06T03:00:00.000Z",
+      "topic": "Winners and prize distribution",
+      "speakers": []
+    },
+    {
+      "id": "86791b3d-6040-4f72-974e-b73a5e002a13",
+      "startTime": "2026-12-06T03:00:00.000Z",
+      "endTime": "2026-12-06T04:00:00.000Z",
+      "topic": "Diwali celebration and networking",
+      "speakers": []
+    }
+  ],
+  "speakers": [],
+  "judges": [],
+  "hosts": [
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Deepak Chawla",
+      "linkedin": "https://www.linkedin.com/in/deepakchawla1307/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AIHouse"
+    },
+    {
+      "username": "Rakesh Kumar",
+      "linkedin": "https://www.linkedin.com/in/rakesh-visualstrategist/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Amarachi Amaechi",
+      "linkedin": "https://www.linkedin.com/in/amaechi-amarachi/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Vaibhavi Pai",
+      "linkedin": "https://www.linkedin.com/in/vaibhavi-pai/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Lyzr"
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [],
+  "photos": [],
+  "sponsorPackages": []
+}

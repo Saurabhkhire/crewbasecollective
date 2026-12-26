@@ -1,0 +1,264 @@
+{
+  "event": {
+    "id": "d56a77b8-e50f-474a-9f00-b7d65dcd4f24",
+    "slug": "diwali-night-for-ai-founders-my4b9vup",
+    "name": "Diwali night for AI founders",
+    "type": "mixer",
+    "description": "Are you ready for Diwali??\nBecause Diwali is about new beginnings.\nAnd in SF, that usually means someone's starting a company 😛\n\nCome for some yummy Diwali snacks, and stick around to hear from founders on what's next in AI 👀\n\nSpecial guests: Vince Kohli, Alex Marin and Jun Jiang.\n\nTonight's Diwali sweets are courtesy of Partnr Network. If you're hiring engineers or building for students, go find Kritika!",
+    "theme": null,
+    "dayLabel": "Fri, Nov 6",
+    "eventDate": "2026-11-06",
+    "endDate": null,
+    "startTime": "17:30",
+    "endTime": "20:00",
+    "location": "SoMa, San Francisco, CA",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/adalagent-gzch"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null,
+    "groupLink": null,
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.201Z",
+    "updatedAt": "2026-12-26T11:03:31.235Z",
+    "lumaLink": "https://luma.com/adalagent-gzch",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [
+    {
+      "id": "b4edc373-08a7-46e6-bd01-67a500cf6aca",
+      "companyName": "Partnr Network",
+      "companyWebsite": null,
+      "companyLogo": null,
+      "companyDescription": "Partnr Network is building India's official International Remote Jobs Portal. They give AI teams anywhere access to role-ready engineers from 2M+ STEM graduates a year.",
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "1e9c96aa-db8e-4f0b-a6b9-bac587afaf6a",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "72f07179-515f-4ee8-9b13-b3b79c790975",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Tenki",
+      "companyWebsite": "https://tenki.cloud/",
+      "companyLogo": "/images/companies/tenki.jpg",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "6e0c4195-5362-4b5f-8eca-1d282b0c5e31",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Glasser",
+      "companyWebsite": "https://glasser.ai/",
+      "companyLogo": "/images/companies/glasser.jpg",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "92db37f1-08b7-4919-89bb-11fe6f4379df",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "LingCode",
+      "companyWebsite": null,
+      "companyLogo": null,
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "1ac5e955-7776-4920-9be4-302eb85bb788",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Finch",
+      "companyWebsite": "https://www.finchtech.ai",
+      "companyLogo": null,
+      "companyDescription": "Finch provides agent skills that give AI agents reusable capabilities for performing specific tasks. Skills can help make agents more useful, structured, and consistent.",
+      "representatives": []
+    },
+    {
+      "id": "1408dfe1-0ef1-4b7d-a7ab-c0b541808a6b",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "NerdConf",
+      "companyWebsite": "https://www.nerdconf.com/",
+      "companyLogo": "/images/companies/nerdconf.jpg",
+      "companyDescription": null,
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [
+    {
+      "id": "42aa34cb-025d-491b-a957-b3e4b29d95da",
+      "startTime": "2026-11-07T01:30:00.000Z",
+      "endTime": "2026-11-07T02:15:00.000Z",
+      "topic": "Doors open (there will be Diwali snacks!)",
+      "speakers": []
+    },
+    {
+      "id": "7a71f19b-411b-4673-887d-313fa0da5be2",
+      "startTime": "2026-11-07T02:15:00.000Z",
+      "endTime": "2026-11-07T03:00:00.000Z",
+      "topic": "Founder intros",
+      "speakers": []
+    },
+    {
+      "id": "f8ba6adc-4d23-4537-b545-dfe693506b5d",
+      "startTime": "2026-11-07T03:00:00.000Z",
+      "endTime": "2026-11-07T03:15:00.000Z",
+      "topic": "Founder panel",
+      "speakers": []
+    },
+    {
+      "id": "1008be95-0c8d-4f0c-ae35-67fb0d18c193",
+      "startTime": "2026-11-07T03:15:00.000Z",
+      "endTime": "2026-11-07T03:30:00.000Z",
+      "topic": "NERDWORKING (guided networking experience by NERDCONF)",
+      "speakers": []
+    },
+    {
+      "id": "4b210508-8f40-424a-b930-866dba8cb2c6",
+      "startTime": "2026-11-07T03:30:00.000Z",
+      "endTime": "2026-11-07T04:00:00.000Z",
+      "topic": "Mingle",
+      "speakers": []
+    }
+  ],
+  "speakers": [
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "topic": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Colin Lowenberg",
+      "linkedin": "https://www.linkedin.com/in/wifi/",
+      "topic": null,
+      "companyName": "Nebius"
+    },
+    {
+      "username": "Pratima Garg",
+      "linkedin": "https://www.linkedin.com/in/pratima-garg/",
+      "topic": null,
+      "companyName": null
+    },
+    {
+      "username": "Chelsey Huang",
+      "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
+      "topic": null,
+      "companyName": "Finchip AI"
+    },
+    {
+      "username": "Scarlett Xiao",
+      "linkedin": "https://www.linkedin.com/in/xiaog100",
+      "topic": null,
+      "companyName": "Glasser"
+    },
+    {
+      "username": "Kathy Wang",
+      "linkedin": "https://www.linkedin.com/in/kathytwang/",
+      "topic": null,
+      "companyName": null
+    },
+    {
+      "username": "Xavier Huang",
+      "linkedin": "https://www.linkedin.com/in/xavierhuang1234/",
+      "topic": null,
+      "companyName": "LingCode"
+    }
+  ],
+  "judges": [],
+  "hosts": [
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Kathy Wang",
+      "linkedin": "https://www.linkedin.com/in/kathytwang/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Jax Koh",
+      "linkedin": "https://www.linkedin.com/in/jaxkoh/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Xavier Huang",
+      "linkedin": "https://www.linkedin.com/in/xavierhuang1234/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "LingCode"
+    },
+    {
+      "username": "Alex Marin",
+      "linkedin": "https://www.linkedin.com/in/alex-marin-83b369113/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "NerdConf"
+    },
+    {
+      "username": "Farouk Ramzan",
+      "linkedin": "https://www.linkedin.com/in/faroukramzan/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Kritika Ravichandran",
+      "linkedin": "https://www.linkedin.com/in/kritika-ravichandran-740578104/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Partnr Network"
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [],
+  "photos": [],
+  "sponsorPackages": []
+}

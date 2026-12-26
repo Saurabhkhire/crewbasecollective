@@ -13,13 +13,21 @@ const CONTACT_EMAIL = "events@crewbasecollective.com";
 
 type Slide =
   | { kind: "cover" }
+  | { kind: "photos"; photos: string[] }
   | { kind: "levels" }
   | { kind: "tier"; tier: SponsorTier }
   | { kind: "close" };
 
+const PHOTOS_PER_SLIDE = 6;
+
 function buildSlides(pkg: PublicSponsorPackage): Slide[] {
+  const photoSlides: Slide[] = [];
+  for (let i = 0; i < pkg.photos.length; i += PHOTOS_PER_SLIDE) {
+    photoSlides.push({ kind: "photos", photos: pkg.photos.slice(i, i + PHOTOS_PER_SLIDE) });
+  }
   return [
     { kind: "cover" },
+    ...photoSlides,
     ...(pkg.tiers.length > 1 ? [{ kind: "levels" } as const] : []),
     ...pkg.tiers.map((tier) => ({ kind: "tier", tier }) as const),
     { kind: "close" },
@@ -35,6 +43,8 @@ function slideSeconds(slide: Slide): number {
 const slideLabel = (slide: Slide) =>
   slide.kind === "cover"
     ? "Cover"
+    : slide.kind === "photos"
+      ? "Past events"
     : slide.kind === "levels"
       ? "All tiers"
       : slide.kind === "tier"
@@ -104,6 +114,12 @@ export function PitchDeck({ pkg, onExit }: { pkg: PublicSponsorPackage; onExit: 
     setPlaying(!playing);
   }, [playing, index, last]);
 
+  // Load the pictures while the first slide is up, so their slide never opens empty.
+  const { photos } = pkg;
+  useEffect(() => {
+    for (const url of photos) new Image().src = url;
+  }, [photos]);
+
   useEffect(() => {
     root.current?.focus();
     const previous = document.body.style.overflow;
@@ -159,6 +175,9 @@ export function PitchDeck({ pkg, onExit }: { pkg: PublicSponsorPackage; onExit: 
         if (Math.abs(moved) > 60) goTo(index + (moved < 0 ? 1 : -1));
       }}
     >
+      {slide.kind === "cover" && pkg.coverImageUrl && (
+        <img className="deck-backdrop" src={pkg.coverImageUrl} alt="" />
+      )}
       <header className="deck-top">
         <nav className="deck-progress" aria-label="Slides">
           {slides.map((s, i) => (
@@ -220,6 +239,17 @@ export function PitchDeck({ pkg, onExit }: { pkg: PublicSponsorPackage; onExit: 
               {playing ? <Pause size={20} /> : <Play size={20} />}
               {playing ? "Pause" : "Play the deck"}
             </button>
+          </div>
+        )}
+
+        {slide.kind === "photos" && (
+          <div className="deck-photos">
+            <h2>From our past events</h2>
+            <div className={`deck-grid is-${slide.photos.length}`}>
+              {slide.photos.map((url, i) => (
+                <img key={url} src={url} alt="" style={{ "--i": i } as CSSProperties} />
+              ))}
+            </div>
           </div>
         )}
 

@@ -1,13 +1,22 @@
 ﻿import { useEffect, useState, useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Plus, Trash2, ArrowLeft, RefreshCw, Pencil, Mail } from "lucide-react";
+import { Plus, Trash2, ArrowLeft, Pencil, Mail } from "lucide-react";
 import { SortableList } from "@/components/admin/SortableList";
+import { EventLinksField } from "@/components/admin/EventLinksField";
+import { SyncDescriptionButton, SyncReview, SyncSources, useEventSync } from "@/components/admin/EventSync";
+import {
+  MainRecordFields,
+  type CompanyRow,
+  type PersonRow,
+  type RecordPatch,
+} from "@/components/admin/MainRecordFields";
 import { PasteImageField } from "@/components/admin/PasteImageField";
-import { LinkListField } from "@/components/admin/LinkListField";
+import { RowsField, parseRows } from "@/components/admin/RowsField";
+import { RulesFields } from "@/components/admin/RulesFields";
 import { MultiFilterSelect, matchesAnyFilter } from "@/components/admin/MultiFilterSelect";
 import { SendEmailModal } from "@/components/admin/SendEmailModal";
 import { eventImageFolder, sanitizeImageBasename } from "@/lib/upload";
-import { normalizeEventLinks } from "@/lib/event-links";
+import { fullUrl, linksFromEvent, linksToEvent, type EventLink } from "@/lib/event-links";
 import { api } from "@/lib/api";
 import { EVENT_TYPE_LABELS, isCompetitionEvent } from "@/lib/utils";
 import { type PersonSubRole, EVENT_ADD_MAIN_ROLES, MAIN_ROLES_WITH_SUB_ROLES, parseMultiJson, stringifyMulti, splitSubRoles, joinSubRoles } from "@/lib/roles";
@@ -19,9 +28,11 @@ import { SponsorPackagesManager } from "@/pages/admin/SponsorPackages";
 type Tab =
   | "basics"
   | "packages"
+  | "rules"
   | "tracks"
   | "sponsors"
   | "partners"
+  | "companyHosts"
   | "prizes"
   | "schedule"
   | "speakers"
@@ -147,6 +158,11 @@ interface EventData {
   coverPageUrl: string | null;
   lumaLinks?: string[];
   eventbriteLinks?: string[];
+  pageLinks?: EventLink[];
+  tracksText?: string | null;
+  rules?: string | null;
+  submission?: string | null;
+  judging?: string | null;
   lumaLink: string | null;
   eventbriteLink: string | null;
   groupLink: string | null;
@@ -183,10 +199,11 @@ const EVENT_TYPES = [
   "other",
 ];
 
-const entityMap: Record<Exclude<Tab, "basics" | "packages">, string> = {
+const entityMap: Record<Exclude<Tab, "basics" | "packages" | "rules">, string> = {
   tracks: "track",
   sponsors: "sponsor",
   partners: "partner",
+  companyHosts: "partner",
   prizes: "prize",
   schedule: "schedule",
   speakers: "speaker",
@@ -203,15 +220,18 @@ const TAB_HELP: Record<Tab, string> = {
   packages:
     "Sponsor tiers, amounts and benefits for this event. Tick \"Show in public\" on a package to put its pitch deck on the website.",
   basics: "Edit name, type, date, times, location, cover, registration and group links.",
-  tracks: "Hackathon / pitch tracks — name and description.",
+  rules: "Shown as sections on the event page. Leave a box empty to hide it.",
+  tracks: "Add tracks one by one, with subtracks, or write them all as text. Both can be used together.",
   sponsors: "Select a company, representatives, and status. Drag to reorder. Reps stay in sync with Judges. Only confirmed sponsors/reps show publicly.",
   partners:
     "Company partners or a single individual (no company). Only confirmed partners/reps show publicly. Individuals appear on the event page by name.",
+  companyHosts:
+    "Companies hosting this event. People go under Hosted by. Only confirmed hosts show publicly.",
   prizes: "Select the sponsor first, edit the default prize name, placement and amount.",
   schedule: "Set default minutes. For multi-day events, start and end can be on different days. New slots chain from the previous end.",
-  speakers: "Set default minutes. For multi-day events, start and end can be on different days. New speakers chain from the previous end. Only confirmed speakers show publicly.",
+  speakers: "Who spoke, with their company and, if you like, the topic. Drag to reorder. Only confirmed speakers show publicly.",
   judges: "Select judges (hackathon / pitch only) and status. Drag to reorder. Only confirmed judges show publicly.",
-  hosts: "Select a person, host type, sub-role, and status. Drag to reorder. Only confirmed hosts show publicly.",
+  hosts: "People hosting this event. Select a person, host type, sub-role, and status. Drag to reorder. Only confirmed hosts show publicly.",
   volunteers: "Select a volunteer and status. Drag to reorder. Only confirmed volunteers show publicly.",
   associated:
     "Admin-only associated people for this event. Assign optional sub-roles. Associated never appear on the public website.",
@@ -259,9 +279,11 @@ function basicsFromEvent(event: EventData) {
     locationLng: event.locationLng || "",
     coverImageUrl: event.coverImageUrl || "",
     coverPageUrl: event.coverPageUrl || "",
-    lumaLinks: normalizeEventLinks(event.lumaLinks, event.lumaLink),
-    eventbriteLinks: normalizeEventLinks(event.eventbriteLinks, event.eventbriteLink),
     groupLink: event.groupLink || "",
+    tracksText: event.tracksText || "",
+    rules: event.rules || "",
+    submission: event.submission || "",
+    judging: event.judging || "",
     isPartnerEvent: event.isPartnerEvent ? "true" : "false",
     isPublished: event.isPublished !== false ? "true" : "false",
   };
@@ -288,13 +310,6 @@ function parseHm(hm: string): number | null {
   const match = /^(\d{1,2}):(\d{2})$/.exec(hm.trim());
   if (!match) return null;
   return Number(match[1]) * 60 + Number(match[2]);
-}
-
-function formatHm(totalMinutes: number): string {
-  const mins = ((totalMinutes % (24 * 60)) + 24 * 60) % (24 * 60);
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
 function minutesBetweenIso(startIso: string, endIso: string): number {
@@ -347,26 +362,13 @@ function dayOptionsWith(extra: string | undefined, eventDays: string[]): string[
   return [...eventDays, extra].sort();
 }
 
-function sortedTimedItems(
-  items: Item[],
-  _kind: "schedule" | "speakers",
-  direction: "asc" | "desc" = "asc"
-): Item[] {
-  const copy = [...items];
-  copy.sort((a, b) => {
-    const aTime = new Date((a.startTime as string) || 0).getTime();
-    const bTime = new Date((b.startTime as string) || 0).getTime();
-    if (aTime !== bTime) return direction === "asc" ? aTime - bTime : bTime - aTime;
-    const aOrder = Number(a.sortOrder ?? 0);
-    const bOrder = Number(b.sortOrder ?? 0);
-    return direction === "asc" ? aOrder - bOrder : bOrder - aOrder;
-  });
-  return copy;
-}
-
-function lastTimedItem(items: Item[], kind: "schedule" | "speakers"): Item | null {
-  const list = sortedTimedItems(items, kind, "asc");
-  return list.length > 0 ? list[list.length - 1] : null;
+function sortedSchedule(items: Item[]): Item[] {
+  return [...items].sort(
+    (a, b) =>
+      new Date((a.startTime as string) || 0).getTime() -
+        new Date((b.startTime as string) || 0).getTime() ||
+      Number(a.sortOrder ?? 0) - Number(b.sortOrder ?? 0)
+  );
 }
 
 export default function AdminEventDetail() {
@@ -376,12 +378,8 @@ export default function AdminEventDetail() {
   const [data, setData] = useState<SubData | null>(null);
   const [tab, setTab] = useState<Tab>("basics");
   const [packageCount, setPackageCount] = useState(0);
-  const [companies, setCompanies] = useState<
-    { id: string; name: string; information: string | null; logoUrl: string | null; website?: string | null }[]
-  >([]);
-  const [people, setPeople] = useState<
-    { id: string; username: string; linkedin?: string | null; email?: string | null }[]
-  >([]);
+  const [companies, setCompanies] = useState<CompanyRow[]>([]);
+  const [people, setPeople] = useState<PersonRow[]>([]);
   const [subRoles, setSubRoles] = useState<PersonSubRole[]>([]);
   const [eventMainRoleFilter, setEventMainRoleFilter] = useState<string[]>([]);
   const [eventSubRoleFilter, setEventSubRoleFilter] = useState<string[]>([]);
@@ -393,11 +391,14 @@ export default function AdminEventDetail() {
   } | null>(null);
   const [form, setForm] = useState<Record<string, string>>({});
   const [editId, setEditId] = useState<string | null>(null);
-  const [basicsForm, setBasicsForm] = useState<Record<string, string | string[]>>({});
+  const [basicsForm, setBasicsForm] = useState<Record<string, string>>({});
+  const [links, setLinks] = useState<EventLink[]>([]);
+  /** Unsaved edits to the company or person shown in the open form. */
+  const [recordPatch, setRecordPatch] = useState<RecordPatch | null>(null);
   const [uploadingPhotos, setUploadingPhotos] = useState(false);
   const [savingBasics, setSavingBasics] = useState(false);
   const [error, setError] = useState("");
-  /** Default slot length in minutes for schedule/speakers chaining (may be empty). */
+  /** Default slot length in minutes for schedule chaining (may be empty). */
   const [defaultMinutes, setDefaultMinutes] = useState("");
 
   const isCompetition = event ? isCompetitionEvent(event.type) : false;
@@ -456,22 +457,29 @@ export default function AdminEventDetail() {
     }
   };
 
+  const sync = useEventSync({
+    eventId,
+    values: basicsForm,
+    links,
+    onValues: (patch) => setBasicsForm((prev) => ({ ...prev, ...patch })),
+    onLinks: setLinks,
+  });
+
   const load = useCallback(async () => {
     if (!eventId) return;
     const [allEvents, subData, companyRows, peopleRows, settings] = await Promise.all([
       api<EventData[]>("/api/admin/events"),
       api<SubData>(`/api/admin/events/${eventId}/detail`),
-      api<
-        { id: string; name: string; information: string | null; logoUrl: string | null; website?: string | null }[]
-      >("/api/admin/companies"),
-      api<{ id: string; username: string; linkedin?: string | null; email?: string | null }[]>(
-        "/api/admin/people"
-      ),
+      api<CompanyRow[]>("/api/admin/companies"),
+      api<PersonRow[]>("/api/admin/people"),
       api<{ subRoles: PersonSubRole[] }>("/api/admin/settings").catch(() => ({ subRoles: [] })),
     ]);
     const found = allEvents.find((e) => e.id === eventId) || null;
     setEvent(found);
-    if (found) setBasicsForm(basicsFromEvent(found));
+    if (found) {
+      setBasicsForm(basicsFromEvent(found));
+      setLinks(linksFromEvent(found));
+    }
     setData({
       ...subData,
       volunteers: Array.isArray(subData.volunteers) ? subData.volunteers : [],
@@ -479,14 +487,7 @@ export default function AdminEventDetail() {
       staffRoles: Array.isArray(subData.staffRoles) ? subData.staffRoles : [],
     });
     setCompanies(companyRows);
-    setPeople(
-      peopleRows.map((u) => ({
-        id: u.id,
-        username: u.username,
-        linkedin: u.linkedin,
-        email: u.email ?? null,
-      }))
-    );
+    setPeople(peopleRows);
     setSubRoles(Array.isArray(settings.subRoles) ? settings.subRoles : []);
   }, [eventId]);
 
@@ -496,10 +497,13 @@ export default function AdminEventDetail() {
 
   // Keep company / people dropdowns fresh on related tabs
   useEffect(() => {
-    if (tab === "sponsors" || tab === "partners" || tab === "prizes") {
-      api<
-        { id: string; name: string; information: string | null; logoUrl: string | null; website?: string | null }[]
-      >("/api/admin/companies")
+    if (
+      tab === "sponsors" ||
+      tab === "partners" ||
+      tab === "companyHosts" ||
+      tab === "prizes"
+    ) {
+      api<CompanyRow[]>("/api/admin/companies")
         .then((rows) => setCompanies(Array.isArray(rows) ? rows : []))
         .catch(() => {});
     }
@@ -511,20 +515,14 @@ export default function AdminEventDetail() {
       tab === "associated" ||
       tab === "people" ||
       tab === "sponsors" ||
-      tab === "partners"
+      tab === "partners" ||
+      tab === "companyHosts"
     ) {
-      api<{ id: string; username: string; linkedin?: string | null; email?: string | null }[]>(
-        "/api/admin/people"
-      )
+      api<PersonRow[]>("/api/admin/people")
         .then((rows) =>
           setPeople(
             Array.isArray(rows)
-              ? rows.map((u) => ({
-                  id: u.id,
-                  username: u.username,
-                  linkedin: u.linkedin,
-                  email: u.email ?? null,
-                }))
+              ? rows
               : []
           )
         )
@@ -535,12 +533,7 @@ export default function AdminEventDetail() {
   const createCompanyQuick = async (name: string) => {
     const trimmed = name.trim();
     if (!trimmed) return null;
-    const created = await api<{
-      id: string;
-      name: string;
-      information: string | null;
-      logoUrl: string | null;
-    }>("/api/admin/companies", {
+    const created = await api<CompanyRow>("/api/admin/companies", {
       method: "POST",
       body: JSON.stringify({ name: trimmed }),
     });
@@ -557,9 +550,11 @@ export default function AdminEventDetail() {
     const validTabs: Tab[] = competition
       ? [
           "basics",
+          "rules",
           "tracks",
           "sponsors",
           "partners",
+          "companyHosts",
           "packages",
           "prizes",
           "schedule",
@@ -574,8 +569,10 @@ export default function AdminEventDetail() {
         ]
       : [
           "basics",
+          "rules",
           "sponsors",
           "partners",
+          "companyHosts",
           "packages",
           "schedule",
           "speakers",
@@ -617,15 +614,17 @@ export default function AdminEventDetail() {
           locationLng: basicsForm.locationLng || null,
           coverImageUrl: basicsForm.coverImageUrl || "",
           coverPageUrl: basicsForm.coverPageUrl || "",
-          lumaLinks: (basicsForm.lumaLinks as string[]).map((s) => s.trim()).filter(Boolean),
-          eventbriteLinks: (basicsForm.eventbriteLinks as string[])
-            .map((s) => s.trim())
-            .filter(Boolean),
+          ...linksToEvent(links),
           groupLink: basicsForm.groupLink || "",
+          tracksText: basicsForm.tracksText || "",
+          rules: basicsForm.rules || "",
+          submission: basicsForm.submission || "",
+          judging: basicsForm.judging || "",
           isPartnerEvent: basicsForm.isPartnerEvent === "true",
           isPublished: basicsForm.isPublished === "true",
         }),
       });
+      await sync.save(eventId!);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to save basics");
@@ -644,7 +643,7 @@ export default function AdminEventDetail() {
       setEditId(null);
 
       if (
-        (entity === "schedule" || entity === "speaker") &&
+        entity === "schedule" &&
         typeof entityData.startTime === "string" &&
         typeof entityData.endTime === "string"
       ) {
@@ -689,11 +688,50 @@ export default function AdminEventDetail() {
     }
   };
 
+  /** Saves edited company / person details to Companies / People. Runs before the form itself. */
+  const saveMainRecord = async () => {
+    // Only the record that the open form is showing.
+    if (!recordPatch || (recordPatch.id !== form.companyId && recordPatch.id !== form.userId)) return;
+    const { kind, id, values } = recordPatch;
+    if (kind === "company") {
+      const row = companies.find((c) => c.id === id);
+      await api("/api/admin/companies", {
+        method: "PUT",
+        body: JSON.stringify({ ...row, ...values }),
+      });
+    } else {
+      const row = people.find((p) => p.id === id);
+      await api("/api/admin/people", {
+        method: "PUT",
+        body: JSON.stringify({
+          ...row,
+          email: row?.email ?? "",
+          ...values,
+        }),
+      });
+    }
+    setRecordPatch(null);
+  };
+
+  const recordFields = (kind: RecordPatch["kind"], id: string | undefined) => {
+    const record = (kind === "company" ? companies : people).find((r) => r.id === id);
+    return record ? (
+      <MainRecordFields kind={kind} record={record} companies={companies} patch={recordPatch} onChange={setRecordPatch} />
+    ) : null;
+  };
+
   const saveEntity = async (entity: string, entityData: Record<string, unknown>) => {
+    setError("");
+    try {
+      await saveMainRecord();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save details");
+      return;
+    }
     if (editId) {
       const id = editId;
       if (
-        (entity === "schedule" || entity === "speaker") &&
+        entity === "schedule" &&
         data &&
         typeof entityData.startTime === "string" &&
         typeof entityData.endTime === "string"
@@ -704,14 +742,13 @@ export default function AdminEventDetail() {
             method: "PUT",
             body: JSON.stringify({ entity, entityId: id, data: entityData }),
           });
-          const kind = entity === "schedule" ? "schedule" : "speakers";
-          const items = sortedTimedItems(data[kind] || [], kind, "asc").map((item) =>
+          const items = sortedSchedule(data.schedule).map((item) =>
             item.id === id
               ? { ...item, startTime: entityData.startTime, endTime: entityData.endTime }
               : item
           );
           const idx = items.findIndex((item) => item.id === id);
-          if (idx >= 0) await cascadeFollowing(kind, items, idx);
+          if (idx >= 0) await cascadeFollowing(items, idx);
           setForm({});
           setEditId(null);
           await load();
@@ -726,12 +763,7 @@ export default function AdminEventDetail() {
     }
   };
 
-  const cascadeFollowing = async (
-    kind: "schedule" | "speakers",
-    items: Item[],
-    fromIndex: number
-  ) => {
-    const entity = kind === "schedule" ? "schedule" : "speaker";
+  const cascadeFollowing = async (items: Item[], fromIndex: number) => {
     for (let i = fromIndex + 1; i < items.length; i++) {
       const prev = items[i - 1];
       const cur = items[i];
@@ -741,36 +773,24 @@ export default function AdminEventDetail() {
       const newEnd = addMinutesToIso(newStart, dur);
       if (newStart === cur.startTime && newEnd === cur.endTime) continue;
 
-      const payload =
-        entity === "schedule"
-          ? {
-              topic: cur.topic,
-              startTime: newStart,
-              endTime: newEnd,
-            }
-          : {
-              userId: cur.userId,
-              eventDay: dateInputFromValue(newStart),
-              topic: cur.topic,
-              startTime: newStart,
-              endTime: newEnd,
-            };
-
       await api(`/api/admin/events/${eventId}/detail`, {
         method: "PUT",
-        body: JSON.stringify({ entity, entityId: cur.id, data: payload }),
+        body: JSON.stringify({
+          entity: "schedule",
+          entityId: cur.id,
+          data: { topic: cur.topic, startTime: newStart, endTime: newEnd },
+        }),
       });
       items[i] = { ...cur, startTime: newStart, endTime: newEnd };
     }
   };
 
   const patchTimedRow = async (
-    kind: "schedule" | "speakers",
     itemId: string,
     patch: { startTime?: string; endTime?: string; minutes?: number }
   ) => {
     if (!data) return;
-    const items = [...(data[kind] || [])].sort(
+    const items = [...data.schedule].sort(
       (a, b) => Number(a.sortOrder ?? 0) - Number(b.sortOrder ?? 0)
     );
     const index = items.findIndex((row) => row.id === itemId);
@@ -785,32 +805,25 @@ export default function AdminEventDetail() {
 
     setError("");
     try {
-      const entity = kind === "schedule" ? "schedule" : "speaker";
-      const payload =
-        entity === "schedule"
-          ? { topic: item.topic, startTime: startIso, endTime: endIso }
-          : {
-              userId: item.userId,
-              eventDay: dateInputFromValue(startIso),
-              topic: item.topic,
-              startTime: startIso,
-              endTime: endIso,
-            };
       await api(`/api/admin/events/${eventId}/detail`, {
         method: "PUT",
-        body: JSON.stringify({ entity, entityId: item.id, data: payload }),
+        body: JSON.stringify({
+          entity: "schedule",
+          entityId: item.id,
+          data: { topic: item.topic, startTime: startIso, endTime: endIso },
+        }),
       });
       items[index] = { ...item, startTime: startIso, endTime: endIso };
-      await cascadeFollowing(kind, items, index);
+      await cascadeFollowing(items, index);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update times");
     }
   };
 
-  const suggestNextSlotTimes = (kind: "schedule" | "speakers", _day: string) => {
+  const suggestNextSlotTimes = () => {
     if (!data || editId) return;
-    const last = lastTimedItem(data[kind] || [], kind);
+    const last = sortedSchedule(data.schedule).at(-1);
     if (!last?.endTime) return;
     const mins = defaultMinutes.trim()
       ? Number(defaultMinutes)
@@ -838,12 +851,14 @@ export default function AdminEventDetail() {
   };
 
   const startEditItem = (item: Item) => {
+    setRecordPatch(null);
     setEditId(item.id as string);
     setError("");
     if (tab === "tracks") {
       setForm({
         name: (item.name as string) || "",
         description: (item.description as string) || "",
+        subtracksJson: JSON.stringify(item.subtracks ?? []),
       });
       return;
     }
@@ -856,14 +871,13 @@ export default function AdminEventDetail() {
         : [];
       setForm({
         companyId: (item.companyId as string) || "",
-        logoUrl: (item.companyLogo as string) || "",
-        description: (item.companyInformation as string) || "",
         status: ((item.status as string) || "confirmed") as RoleStatus,
         repsJson: stringifyReps(reps),
+        resourcesJson: JSON.stringify(item.resources ?? []),
       });
       return;
     }
-    if (tab === "partners") {
+    if (tab === "partners" || tab === "companyHosts") {
       const reps = Array.isArray(item.representatives)
         ? (item.representatives as Item[]).map((r) => ({
             userId: r.userId as string,
@@ -875,8 +889,6 @@ export default function AdminEventDetail() {
         partnerMode: isIndividual ? "individual" : "company",
         companyId: (item.companyId as string) || "",
         customName: (item.customName as string) || "",
-        logoUrl: (item.companyLogo as string) || "",
-        description: (item.companyInformation as string) || "",
         partnerType: (item.partnerType as string) || "",
         customType: (item.customType as string) || "",
         status: ((item.status as string) || "confirmed") as RoleStatus,
@@ -909,14 +921,6 @@ export default function AdminEventDetail() {
     if (tab === "speakers") {
       setForm({
         userId: (item.userId as string) || "",
-        eventDay:
-          dateInputFromValue(item.eventDay) ||
-          dateInputFromValue(item.startTime) ||
-          event?.eventDate ||
-          "",
-        endDay: dateInputFromValue(item.endTime) || dateInputFromValue(item.startTime) || "",
-        startTime: timeInputFromIso(item.startTime),
-        endTime: timeInputFromIso(item.endTime),
         topic: (item.topic as string) || "",
         status: ((item.status as string) || "confirmed") as RoleStatus,
       });
@@ -981,6 +985,7 @@ export default function AdminEventDetail() {
   };
 
   const cancelEdit = () => {
+    setRecordPatch(null);
     setEditId(null);
     setForm({});
     setError("");
@@ -999,20 +1004,12 @@ export default function AdminEventDetail() {
     load();
   };
 
-  const reassignSpeakers = async () => {
-    if (!confirm("Reassign speakers from current time? Speakers whose slot already ended will be skipped.")) return;
-    await api(`/api/admin/events/${eventId}/detail`, {
-      method: "POST",
-      body: JSON.stringify({ entity: "reassign_speakers", data: {} }),
-    });
-    load();
-  };
-
   const reorderItems = async (orderedIds: string[]) => {
-    if (!eventId || tab === "basics" || tab === "packages") return;
+    if (!eventId || tab === "basics" || tab === "packages" || tab === "rules") return;
     setError("");
     try {
-      const collection = tab === "volunteers" ? "hosts" : tab;
+      const collection =
+        tab === "volunteers" ? "hosts" : tab === "companyHosts" ? "partners" : tab;
       await api(`/api/admin/events/${eventId}/detail`, {
         method: "POST",
         body: JSON.stringify({
@@ -1028,10 +1025,9 @@ export default function AdminEventDetail() {
 
   useEffect(() => {
     if (!event || !data || editId) return;
-    if (tab !== "schedule" && tab !== "speakers") return;
+    if (tab !== "schedule") return;
     if (form.startTime || form.endTime) return;
-    const day = form.eventDay || event.eventDate;
-    suggestNextSlotTimes(tab === "schedule" ? "schedule" : "speakers", day);
+    suggestNextSlotTimes();
     // Only when switching tabs / data loads — not on every form keystroke
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, data, event, editId]);
@@ -1042,21 +1038,30 @@ export default function AdminEventDetail() {
 
   const tabs: { key: Tab; label: string; show: boolean }[] = [
     { key: "basics", label: "Basics", show: true },
+    { key: "rules", label: "Rules & judging", show: true },
     { key: "tracks", label: "Tracks", show: isCompetition },
     { key: "sponsors", label: "Sponsors", show: true },
+    { key: "companyHosts", label: "Hosts", show: true },
     { key: "partners", label: "Partners", show: true },
     { key: "packages", label: "Sponsor packages", show: true },
     { key: "prizes", label: "Prizes", show: isCompetition },
     { key: "schedule", label: "Schedule", show: true },
     { key: "speakers", label: "Speakers", show: true },
     { key: "judges", label: "Judges", show: isCompetition },
-    { key: "hosts", label: "Hosts", show: true },
+    { key: "hosts", label: "Hosted by", show: true },
     { key: "volunteers", label: "Volunteers", show: true },
     { key: "associated", label: "Associated", show: true },
     { key: "people", label: "People", show: true },
     { key: "links", label: "Links", show: true },
     { key: "photos", label: "Photos", show: true },
   ];
+
+  /** Host companies are stored as partners of type "host". */
+  const tabItems = (key: Tab): Item[] => {
+    if (key === "companyHosts") return data.partners.filter((p) => p.partnerType === "host");
+    if (key === "partners") return data.partners.filter((p) => p.partnerType !== "host");
+    return (data[key as keyof SubData] as Item[]) || [];
+  };
 
   const visibleTabs = tabs.filter((t) => t.show);
   const eventSponsors = data.sponsors;
@@ -1065,6 +1070,8 @@ export default function AdminEventDetail() {
 
   const renderBasicsForm = () => (
     <div className="space-y-4">
+      <EventLinksField links={links} onChange={setLinks} onSync={sync.syncLink} busy={sync.busy} />
+      <SyncSources sync={sync} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name *">
           <input
@@ -1142,6 +1149,7 @@ export default function AdminEventDetail() {
             value={basicsForm.description || ""}
             onChange={(e) => setBasicsForm({ ...basicsForm, description: e.target.value })}
           />
+          <SyncDescriptionButton sync={sync} description={basicsForm.description || ""} />
         </Field>
         <Field label="Cover Image" className="sm:col-span-2">
           <PasteImageField
@@ -1155,22 +1163,6 @@ export default function AdminEventDetail() {
             syncNames={["cover", sanitizeImageBasename(eventDisplayName)]}
             syncLabel="cover"
             disabled={savingBasics}
-          />
-        </Field>
-        <Field label="Luma links" className="sm:col-span-2">
-          <LinkListField
-            label=""
-            placeholder="https://lu.ma/..."
-            values={(basicsForm.lumaLinks as string[]) || [""]}
-            onChange={(lumaLinks) => setBasicsForm({ ...basicsForm, lumaLinks })}
-          />
-        </Field>
-        <Field label="Eventbrite links" className="sm:col-span-2">
-          <LinkListField
-            label=""
-            placeholder="https://www.eventbrite.com/..."
-            values={(basicsForm.eventbriteLinks as string[]) || [""]}
-            onChange={(eventbriteLinks) => setBasicsForm({ ...basicsForm, eventbriteLinks })}
           />
         </Field>
         <Field label="Join group link (Discord / WhatsApp)" className="sm:col-span-2">
@@ -1210,8 +1202,14 @@ export default function AdminEventDetail() {
           </label>
         </div>
       </div>
-      <button className="btn-primary" onClick={saveBasics} disabled={savingBasics}>
-        {savingBasics ? "Saving..." : "Save basics"}
+      <SyncReview sync={sync} eventType={basicsForm.type || ""} />
+      {sync.count > 0 && error && (
+        <p role="alert" className="text-sm text-red-300">
+          {error}
+        </p>
+      )}
+      <button className="btn-primary" onClick={saveBasics} disabled={savingBasics || Boolean(sync.busy)}>
+        {savingBasics ? "Saving..." : sync.count ? `Save basics and add ${sync.count} found rows` : "Save basics"}
       </button>
     </div>
   );
@@ -1250,20 +1248,6 @@ export default function AdminEventDetail() {
     });
   };
 
-  const randomSpeakerSlot = () => {
-    const day = event?.eventDate || new Date().toISOString().slice(0, 10);
-    const hour = 10 + Math.floor(Math.random() * 6);
-    const minute = Math.random() < 0.5 ? 0 : 30;
-    const startHm = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
-    const endHm = formatHm(hour * 60 + minute + 15);
-    return {
-      eventDay: day,
-      startTime: dayTimeToIso(day, startHm),
-      endTime: dayTimeToIso(day, endHm),
-      topic: "Talk",
-    };
-  };
-
   const saveEventPerson = async () => {
     const userId = form.userId as string;
     if (!userId || !data || !eventId) return;
@@ -1299,6 +1283,7 @@ export default function AdminEventDetail() {
 
     setError("");
     try {
+      await saveMainRecord();
       const groups = buildEventPeopleGroups(data, people);
       const existing = groups.find((g) => g.userId === userId);
       const currentMains = new Set(
@@ -1352,15 +1337,11 @@ export default function AdminEventDetail() {
           if (alreadyHad && existingSpeaker) {
             await putEntity("speaker", existingSpeaker.id as string, {
               userId,
-              eventDay: existingSpeaker.eventDay || event.eventDate,
-              startTime: existingSpeaker.startTime,
-              endTime: existingSpeaker.endTime,
-              topic: existingSpeaker.topic || "Talk",
+              topic: existingSpeaker.topic,
               status,
             });
           } else if (!alreadyHad) {
-            const slot = randomSpeakerSlot();
-            await postEntity("speaker", { userId, status, ...slot });
+            await postEntity("speaker", { userId, status });
           }
         } else if (role === "host") {
           const existingHost = data.hosts.find(
@@ -1561,6 +1542,16 @@ export default function AdminEventDetail() {
 
   const renderAddForm = () => {
     if (tab === "basics") return renderBasicsForm();
+    if (tab === "rules") {
+      return (
+        <div className="space-y-4">
+          <RulesFields values={basicsForm} disabled={savingBasics} onChange={(key, value) => setBasicsForm((prev) => ({ ...prev, [key]: value }))} />
+          <button className="btn-primary" onClick={saveBasics} disabled={savingBasics || Boolean(sync.busy)}>
+            {savingBasics ? "Saving..." : "Save rules & judging"}
+          </button>
+        </div>
+      );
+    }
     switch (tab) {
       case "tracks":
         return (
@@ -1569,12 +1560,48 @@ export default function AdminEventDetail() {
             <Field label="Track name *">
               <input className="input-field" value={form.name || ""} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             </Field>
-            <Field label="Description">
-              <input className="input-field" value={form.description || ""} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+            <Field label="Description" className="col-span-full">
+              <textarea className="input-field" rows={3} value={form.description || ""} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </Field>
+            <RowsField
+              label="Subtracks"
+              addLabel="Add subtrack"
+              columns={[
+                { key: "name", label: "Subtrack name" },
+                { key: "description", label: "Subtrack description", wide: true },
+              ]}
+              rows={parseRows(form.subtracksJson)}
+              onChange={(rows) => setForm({ ...form, subtracksJson: JSON.stringify(rows) })}
+            />
             <div className="flex items-end">
-              <button className="btn-primary w-full" onClick={() => saveEntity("track", form)} disabled={!form.name}>
+              <button
+                className="btn-primary w-full"
+                onClick={() =>
+                  saveEntity("track", {
+                    name: form.name,
+                    description: form.description,
+                    subtracks: parseRows(form.subtracksJson),
+                  })
+                }
+                disabled={!form.name}
+              >
                 <Plus className="mr-1 h-4 w-4" /> {actionLabel("Add track", "Save track")}
+              </button>
+            </div>
+            <div className="col-span-full border-t border-zinc-800 pt-4">
+              <label className="block">
+                <span className="label">Or write all tracks as text</span>
+                <textarea
+                  className="input-field"
+                  rows={8}
+                  disabled={savingBasics}
+                  placeholder="Shown as written on the event page, above any tracks added one by one"
+                  value={basicsForm.tracksText || ""}
+                  onChange={(e) => setBasicsForm({ ...basicsForm, tracksText: e.target.value })}
+                />
+              </label>
+              <button className="btn-secondary mt-2" onClick={saveBasics} disabled={savingBasics || Boolean(sync.busy)}>
+                {savingBasics ? "Saving..." : "Save tracks text"}
               </button>
             </div>
           </div>
@@ -1588,12 +1615,9 @@ export default function AdminEventDetail() {
                 className="input-field"
                 value={form.companyId || ""}
                 onChange={(e) => {
-                  const company = companies.find((item) => item.id === e.target.value);
                   setForm({
                     ...form,
                     companyId: e.target.value,
-                    description: company?.information || "",
-                    logoUrl: company?.logoUrl || "",
                   });
                 }}
               >
@@ -1621,8 +1645,6 @@ export default function AdminEventDetail() {
                       setForm({
                         ...form,
                         companyId: created.id,
-                        description: created.information || "",
-                        logoUrl: created.logoUrl || "",
                         newCompanyName: "",
                       });
                     } catch (err) {
@@ -1633,25 +1655,6 @@ export default function AdminEventDetail() {
                   Create
                 </button>
               </div>
-              {form.companyId && (
-                <div className="mt-2 flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900/60 p-2">
-                  {form.logoUrl ? (
-                    <img
-                      src={form.logoUrl}
-                      alt=""
-                      className="h-12 w-12 rounded object-contain bg-zinc-950"
-                    />
-                  ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded bg-zinc-800 text-xs text-zinc-500">
-                      No logo
-                    </div>
-                  )}
-                  <p className="text-xs text-zinc-400">
-                    {form.description ||
-                      "No description on this company yet — edit it under Admin → Companies."}
-                  </p>
-                </div>
-              )}
             </Field>
             <Field label="Sponsor representatives">
               <select
@@ -1729,6 +1732,17 @@ export default function AdminEventDetail() {
                 onChange={(status) => setForm({ ...form, status })}
               />
             </Field>
+            <RowsField
+              label="Resources for participants (docs, credits, API keys…)"
+              addLabel="Add resource link"
+              columns={[
+                { key: "label", label: "Resource name" },
+                { key: "url", label: "Resource link", wide: true },
+              ]}
+              rows={parseRows(form.resourcesJson)}
+              onChange={(rows) => setForm({ ...form, resourcesJson: JSON.stringify(rows) })}
+            />
+            {recordFields("company", form.companyId)}
             <div className="flex items-end">
               <button
                 className="btn-primary w-full"
@@ -1737,6 +1751,7 @@ export default function AdminEventDetail() {
                     companyId: form.companyId,
                     status: form.status || "confirmed",
                     representatives: parseReps(form.repsJson),
+                    resources: parseRows(form.resourcesJson).map((r) => ({ ...r, url: fullUrl(r.url ?? "") })),
                   })
                 }
                 disabled={!form.companyId}
@@ -1746,14 +1761,17 @@ export default function AdminEventDetail() {
             </div>
           </div>
         );
+      case "companyHosts":
       case "partners": {
-        const partnerMode = form.partnerMode === "individual" ? "individual" : "company";
-        const individualOk = Boolean(form.userId && form.partnerType);
-        const companyOk = Boolean(form.companyId && form.partnerType);
+        const isHost = tab === "companyHosts";
+        const partnerType = isHost ? "host" : form.partnerType;
+        const partnerMode = !isHost && form.partnerMode === "individual" ? "individual" : "company";
+        const individualOk = Boolean(form.userId && partnerType);
+        const companyOk = Boolean(form.companyId && partnerType);
         return (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {editBanner("partner")}
-            <Field label="Partner as *" className="sm:col-span-2 lg:col-span-3">
+            {editBanner(isHost ? "host" : "partner")}
+            {!isHost && <Field label="Partner as *" className="sm:col-span-2 lg:col-span-3">
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -1785,8 +1803,6 @@ export default function AdminEventDetail() {
                       ...form,
                       partnerMode: "individual",
                       companyId: "",
-                      logoUrl: "",
-                      description: "",
                       newCompanyName: "",
                       repsJson: "[]",
                     })
@@ -1795,19 +1811,16 @@ export default function AdminEventDetail() {
                   Individual (no company)
                 </button>
               </div>
-            </Field>
+            </Field>}
             {partnerMode === "company" ? (
-              <Field label="Partner company *">
+              <Field label={isHost ? "Host company *" : "Partner company *"}>
                 <select
                   className="input-field"
                   value={form.companyId || ""}
                   onChange={(e) => {
-                    const company = companies.find((item) => item.id === e.target.value);
                     setForm({
                       ...form,
                       companyId: e.target.value,
-                      description: company?.information || "",
-                      logoUrl: company?.logoUrl || "",
                     });
                   }}
                 >
@@ -1835,8 +1848,6 @@ export default function AdminEventDetail() {
                         setForm({
                           ...form,
                           companyId: created.id,
-                          description: created.information || "",
-                          logoUrl: created.logoUrl || "",
                           newCompanyName: "",
                         });
                       } catch (err) {
@@ -1847,25 +1858,6 @@ export default function AdminEventDetail() {
                     Create
                   </button>
                 </div>
-                {form.companyId && (
-                  <div className="mt-2 flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900/60 p-2">
-                    {form.logoUrl ? (
-                      <img
-                        src={form.logoUrl}
-                        alt=""
-                        className="h-12 w-12 rounded object-contain bg-zinc-950"
-                      />
-                    ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded bg-zinc-800 text-xs text-zinc-500">
-                        No logo
-                      </div>
-                    )}
-                    <p className="text-xs text-zinc-400">
-                      {form.description ||
-                        "No description on this company yet — edit it under Admin → Companies."}
-                    </p>
-                  </div>
-                )}
               </Field>
             ) : (
               <Field label="Person *">
@@ -1899,7 +1891,7 @@ export default function AdminEventDetail() {
                 </p>
               </Field>
             )}
-            <Field label="Partner type *">
+            {!isHost && <Field label="Partner type *">
               <select className="input-field" value={form.partnerType || ""} onChange={(e) => setForm({ ...form, partnerType: e.target.value })}>
                 <option value="">Select...</option>
                 <option value="venue">Venue</option>
@@ -1910,14 +1902,14 @@ export default function AdminEventDetail() {
                 <option value="other">Other</option>
                 <option value="custom">Custom</option>
               </select>
-            </Field>
-            {form.partnerType === "custom" && (
+            </Field>}
+            {partnerType === "custom" && (
               <Field label="Custom type">
                 <input className="input-field" value={form.customType || ""} onChange={(e) => setForm({ ...form, customType: e.target.value })} />
               </Field>
             )}
             {partnerMode === "company" && (
-              <Field label="Partner representatives">
+              <Field label={isHost ? "Host representatives" : "Partner representatives"}>
                 <select
                   className="input-field"
                   value=""
@@ -2004,6 +1996,9 @@ export default function AdminEventDetail() {
                 }}
               />
             </Field>
+            {partnerMode === "company"
+              ? recordFields("company", form.companyId)
+              : recordFields("person", form.userId)}
             <div className="flex items-end">
               <button
                 className="btn-primary w-full"
@@ -2011,7 +2006,7 @@ export default function AdminEventDetail() {
                   if (partnerMode === "individual") {
                     const person = people.find((p) => p.id === form.userId);
                     void saveEntity("partner", {
-                      partnerType: form.partnerType,
+                      partnerType,
                       customType: form.customType || null,
                       companyId: null,
                       customName: form.customName || person?.username || null,
@@ -2027,7 +2022,7 @@ export default function AdminEventDetail() {
                     });
                   } else {
                     void saveEntity("partner", {
-                      partnerType: form.partnerType,
+                      partnerType,
                       customType: form.customType || null,
                       companyId: form.companyId,
                       customName: null,
@@ -2038,7 +2033,7 @@ export default function AdminEventDetail() {
                 }}
                 disabled={partnerMode === "individual" ? !individualOk : !companyOk}
               >
-                <Plus className="mr-1 h-4 w-4" /> {actionLabel("Add partner", "Save partner")}
+                <Plus className="mr-1 h-4 w-4" /> {isHost ? actionLabel("Add host", "Save host") : actionLabel("Add partner", "Save partner")}
               </button>
             </div>
           </div>
@@ -2175,7 +2170,7 @@ export default function AdminEventDetail() {
                         startTime: "",
                         endTime: "",
                       });
-                      setTimeout(() => suggestNextSlotTimes("schedule", nextStart), 0);
+                      setTimeout(suggestNextSlotTimes, 0);
                     }}
                   >
                     {eventDays.map((day) => (
@@ -2244,148 +2239,53 @@ export default function AdminEventDetail() {
           </div>
         );
       }
-      case "speakers": {
-        const startDay = form.eventDay || eventDays[0];
-        const endDay = form.endDay || startDay;
-        const endDayOptions = dayOptionsWith(endDay, eventDays);
-        const applyStart = (startTime: string) => {
-          const mins = defaultMinutes.trim() ? Number(defaultMinutes) : NaN;
-          if (Number.isFinite(mins) && mins > 0 && startTime) {
-            const end = addMinutesToDayHm(startDay, startTime, mins);
-            setForm({ ...form, startTime, endDay: end.day, endTime: end.hm });
-          } else {
-            setForm({ ...form, startTime });
-          }
-        };
+      case "speakers":
         return (
-          <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-3">
             {editBanner("speaker")}
-            <div className="flex flex-wrap items-end gap-3">
-              <Field label="Default minutes">
-                <input
-                  type="number"
-                  min={1}
-                  className="input-field w-28"
-                  placeholder="e.g. 15"
-                  value={defaultMinutes}
-                  onChange={(e) => setDefaultMinutes(e.target.value)}
-                />
-              </Field>
-              <p className="pb-2 text-xs text-zinc-500">
-                Used to chain the next speaker. End can be on a later day for multi-day events.
-              </p>
+            <Field label="Speaker *">
+              <select className="input-field" value={form.userId || ""} onChange={(e) => setForm({ ...form, userId: e.target.value })}>
+                <option value="">Select from People...</option>
+                {people.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.username}
+                    {p.companyId ? ` (${companies.find((c) => c.id === p.companyId)?.name ?? ""})` : ""}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Topic (optional)">
+              <input
+                className="input-field"
+                placeholder="What they spoke about"
+                value={form.topic || ""}
+                onChange={(e) => setForm({ ...form, topic: e.target.value })}
+              />
+            </Field>
+            <Field label="Status">
+              <StatusSelect
+                value={form.status || "confirmed"}
+                onChange={(status) => setForm({ ...form, status })}
+              />
+            </Field>
+            {recordFields("person", form.userId)}
+            <div className="flex items-end">
+              <button
+                className="btn-primary w-full"
+                onClick={() =>
+                  saveEntity("speaker", {
+                    userId: form.userId,
+                    topic: form.topic?.trim() || null,
+                    status: form.status || "confirmed",
+                  })
+                }
+                disabled={!form.userId}
+              >
+                <Plus className="mr-1 h-4 w-4" /> {actionLabel("Add speaker", "Save speaker")}
+              </button>
             </div>
-            {!isMultiDay && (
-              <p className="text-sm text-zinc-400">
-                Day:{" "}
-                <span className="font-medium text-zinc-200">{dayOptionLabel(eventDays[0])}</span>
-              </p>
-            )}
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
-              {isMultiDay && (
-                <Field label="Start day *">
-                  <select
-                    className="input-field"
-                    value={startDay}
-                    onChange={(e) => {
-                      const nextStart = e.target.value;
-                      setForm({
-                        ...form,
-                        eventDay: nextStart,
-                        endDay: form.endDay || nextStart,
-                        startTime: "",
-                        endTime: "",
-                      });
-                      setTimeout(() => suggestNextSlotTimes("speakers", nextStart), 0);
-                    }}
-                  >
-                    {eventDays.map((day) => (
-                      <option key={day} value={day}>{dayOptionLabel(day)}</option>
-                    ))}
-                  </select>
-                </Field>
-              )}
-              <Field label="Start time *">
-                <input
-                  type="time"
-                  className="input-field"
-                  value={form.startTime || ""}
-                  onChange={(e) => applyStart(e.target.value)}
-                />
-              </Field>
-              {isMultiDay && (
-                <Field label="End day *">
-                  <select
-                    className="input-field"
-                    value={endDay}
-                    onChange={(e) => setForm({ ...form, endDay: e.target.value })}
-                  >
-                    {endDayOptions.map((day) => (
-                      <option key={day} value={day}>{dayOptionLabel(day)}</option>
-                    ))}
-                  </select>
-                </Field>
-              )}
-              <Field label="End time *">
-                <input
-                  type="time"
-                  className="input-field"
-                  value={form.endTime || ""}
-                  onChange={(e) => {
-                    const endTime = e.target.value;
-                    if (!defaultMinutes.trim() && form.startTime) {
-                      const mins = minutesBetweenIso(
-                        dayTimeToIso(startDay, form.startTime),
-                        dayTimeToIso(endDay, endTime)
-                      );
-                      if (mins > 0) setDefaultMinutes(String(mins));
-                    }
-                    setForm({ ...form, endTime });
-                  }}
-                />
-              </Field>
-              <Field label="Topic *">
-                <input className="input-field" value={form.topic || ""} onChange={(e) => setForm({ ...form, topic: e.target.value })} />
-              </Field>
-              <Field label="Speaker *">
-                <select className="input-field" value={form.userId || ""} onChange={(e) => setForm({ ...form, userId: e.target.value })}>
-                  <option value="">Select from People...</option>
-                  {people.map((p) => (
-                    <option key={p.id} value={p.id}>{p.username}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="Status">
-                <StatusSelect
-                  value={form.status || "confirmed"}
-                  onChange={(status) => setForm({ ...form, status })}
-                />
-              </Field>
-              <div className="flex items-end">
-                <button
-                  className="btn-primary w-full"
-                  onClick={() =>
-                    saveEntity("speaker", {
-                      userId: form.userId,
-                      eventDay: startDay,
-                      startTime: dayTimeToIso(startDay, form.startTime || ""),
-                      endTime: dayTimeToIso(endDay, form.endTime || ""),
-                      topic: form.topic,
-                      status: form.status || "confirmed",
-                    })
-                  }
-                  disabled={!startDay || !endDay || !form.startTime || !form.endTime || !form.topic || !form.userId}
-                >
-                  <Plus className="mr-1 h-4 w-4" /> {actionLabel("Add speaker", "Save speaker")}
-                </button>
-              </div>
-            </div>
-            <button className="btn-secondary text-sm" onClick={reassignSpeakers}>
-              <RefreshCw className="mr-1 inline h-3.5 w-3.5" /> Reassign from current time (skip past speakers)
-            </button>
           </div>
         );
-      }
       case "judges":
         return (
           <div className="grid gap-3 sm:grid-cols-3">
@@ -2404,6 +2304,7 @@ export default function AdminEventDetail() {
                 onChange={(status) => setForm({ ...form, status })}
               />
             </Field>
+            {recordFields("person", form.userId)}
             <div className="flex items-end">
               <button
                 className="btn-primary w-full"
@@ -2460,6 +2361,7 @@ export default function AdminEventDetail() {
                 onChange={(status) => setForm({ ...form, status })}
               />
             </Field>
+            {recordFields("person", form.userId)}
             <div className="flex items-end">
               <button
                 className="btn-primary w-full"
@@ -2506,6 +2408,7 @@ export default function AdminEventDetail() {
                 onChange={(status) => setForm({ ...form, status })}
               />
             </Field>
+            {recordFields("person", form.userId)}
             <div className="flex items-end">
               <button
                 className="btn-primary w-full"
@@ -2556,6 +2459,7 @@ export default function AdminEventDetail() {
                 onChange={(status) => setForm({ ...form, status })}
               />
             </Field>
+            {recordFields("person", form.userId)}
             <div className="flex items-end">
               <button
                 className="btn-primary w-full"
@@ -2621,6 +2525,7 @@ export default function AdminEventDetail() {
                 onChange={(status) => setForm({ ...form, status })}
               />
             </Field>
+            {recordFields("person", form.userId)}
             <Field label="Main roles *" className="sm:col-span-2 lg:col-span-3">
               <div className="flex flex-wrap gap-2 rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
                 {EVENT_ADD_MAIN_ROLES.map((role) => (
@@ -2707,9 +2612,8 @@ export default function AdminEventDetail() {
               </button>
             </div>
             <p className="sm:col-span-full text-xs text-zinc-500">
-              Selected roles are written to their sections (Judges, Speakers, Sponsors, etc.). Speakers
-              get a placeholder time slot you can edit under Speakers. Associated never appears on the
-              public site.
+              Selected roles are written to their sections (Judges, Speakers, Sponsors, etc.).
+              Associated never appears on the public site.
             </p>
           </div>
         );
@@ -2769,7 +2673,7 @@ export default function AdminEventDetail() {
   };
 
   const renderList = () => {
-    if (tab === "basics" || tab === "packages") return null;
+    if (tab === "basics" || tab === "packages" || tab === "rules") return null;
 
     if (tab === "people" && data) {
       const allGroups = buildEventPeopleGroups(data, people);
@@ -2963,7 +2867,7 @@ export default function AdminEventDetail() {
       );
     }
 
-    const rawItems = (data[tab as keyof SubData] as Item[]) || [];
+    const rawItems = tabItems(tab);
     const items = [...rawItems].sort(
       (a, b) => Number(a.sortOrder ?? 0) - Number(b.sortOrder ?? 0)
     );
@@ -2991,6 +2895,12 @@ export default function AdminEventDetail() {
                     <div>
                       <p className="font-medium text-zinc-100">{item.name as string}</p>
                       {!!item.description && <p className="mt-1 text-zinc-400">{item.description as string}</p>}
+                      {((item.subtracks as Item[]) ?? []).map((sub) => (
+                        <p key={sub.id as string} className="mt-1 border-l border-zinc-700 pl-3 text-zinc-300">
+                          {sub.name as string}
+                          {!!sub.description && <span className="text-zinc-400">: {sub.description as string}</span>}
+                        </p>
+                      ))}
                     </div>
                   )}
                   {tab === "sponsors" && (
@@ -3014,6 +2924,11 @@ export default function AdminEventDetail() {
                           />
                           <StatusBadge status={item.status as string} />
                         </div>
+                        {((item.resources as { label: string; url: string }[]) ?? []).length > 0 && (
+                          <p className="mt-1 text-sm text-zinc-400">
+                            Resources: {(item.resources as { label: string }[]).map((r) => r.label).join(", ")}
+                          </p>
+                        )}
                         {Array.isArray(item.representatives) &&
                           (item.representatives as Item[]).length > 0 && (
                             <div className="mt-1 space-y-1 text-zinc-400">
@@ -3037,7 +2952,7 @@ export default function AdminEventDetail() {
                       </div>
                     </div>
                   )}
-                  {tab === "partners" && (
+                  {(tab === "partners" || tab === "companyHosts") && (
                     <div className="flex items-start gap-3">
                       {(item.companyLogo as string) ? (
                         <img
@@ -3048,11 +2963,13 @@ export default function AdminEventDetail() {
                       ) : null}
                       <div>
                         <div className="flex flex-wrap items-center gap-2 capitalize">
-                          <span>
-                            {(item.partnerType as string)?.replace(/_/g, " ")}
-                            {(item.customType as string) ? ` (${item.customType as string})` : ""}
-                            {" — "}
-                          </span>
+                          {tab === "partners" && (
+                            <span>
+                              {(item.partnerType as string)?.replace(/_/g, " ")}
+                              {(item.customType as string) ? ` (${item.customType as string})` : ""}
+                              {" — "}
+                            </span>
+                          )}
                           <EntityLink
                             name={
                               (item.companyName as string) ||
@@ -3125,7 +3042,7 @@ export default function AdminEventDetail() {
                                   item.startTime as string,
                                   item.endTime as string
                                 );
-                                void patchTimedRow("schedule", itemId(item), {
+                                void patchTimedRow(itemId(item), {
                                   startTime: dayTimeToIso(
                                     e.target.value,
                                     timeInputFromIso(item.startTime)
@@ -3156,7 +3073,7 @@ export default function AdminEventDetail() {
                                 item.startTime as string,
                                 item.endTime as string
                               );
-                              void patchTimedRow("schedule", itemId(item), {
+                              void patchTimedRow(itemId(item), {
                                 startTime: dayTimeToIso(day, e.target.value),
                                 minutes: mins,
                               });
@@ -3170,7 +3087,7 @@ export default function AdminEventDetail() {
                               className="input-field !w-auto !py-1 !text-xs"
                               value={dateInputFromValue(item.endTime) || eventDays[0]}
                               onChange={(e) => {
-                                void patchTimedRow("schedule", itemId(item), {
+                                void patchTimedRow(itemId(item), {
                                   endTime: dayTimeToIso(
                                     e.target.value,
                                     timeInputFromIso(item.endTime)
@@ -3198,7 +3115,7 @@ export default function AdminEventDetail() {
                               const day = dateInputFromValue(item.endTime) ||
                                 dateInputFromValue(item.startTime) ||
                                 eventDays[0];
-                              void patchTimedRow("schedule", itemId(item), {
+                              void patchTimedRow(itemId(item), {
                                 endTime: dayTimeToIso(day, e.target.value),
                               });
                             }}
@@ -3218,7 +3135,7 @@ export default function AdminEventDetail() {
                             onBlur={(e) => {
                               const mins = Number(e.target.value);
                               if (!Number.isFinite(mins) || mins <= 0) return;
-                              void patchTimedRow("schedule", itemId(item), { minutes: mins });
+                              void patchTimedRow(itemId(item), { minutes: mins });
                             }}
                           />
                         </label>
@@ -3226,136 +3143,19 @@ export default function AdminEventDetail() {
                     </div>
                   )}
                   {tab === "speakers" && (
-                    <div className="space-y-2">
-                      <div className={`flex flex-wrap items-center gap-2 font-medium ${item.isSkipped ? "text-zinc-500 line-through" : ""}`}>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
                         <EntityLink
                           name={(item.username as string) || "Unknown"}
                           href={item.linkedin as string}
+                          className="font-medium"
                         />
-                        <span>— {item.topic as string}</span>
+                        {!!item.companyName && (
+                          <span className="text-zinc-400">{item.companyName as string}</span>
+                        )}
                         <StatusBadge status={item.status as string} />
-                        {!!item.isSkipped && <span className="ml-2 text-xs no-underline">(skipped)</span>}
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        {isMultiDay && (
-                          <label className="flex items-center gap-1 text-zinc-400">
-                            Start day
-                            <select
-                              className="input-field !w-auto !py-1 !text-xs"
-                              value={
-                                dateInputFromValue(item.eventDay) ||
-                                dateInputFromValue(item.startTime) ||
-                                eventDays[0]
-                              }
-                              onChange={(e) => {
-                                const mins = minutesBetweenIso(
-                                  item.startTime as string,
-                                  item.endTime as string
-                                );
-                                void patchTimedRow("speakers", itemId(item), {
-                                  startTime: dayTimeToIso(
-                                    e.target.value,
-                                    timeInputFromIso(item.startTime)
-                                  ),
-                                  minutes: mins,
-                                });
-                              }}
-                            >
-                              {dayOptionsWith(
-                                dateInputFromValue(item.startTime) ||
-                                  dateInputFromValue(item.eventDay),
-                                eventDays
-                              ).map((day) => (
-                                <option key={day} value={day}>
-                                  {dayOptionLabel(day)}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                        )}
-                        <label className="flex items-center gap-1 text-zinc-400">
-                          Start
-                          <input
-                            type="time"
-                            className="input-field !w-auto !py-1 !text-xs"
-                            value={timeInputFromIso(item.startTime)}
-                            onChange={(e) => {
-                              const day =
-                                dateInputFromValue(item.eventDay) ||
-                                dateInputFromValue(item.startTime) ||
-                                eventDays[0];
-                              const mins = minutesBetweenIso(
-                                item.startTime as string,
-                                item.endTime as string
-                              );
-                              void patchTimedRow("speakers", itemId(item), {
-                                startTime: dayTimeToIso(day, e.target.value),
-                                minutes: mins,
-                              });
-                            }}
-                          />
-                        </label>
-                        {isMultiDay && (
-                          <label className="flex items-center gap-1 text-zinc-400">
-                            End day
-                            <select
-                              className="input-field !w-auto !py-1 !text-xs"
-                              value={dateInputFromValue(item.endTime) || eventDays[0]}
-                              onChange={(e) => {
-                                void patchTimedRow("speakers", itemId(item), {
-                                  endTime: dayTimeToIso(
-                                    e.target.value,
-                                    timeInputFromIso(item.endTime)
-                                  ),
-                                });
-                              }}
-                            >
-                              {dayOptionsWith(dateInputFromValue(item.endTime), eventDays).map(
-                                (day) => (
-                                  <option key={day} value={day}>
-                                    {dayOptionLabel(day)}
-                                  </option>
-                                )
-                              )}
-                            </select>
-                          </label>
-                        )}
-                        <label className="flex items-center gap-1 text-zinc-400">
-                          End
-                          <input
-                            type="time"
-                            className="input-field !w-auto !py-1 !text-xs"
-                            value={timeInputFromIso(item.endTime)}
-                            onChange={(e) => {
-                              const day =
-                                dateInputFromValue(item.endTime) ||
-                                dateInputFromValue(item.startTime) ||
-                                eventDays[0];
-                              void patchTimedRow("speakers", itemId(item), {
-                                endTime: dayTimeToIso(day, e.target.value),
-                              });
-                            }}
-                          />
-                        </label>
-                        <label className="flex items-center gap-1 text-zinc-400">
-                          Mins
-                          <input
-                            type="number"
-                            min={1}
-                            className="input-field !w-16 !py-1 !text-xs"
-                            defaultValue={minutesBetweenIso(
-                              item.startTime as string,
-                              item.endTime as string
-                            )}
-                            key={`${item.id}-mins-${item.startTime}-${item.endTime}`}
-                            onBlur={(e) => {
-                              const mins = Number(e.target.value);
-                              if (!Number.isFinite(mins) || mins <= 0) return;
-                              void patchTimedRow("speakers", itemId(item), { minutes: mins });
-                            }}
-                          />
-                        </label>
-                      </div>
+                      {!!item.topic && <p className="mt-1 text-zinc-400">{item.topic as string}</p>}
                     </div>
                   )}
                   {tab === "judges" && (
@@ -3476,6 +3276,7 @@ export default function AdminEventDetail() {
             type="button"
             onClick={() => {
               setTab(t.key);
+              setRecordPatch(null);
               setForm({});
               setEditId(null);
               setError("");
@@ -3487,14 +3288,14 @@ export default function AdminEventDetail() {
             }`}
           >
             {t.label}
-            {t.key !== "basics" && (
+            {t.key !== "basics" && t.key !== "rules" && (
               <span className="ml-1 text-xs text-zinc-600">
                 (
                 {t.key === "people"
                   ? buildEventPeopleGroups(data, people).length
                   : t.key === "packages"
                     ? packageCount
-                    : ((data[t.key as keyof SubData] as Item[]) || []).length}
+                    : tabItems(t.key).length}
                 )
               </span>
             )}

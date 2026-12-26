@@ -101,6 +101,8 @@ crewbasecollective/
 
 Operation costs are `amount - prizeAmount`. Array order is display order. `slug` never changes.
 
+`coverImageUrl` (first slide; falls back to the event cover) and `photos[]` (past events) live in `images/packages/`. Pictures picked from an event gallery are copied there, because gallery files get renamed.
+
 ---
 
 ### `data/people.json`
@@ -114,11 +116,9 @@ Operation costs are `amount - prizeAmount`. Array order is display order. `slug`
       "email": "email@example.com",
       "linkedin": "https://...",
       "role": "participant",
-      "title": "Founder",
       "phone": null,
       "notes": null,
-      "companyId": "uuid-or-null",
-      "companyName": "Crewbase Collective",
+      "companyId": "uuid-or-null, a saved sponsor or partner organization",
       "roles": [{ "role": "judge", "subRole": null, "status": "confirmed" }],
       "createdAt": "ISO-8601",
       "updatedAt": "ISO-8601"
@@ -177,7 +177,10 @@ One JSON file per event. Top-level shape:
 | `locationLat` / `locationLng` | string \| null | `location_lat` / `location_lng` |
 | `coverImageUrl` / `coverPageUrl` | string \| null | `cover_image_url` / `cover_page_url` |
 | `lumaLinks` / `eventbriteLinks` | string[] | `luma_link` / `eventbrite_link` (legacy single `lumaLink`/`eventbriteLink` auto-migrated) |
+| `pageLinks` | `[{ source, url }]` | — (event pages elsewhere; public, `source` is the button name) |
 | `groupLink` | string \| null | `group_link` |
+| `tracksText` | string \| null | — (all tracks as plain text, shown above the track list) |
+| `rules` / `submission` / `judging` | string \| null | — (plain-text sections; empty ones are hidden) |
 | `isPartnerEvent` | boolean | `is_partner_event` |
 | `isPublished` | boolean | `is_published` — the only visibility switch; unpublished events aren't in public JSON |
 | `createdAt` / `updatedAt` | ISO string | `created_at` / `updated_at` |
@@ -186,20 +189,20 @@ One JSON file per event. Top-level shape:
 
 #### Assignment status
 
-Sponsors, partners, their `representatives`, judges, speakers, hosts, associated and staff roles carry `status`: `confirmed` | `maybe` | `no_response`. **Only `confirmed` rows are published.** Speakers/schedule items also have `isSkipped` (set by the live "reassign" action). Most rows have `sortOrder`.
+Sponsors, partners, their `representatives`, judges, speakers, hosts, associated and staff roles carry `status`: `confirmed` | `maybe` | `no_response`. **Only `confirmed` rows are published.** Schedule items also have `isSkipped` (set by the live "reassign" action). Most rows have `sortOrder`.
 
 #### Nested arrays (inside same event file)
 
 | JSON key | Was Supabase table(s) | Notes |
 |----------|----------------------|--------|
-| `tracks` | `tracks` | Hackathon / pitch only |
-| `sponsors` | `event_sponsors` + `event_sponsor_representatives` | `representatives: [{ userId }]` |
-| `partners` | `event_partners` | `partnerType`: venue, technology, community, media, food, other, custom. `companyId` may be null for an individual (`customName` + reps) |
+| `tracks` | `tracks` | Hackathon / pitch only. `subtracks: [{ id, name, description }]` |
+| `sponsors` | `event_sponsors` + `event_sponsor_representatives` | `representatives: [{ userId }]`, `resources: [{ label, url }]` (public links for participants) |
+| `partners` | `event_partners` | `partnerType`: host (company hosting the event, own "Hosts" tab), venue, ventures, community, media, food, other, custom. `companyId` may be null for an individual (`customName` + reps) |
 | `prizes` | `prizes` | `placement`: first, second, third, winning, custom |
 | `schedule` | `schedule_items` + `schedule_speakers` | Nested `speakers` per slot |
-| `speakers` | `event_speakers` | Standalone speaker timeline |
+| `speakers` | `event_speakers` | `userId`, `topic` (optional), `status`. No times; older files keep unused `eventDay`/`startTime`/`endTime` |
 | `judges` | `event_judges` | Hackathon / pitch only |
-| `hosts` | `event_hosts` | `hostType`: host, sponsor, venue_partner, volunteer, other. Volunteers are hosts with `hostType: "volunteer"` (own CMS tab) |
+| `hosts` | `event_hosts` | People, shown as "Hosted by". `hostType`: host, sponsor, venue_partner, volunteer, other. Volunteers are hosts with `hostType: "volunteer"` (own CMS tab) |
 | `associated` | — | Admin-only associated people; never published. Legacy `externals` migrate here |
 | `staffRoles` | — | Legacy sub-role rows; visible ones may appear as public `team` |
 | `links` | `event_links` | |
@@ -220,7 +223,7 @@ Built by `buildDerivedData()` in `server/src/data/repository.ts`:
 | `events/{slug}.json` | Denormalized event (names, logos resolved) | `/events/:slug` |
 | `sponsors.json` | Companies grouped as `sponsors`, `partners`, `venuePartners`, `communityPartners` | `/sponsors`, home |
 | `sponsor-packages.json` | Published packages, with event name/date/place resolved | `/packages`, `/packages/:slug` |
-| `people.json` | `id, username, linkedin, title, companyName` + computed `judged`, `spoke`, `sponsored`, `partnered`, `hosted`, `volunteered` event lists | `/people`, home |
+| `people.json` | `id, username, linkedin, companyName` (name of the linked organization) + computed `judged`, `spoke`, `sponsored`, `partnered`, `hosted`, `volunteered` event lists | `/people`, home |
 | `community-links.json` | `settings.json → communityLinks` (`whatsapp`, `discord`, `x`, `lumaCalendar`) | footer, `/get-involved` |
 
 Run manually: `npm run build:data`  
@@ -232,6 +235,7 @@ CMS runs this automatically after every save.
 
 | Key | Shape | Purpose |
 |-----|-------|---------|
+| `linkSources` | string[] | Names offered for event page links besides Luma and Eventbrite |
 | `subRoles` | `[{ key, visible }]` | Configurable sub-roles (MC, photographer…). `visible: false` = never shown publicly |
 | `communityLinks` | `{ whatsapp, discord, x, lumaCalendar }` | Published to `community-links.json` |
 | `smtp` | `{ provider: "gmail"\|"brevo", host, port, user, pass, from, notifyEmail, gmail:{user,pass}, brevo:{user,pass} }` | CMS email sending. Empty fields fall back to `server/.env`. ⚠️ File is committed — keep passwords in `.env` |

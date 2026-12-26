@@ -14,7 +14,6 @@ export interface Person {
   id: string;
   username: string;
   linkedin: string | null;
-  title: string | null;
   companyName: string | null;
   judged: EventRef[];
   spoke: EventRef[];
@@ -87,9 +86,9 @@ function PersonIdentity({ person }: { person: Person }) {
         ) : (
           <span className="block truncate font-semibold text-white">{person.username}</span>
         )}
-        {(person.title || person.companyName) && (
+        {person.companyName && (
           <p className="mt-0.5 truncate text-sm text-[var(--muted)]">
-            {[person.title, person.companyName].filter(Boolean).join(" · ")}
+            {person.companyName}
           </p>
         )}
       </div>

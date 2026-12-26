@@ -24,7 +24,12 @@
     "createdAt": "2026-07-27T04:19:35.975Z",
     "updatedAt": "2026-07-30T21:29:17.522Z",
     "lumaLinks": [],
-    "eventbriteLinks": []
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [],
@@ -51,8 +56,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Abhi Vasanth",
@@ -60,8 +64,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Senior Data Engineer",
-      "companyName": "Pacific Gas and Electric Company"
+      "companyName": null
     },
     {
       "username": "Pramod Thebe",
@@ -69,8 +72,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Co-Founder",
-      "companyName": "Hi Tuto"
+      "companyName": null
     },
     {
       "username": "Saurabh Khire",
@@ -78,8 +80,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -87,7 +88,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     }
   ],

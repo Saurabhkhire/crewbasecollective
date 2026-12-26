@@ -39,8 +39,13 @@ import {
   type EventType,
   type RoleStatus,
 } from "./data/types.js";
-import { isConfirmed } from "./data/normalize.js";
-import { deleteImageByUrl, eventImageFolder, renumberEventGalleryFolder } from "./image-names.js";
+import { isConfirmed, normalizeResources, normalizeSubtracks } from "./data/normalize.js";
+import {
+  deleteImageByUrl,
+  eventImageFolder,
+  listEventGalleryImageUrls,
+  renumberEventGalleryFolder,
+} from "./image-names.js";
 import {
   handleImageUpload,
   handleListImages,
@@ -64,6 +69,7 @@ import {
   hasUploadedPitchDeck,
   savePitchDeckPdf,
 } from "./pdfs.js";
+import { importRouter } from "./import/routes.js";
 import multer from "multer";
 
 const pdfUpload = multer({
@@ -79,6 +85,7 @@ const pdfUpload = multer({
 });
 
 export const cmsRouter = Router();
+cmsRouter.use("/import", importRouter);
 
 function rebuild() {
   try {
@@ -188,7 +195,7 @@ cmsRouter.get("/companies", (_req, res) => {
 cmsRouter.post("/companies", (req, res) => {
   const parsed = companySchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: "Name is required" });
+    res.status(400).json({ error: "Invalid company data — check name and email" });
     return;
   }
   const row = createCompany({
@@ -211,7 +218,7 @@ cmsRouter.put("/companies", (req, res) => {
   }
   const parsed = companySchema.safeParse(data);
   if (!parsed.success) {
-    res.status(400).json({ error: "Name is required" });
+    res.status(400).json({ error: "Invalid company data — check name and email" });
     return;
   }
   const row = updateCompany(id, {
@@ -255,6 +262,11 @@ const sponsorPackageSchema = z.object({
     .nullish()
     .transform((v) => v || null),
   isPublished: z.boolean(),
+  coverImageUrl: z
+    .string()
+    .nullish()
+    .transform((v) => v || null),
+  photos: z.array(z.string().min(1)).max(24, "Use at most 24 photos").default([]),
   tiers: z.array(
     z
       .object({
@@ -291,6 +303,19 @@ function parseSponsorPackage(req: Request, res: Response) {
   }
   return parsed.data;
 }
+
+/** Pictures in every event's image folder, newest event first, to pick from for a deck. */
+cmsRouter.get("/event-photos", (_req, res) => {
+  res.json(
+    listEventRecords()
+      .map((r) => ({
+        eventId: r.event.id,
+        eventName: r.event.name,
+        urls: listEventGalleryImageUrls(eventImageFolder(r.event.name)),
+      }))
+      .filter((g) => g.urls.length)
+  );
+});
 
 cmsRouter.get("/sponsor-packages", (_req, res) => {
   res.json(listSponsorPackages());
@@ -337,10 +362,8 @@ const userSchema = z.object({
   username: z.string().min(1),
   email: z.string().email().optional().or(z.literal("")),
   linkedin: z.string().optional().nullable(),
-  title: z.string().optional().nullable(),
   phone: z.string().optional().nullable(),
   notes: z.string().optional().nullable(),
-  companyName: z.string().optional().nullable(),
   companyId: z.string().uuid().optional().nullable().or(z.literal("")),
   roles: z.array(roleAssignmentSchema).optional(),
 });
@@ -381,10 +404,8 @@ cmsRouter.post("/people", (req, res) => {
     username: parsed.data.username.trim(),
     email: parsed.data.email?.trim() || null,
     linkedin: parsed.data.linkedin?.trim() || null,
-    title: parsed.data.title?.trim() || null,
     phone: parsed.data.phone?.trim() || null,
     notes: parsed.data.notes?.trim() || null,
-    companyName: parsed.data.companyName?.trim() || null,
     companyId: parsed.data.companyId?.trim() || null,
     roles,
   });
@@ -400,7 +421,7 @@ cmsRouter.put("/people", (req, res) => {
   }
   const parsed = userSchema.safeParse(data);
   if (!parsed.success) {
-    res.status(400).json({ error: "Invalid person data" });
+    res.status(400).json({ error: "Invalid person data — check name and email" });
     return;
   }
   const roles = Array.isArray(parsed.data.roles)
@@ -414,10 +435,8 @@ cmsRouter.put("/people", (req, res) => {
     username: parsed.data.username.trim(),
     email: parsed.data.email?.trim() || null,
     linkedin: parsed.data.linkedin?.trim() || null,
-    title: parsed.data.title?.trim() || null,
     phone: parsed.data.phone?.trim() || null,
     notes: parsed.data.notes?.trim() || null,
-    companyName: parsed.data.companyName?.trim() || null,
     companyId: parsed.data.companyId?.trim() || null,
     ...(roles !== undefined ? { roles } : {}),
   });
@@ -466,9 +485,16 @@ const eventSchema = z.object({
   coverPageUrl: z.string().optional().nullable(),
   lumaLinks: z.array(z.string()).optional(),
   eventbriteLinks: z.array(z.string()).optional(),
+  pageLinks: z
+    .array(z.object({ source: z.string(), url: z.string() }))
+    .optional(),
   lumaLink: z.string().optional().nullable(),
   eventbriteLink: z.string().optional().nullable(),
   groupLink: z.string().optional().nullable(),
+  tracksText: z.string().optional().nullable(),
+  rules: z.string().optional().nullable(),
+  submission: z.string().optional().nullable(),
+  judging: z.string().optional().nullable(),
   isPartnerEvent: z.boolean().optional(),
   isPublished: z.boolean().optional(),
 });
@@ -550,6 +576,7 @@ cmsRouter.post("/events/:id/detail", (req, res) => {
           id: newId(),
           name: data.name,
           description: data.description || null,
+          subtracks: normalizeSubtracks(data.subtracks),
           sortOrder: record.tracks.length,
         };
         record.tracks.push(row);
@@ -575,6 +602,7 @@ cmsRouter.post("/events/:id/detail", (req, res) => {
           personId: null as string | null,
           status: normalizeRoleStatus(data.status),
           sortOrder: record.sponsors.length,
+          resources: normalizeResources(data.resources),
           representatives,
         };
         record.sponsors.push(row);
@@ -685,11 +713,7 @@ cmsRouter.post("/events/:id/detail", (req, res) => {
         const row = {
           id: newId(),
           userId: data.userId,
-          eventDay: data.eventDay || null,
-          startTime: data.startTime ? new Date(data.startTime).toISOString() : null,
-          endTime: data.endTime ? new Date(data.endTime).toISOString() : null,
           topic: data.topic || null,
-          isSkipped: false,
           status: normalizeRoleStatus(data.status),
           sortOrder: record.speakers.length,
         };
@@ -804,16 +828,6 @@ cmsRouter.post("/events/:id/detail", (req, res) => {
         res.status(201).json(row);
         return;
       }
-      case "reassign_speakers": {
-        const now = new Date();
-        for (const speaker of record.speakers) {
-          speaker.isSkipped = speaker.endTime ? new Date(speaker.endTime) < now : false;
-        }
-        saveEventRecord(record);
-        rebuild();
-        res.json({ success: true, reassignedAt: now });
-        return;
-      }
       case "reassign_schedule": {
         const now = new Date();
         record.liveState = { liveReassignmentAt: now.toISOString() };
@@ -882,6 +896,7 @@ cmsRouter.put("/events/:id/detail", (req, res) => {
         }
         row.name = data.name;
         row.description = data.description || null;
+        if (data.subtracks !== undefined) row.subtracks = normalizeSubtracks(data.subtracks);
         saveEventRecord(record);
         rebuild();
         res.json(row);
@@ -910,6 +925,7 @@ cmsRouter.put("/events/:id/detail", (req, res) => {
         row.companyId = data.companyId;
         row.status = normalizeRoleStatus(data.status ?? row.status);
         row.representatives = representatives;
+        if (data.resources !== undefined) row.resources = normalizeResources(data.resources);
         row.personId = null;
         syncSponsorRepJudges(
           record,
@@ -996,10 +1012,7 @@ cmsRouter.put("/events/:id/detail", (req, res) => {
           return;
         }
         row.userId = data.userId;
-        row.eventDay = data.eventDay || null;
         row.topic = data.topic || null;
-        row.startTime = data.startTime ? new Date(data.startTime).toISOString() : null;
-        row.endTime = data.endTime ? new Date(data.endTime).toISOString() : null;
         row.status = normalizeRoleStatus(data.status ?? row.status);
         saveEventRecord(record);
         rebuild();
@@ -1188,6 +1201,7 @@ cmsRouter.put("/settings", (req, res) => {
   const body = req.body ?? {};
   const next = saveSiteSettings({
     subRoles: Array.isArray(body.subRoles) ? body.subRoles : undefined,
+    linkSources: Array.isArray(body.linkSources) ? body.linkSources : undefined,
     communityLinks: body.communityLinks,
     emailTemplates: body.emailTemplates,
     smtp: body.smtp,

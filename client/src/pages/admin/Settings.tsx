@@ -10,6 +10,7 @@ interface EmailTemplateDraft {
 }
 
 interface SiteSettings {
+  linkSources?: string[];
   subRoles: PersonSubRole[];
   communityLinks: {
     whatsapp: string;
@@ -327,6 +328,8 @@ export default function AdminSettings() {
   const [placeholders, setPlaceholders] = useState<{ key: string; label: string }[]>([]);
   const [hasPitchDeck, setHasPitchDeck] = useState(false);
   const [newSubRole, setNewSubRole] = useState("");
+  const [linkSources, setLinkSources] = useState<string[]>([]);
+  const [newSource, setNewSource] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingDeck, setUploadingDeck] = useState(false);
@@ -340,6 +343,7 @@ export default function AdminSettings() {
     api<SiteSettings>("/api/admin/settings")
       .then((settings) => {
         setSubRoles(Array.isArray(settings.subRoles) ? settings.subRoles : []);
+        setLinkSources(settings.linkSources ?? []);
         setCommunityLinks({
           whatsapp: settings.communityLinks?.whatsapp || "",
           discord: settings.communityLinks?.discord || "",
@@ -392,6 +396,15 @@ export default function AdminSettings() {
     setNewSubRole("");
   };
 
+  const addSource = () => {
+    const name = newSource.trim();
+    if (!name) return;
+    if (!["Luma", "Eventbrite", ...linkSources].some((s) => s.toLowerCase() === name.toLowerCase())) {
+      setLinkSources((prev) => [...prev, name]);
+    }
+    setNewSource("");
+  };
+
   const removeSubRole = (key: string) => {
     setSubRoles((prev) => prev.filter((s) => s.key !== key));
   };
@@ -409,9 +422,10 @@ export default function AdminSettings() {
     try {
       const updated = await api<SiteSettings>("/api/admin/settings", {
         method: "PUT",
-        body: JSON.stringify({ subRoles, communityLinks, emailTemplates, smtp }),
+        body: JSON.stringify({ subRoles, linkSources, communityLinks, emailTemplates, smtp }),
       });
       setSubRoles(updated.subRoles || subRoles);
+      setLinkSources(updated.linkSources ?? linkSources);
       setCommunityLinks({
         whatsapp: updated.communityLinks?.whatsapp || "",
         discord: updated.communityLinks?.discord || "",
@@ -461,7 +475,7 @@ export default function AdminSettings() {
     <div>
       <h1 className="text-2xl font-bold text-zinc-100">Settings</h1>
       <p className="mt-1 text-sm text-zinc-400">
-        Sub-roles, community links, and outbound email drafts.
+        Sub-roles, event link sources, community links, and outbound email drafts.
       </p>
 
       {error && (
@@ -527,6 +541,51 @@ export default function AdminSettings() {
             }}
           />
           <button type="button" className="btn-secondary" onClick={addSubRole}>
+            <Plus className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="card mt-6 space-y-4">
+        <h2 className="font-semibold text-zinc-100">Event link sources</h2>
+        <p className="text-sm text-zinc-400">
+          Offered next to Luma and Eventbrite when you add an event link. The name shows on the public
+          button, for example “Register on Partiful”.
+        </p>
+        <ul className="space-y-2">
+          {linkSources.map((source) => (
+            <li
+              key={source}
+              className="flex items-center justify-between gap-3 rounded-lg border border-zinc-800 px-3 py-2"
+            >
+              <span className="text-sm text-zinc-200">{source}</span>
+              <button
+                type="button"
+                onClick={() => setLinkSources((prev) => prev.filter((s) => s !== source))}
+                className="text-red-400 hover:text-red-300"
+                aria-label={`Remove ${source}`}
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="flex gap-2">
+          <input
+            className="input-field flex-1"
+            aria-label="New link source"
+            placeholder="New source (e.g. Meetup, Our website)"
+            maxLength={40}
+            value={newSource}
+            onChange={(e) => setNewSource(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                addSource();
+              }
+            }}
+          />
+          <button type="button" className="btn-secondary" aria-label="Add link source" onClick={addSource}>
             <Plus className="h-4 w-4" />
           </button>
         </div>

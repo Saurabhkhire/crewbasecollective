@@ -1,0 +1,426 @@
+{
+  "event": {
+    "id": "d3308099-9a6f-4f83-a413-6b446fa4e166",
+    "slug": "yc-agent-builder-demo-night-my4b9vn1",
+    "name": "YC Agent Builder Demo Night",
+    "type": "pitch_competition",
+    "description": "If you are an early-stage founder building AI agents, come spend an evening in San Francisco with other founders doing the same.\nFounders will pitch what they are building, show their agent at work, and take questions from the judges. The rest of the night is for meeting people working on the same problems you are.\n\nWant to pitch? Pick the \"Founder, applying to pitch\" ticket, and we will reach out to finalists before December 5.\n\nPitch formats\nMain stage pitch (5 minutes): about 2 minutes to pitch, with a hard stop at 3, then 2 minutes of live questions from the judges and the room.\nLightning pitch (1 minute): one minute to show what you are building and where it is headed. Open to builders at every stage, from first prototype to paying customers.",
+    "theme": null,
+    "dayLabel": "Thu, Dec 10",
+    "eventDate": "2026-12-10",
+    "endDate": null,
+    "startTime": "17:00",
+    "endTime": "20:00",
+    "location": "SoMa, San Francisco, CA",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": "/images/covers/yc-agentic-demo-night.png",
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/jrphacta"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": "Our judges pick the main stage teams for strong traction, a sharp insight or big potential.",
+    "groupLink": null,
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:30.925Z",
+    "updatedAt": "2026-12-26T11:03:31.052Z",
+    "lumaLink": "https://luma.com/jrphacta",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [
+    {
+      "id": "f2130944-3416-4092-99f6-a92e0af430d2",
+      "companyName": "Agent37",
+      "companyWebsite": "https://www.agent37.com",
+      "companyLogo": null,
+      "companyDescription": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
+      "resources": [
+        {
+          "label": "Get up to $3,000 in Agent37 credits",
+          "url": "https://cal.com/team/agent37/cloud"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "d5b25bfb-0b91-4a84-a0ca-6979415afd82",
+      "companyName": "Auth0",
+      "companyWebsite": "https://auth0.com/",
+      "companyLogo": null,
+      "companyDescription": "Auth0 helps developers add secure authentication and authorization to their apps and agents.",
+      "resources": [
+        {
+          "label": "Apply for 12 months free",
+          "url": "https://autheco.atlassian.net/servicedesk/customer/portal/4/group/9/create/53"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "110d9795-eac8-4d58-9266-86c4ec4c6b12",
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "4dd541ad-95fc-4ca8-8bf4-22dd890e35a2",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Agent37",
+      "companyWebsite": "https://www.agent37.com",
+      "companyLogo": null,
+      "companyDescription": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
+      "representatives": []
+    },
+    {
+      "id": "0f7973a9-3871-4f49-ad8e-c2282b012d2d",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Auth0",
+      "companyWebsite": "https://auth0.com/",
+      "companyLogo": null,
+      "companyDescription": "Auth0 helps developers add secure authentication and authorization to their apps and agents.",
+      "representatives": []
+    },
+    {
+      "id": "1a5435d5-da35-40f8-93b6-5e29474246f2",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Omnara",
+      "companyWebsite": "https://www.omnara.com/",
+      "companyLogo": null,
+      "companyDescription": "Omnara is an open-source, model-agnostic API for building and running agents in production.",
+      "representatives": []
+    },
+    {
+      "id": "6a4fe936-3118-4a0d-a945-ff7e3c8fe895",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Supabase",
+      "companyWebsite": "https://supabase.com/",
+      "companyLogo": null,
+      "companyDescription": "Supabase is an open-source Postgres development platform with a database, authentication, storage and edge functions in one place.",
+      "representatives": []
+    },
+    {
+      "id": "39d83687-81de-4877-9be0-b9fb88748f82",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "e7767e09-1c25-4d46-b7c7-25ed16a4910b",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Inflect",
+      "companyWebsite": "https://joininflect.com",
+      "companyLogo": null,
+      "companyDescription": "Tracky by Inflect is building infrastructure to help businesses track sales and traffic from AI platforms like Muse, Instinct, ChatGPT, and more.",
+      "representatives": []
+    },
+    {
+      "id": "8d0d9253-003f-4504-b9d2-54163e07278c",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Bond AI",
+      "companyWebsite": "https://bondcommunity.ai/",
+      "companyLogo": "/images/companies/bond-ai.png",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "21eb38c1-7bf1-432f-92e0-3e37796a34d0",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "NerdConf",
+      "companyWebsite": "https://www.nerdconf.com/",
+      "companyLogo": "/images/companies/nerdconf.jpg",
+      "companyDescription": null,
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [
+    {
+      "id": "059af2b4-c30d-482f-8c99-92fd0dfac43e",
+      "startTime": "2026-12-11T01:00:00.000Z",
+      "endTime": "2026-12-11T01:30:00.000Z",
+      "topic": "Doors open, pizza, drinks and networking",
+      "speakers": []
+    },
+    {
+      "id": "88247ca9-7c36-4f24-ac01-9f5fd4c7a443",
+      "startTime": "2026-12-11T01:30:00.000Z",
+      "endTime": "2026-12-11T01:35:00.000Z",
+      "topic": "Welcome from Agent37",
+      "speakers": []
+    },
+    {
+      "id": "7f6ee2bc-c857-49e2-bd59-3aedc9805285",
+      "startTime": "2026-12-11T01:35:00.000Z",
+      "endTime": "2026-12-11T02:05:00.000Z",
+      "topic": "Fireside chat: What investors want from AI agent companies right now",
+      "speakers": []
+    },
+    {
+      "id": "73f0eac8-da9e-4e85-8f72-0ec845138858",
+      "startTime": "2026-12-11T02:05:00.000Z",
+      "endTime": "2026-12-11T03:05:00.000Z",
+      "topic": "Main stage founder pitches",
+      "speakers": []
+    },
+    {
+      "id": "952a9a98-c7bb-4e48-a9c9-b800e7931204",
+      "startTime": "2026-12-11T03:05:00.000Z",
+      "endTime": "2026-12-11T03:15:00.000Z",
+      "topic": "Lightning round, judges decide",
+      "speakers": []
+    },
+    {
+      "id": "3b67357b-e18d-4b5b-a1cc-59723e792108",
+      "startTime": "2026-12-11T03:15:00.000Z",
+      "endTime": "2026-12-11T03:25:00.000Z",
+      "topic": "Prizes and winners",
+      "speakers": []
+    },
+    {
+      "id": "0e88d9f0-643a-4bee-8d7a-f0962b0e3b5c",
+      "startTime": "2026-12-11T03:25:00.000Z",
+      "endTime": "2026-12-11T04:00:00.000Z",
+      "topic": "Networking",
+      "speakers": []
+    }
+  ],
+  "speakers": [
+    {
+      "username": "Sarah Wang",
+      "linkedin": "https://www.linkedin.com/in/sarahq-wang/",
+      "topic": "Fireside chat: What investors want from AI agent companies right now",
+      "companyName": null
+    },
+    {
+      "username": "Vishnu Krishnaprasad",
+      "linkedin": "https://www.linkedin.com/in/vishnukrishnaprasad/",
+      "topic": "Fireside chat moderator",
+      "companyName": "Agent37"
+    },
+    {
+      "username": "Selçuk Atlı",
+      "linkedin": "https://www.linkedin.com/in/selcukatli/",
+      "topic": "Main stage pitch: Hypersocial (HyperCoder)",
+      "companyName": null
+    },
+    {
+      "username": "Faiyam Rahman",
+      "linkedin": "https://www.linkedin.com/in/faiyam-rahman/",
+      "topic": "Main stage pitch: Blaze",
+      "companyName": null
+    },
+    {
+      "username": "Bailey Spell",
+      "linkedin": "https://www.linkedin.com/in/bailey-spell-b487ab149/",
+      "topic": "Main stage pitch: LedgerUp",
+      "companyName": null
+    },
+    {
+      "username": "Kobe Wang",
+      "linkedin": "https://www.linkedin.com/in/agentmemory/",
+      "topic": "Main stage pitch: Echo",
+      "companyName": null
+    },
+    {
+      "username": "Syrus Akbary",
+      "linkedin": "https://www.linkedin.com/in/syrusakbary/",
+      "topic": "Main stage pitch: Wasmer",
+      "companyName": "Wasmer"
+    },
+    {
+      "username": "Pandelis Zembashis",
+      "linkedin": "https://www.linkedin.com/in/pandelis/",
+      "topic": "Main stage pitch: Composal",
+      "companyName": null
+    },
+    {
+      "username": "Arushi Jain",
+      "linkedin": "https://www.linkedin.com/in/arushijain273/",
+      "topic": "Main stage pitch: Quivly",
+      "companyName": null
+    },
+    {
+      "username": "Om Agarwal",
+      "linkedin": "https://www.linkedin.com/in/omagarwal02/",
+      "topic": "Main stage pitch: Minerva",
+      "companyName": null
+    },
+    {
+      "username": "Ian Chou",
+      "linkedin": "https://www.linkedin.com/in/ian-chou/",
+      "topic": "Main stage pitch: NitroLens AI",
+      "companyName": null
+    },
+    {
+      "username": "Yura Riphyak",
+      "linkedin": "https://www.linkedin.com/in/riphyak/",
+      "topic": "Main stage pitch: Alphie",
+      "companyName": null
+    },
+    {
+      "username": "Runding Wang",
+      "linkedin": "https://www.linkedin.com/in/runding-wang/",
+      "topic": "Main stage pitch: SobelAI",
+      "companyName": null
+    },
+    {
+      "username": "Diana Munoz Laredo",
+      "linkedin": "https://www.linkedin.com/in/diana-munoz-lar/",
+      "topic": "Main stage pitch: Buivo",
+      "companyName": null
+    },
+    {
+      "username": "Vivek Shukla",
+      "linkedin": "https://www.linkedin.com/in/vivek-shukla-354977163/",
+      "topic": "Main stage pitch: xulux",
+      "companyName": null
+    },
+    {
+      "username": "Liming Wu",
+      "linkedin": "https://www.linkedin.com/in/liming-wu-387bb0151/",
+      "topic": "Main stage pitch: Bitewise",
+      "companyName": null
+    }
+  ],
+  "judges": [
+    {
+      "username": "Sarah Wang",
+      "linkedin": "https://www.linkedin.com/in/sarahq-wang/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Shogo Minami",
+      "linkedin": "https://www.linkedin.com/in/shogo-minami-854aa3126/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Ishaan Sehgal",
+      "linkedin": "https://www.linkedin.com/in/ishaan-sehgal/",
+      "role": null,
+      "companyName": "Omnara"
+    },
+    {
+      "username": "Adam O'Donnell",
+      "linkedin": "https://www.linkedin.com/in/adamfodonnell/",
+      "role": null,
+      "companyName": "Auth0"
+    },
+    {
+      "username": "Vince Kohli",
+      "linkedin": "https://www.linkedin.com/in/vincekohli/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Bernhard Hausleitner",
+      "linkedin": "https://www.linkedin.com/in/hausleitnerb/",
+      "role": null,
+      "companyName": null
+    }
+  ],
+  "hosts": [
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Amarachi Amaechi",
+      "linkedin": "https://www.linkedin.com/in/amaechi-amarachi/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Adam O'Donnell",
+      "linkedin": "https://www.linkedin.com/in/adamfodonnell/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Auth0"
+    },
+    {
+      "username": "Ishaan Sehgal",
+      "linkedin": "https://www.linkedin.com/in/ishaan-sehgal/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Omnara"
+    },
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Alex Marin",
+      "linkedin": "https://www.linkedin.com/in/alex-marin-83b369113/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "NerdConf"
+    },
+    {
+      "username": "Jonathan Liem",
+      "linkedin": "https://www.linkedin.com/in/jonathan-liem/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Sahar Mor",
+      "linkedin": "​ https://www.linkedin.com/in/sahar-mor",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Bond AI"
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [],
+  "photos": [],
+  "sponsorPackages": []
+}

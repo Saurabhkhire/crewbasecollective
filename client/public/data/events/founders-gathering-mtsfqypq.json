@@ -26,7 +26,12 @@
     "createdAt": "2026-09-05T14:38:56.072Z",
     "updatedAt": "2026-09-08T08:56:43.093Z",
     "lumaLink": "https://luma.com/pekknf3f",
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [],
@@ -42,8 +47,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -51,7 +55,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     }
   ],

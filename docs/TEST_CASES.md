@@ -76,9 +76,9 @@
 | HK-P03 | ✅ | Add prize 1st | Select sponsor, placement=first, amount | Name defaults to “Best use of {company}” and remains editable |
 | HK-P04 | ✅ | Custom prize | placement=custom + label | Custom label shown |
 | HK-P05 | ✅ | Food partner | Select company and type=food | Shows as Food Partner |
-| HK-P06 | ✅ | Schedule + speaker | Add day/time/topic slot and timed speaker | Both display day, start/end and topic |
+| HK-P06 | ✅ | Schedule | Add day/time/topic slot | Displays day, start/end and topic |
 | HK-P07 | ✅ | Reorder schedule | ▲ / ▼ | Order updates |
-| HK-P08 | ✅ | Live reassign | Click reassign on Speakers | Past speakers skipped/hidden |
+| HK-P08 | ✅ | Speaker list | Add speaker with and without topic | Name, company and topic show; no times |
 | HK-P09 | ✅ | Add judge | Select person only | Judges section has no role field |
 | HK-P10 | ✅ | Add volunteer | host_type=volunteer | Volunteers section; People → Volunteers |
 | HK-P11 | ✅ | Custom host type | Select Custom and write type | Written type shown publicly |
@@ -117,6 +117,19 @@
 | RF-N01 | ❌ | Missing email | Omit email | 400 |
 | RF-N02 | ❌ | Sponsorship no company | Omit company | 400 |
 | RF-N03 | ❌ | Specific events empty | Scope=specific, no events | 400 |
+
+---
+
+## Event content
+
+| ID | Type | Case | Steps | Expected |
+|----|------|------|-------|----------|
+| EC-P01 | ✅ | Subtracks | Add a track with two subtracks | Both listed under the track, public too |
+| EC-P02 | ✅ | Tracks as text | Fill "write all tracks as text", save | Shown under Tracks; addresses are links |
+| EC-P03 | ✅ | Rules & judging | Fill one of the three boxes | Only that section appears publicly |
+| EC-P04 | ✅ | Sponsor resources | Add two links to a sponsor | "Resources" on the sponsor card |
+| EC-N01 | ❌ | Bad resource address | `javascript:alert(1)` | Row is dropped |
+| EC-N02 | ❌ | Person with a job title via API | POST `/people` with `title` | Saved without it |
 
 ---
 

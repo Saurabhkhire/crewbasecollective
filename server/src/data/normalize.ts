@@ -14,8 +14,10 @@ import type {
   Person,
   PersonRoleAssignment,
   RoleStatus,
+  SponsorResource,
+  Subtrack,
 } from "./types.js";
-import { normalizeRoleStatus } from "./types.js";
+import { newId, normalizeRoleStatus } from "./types.js";
 
 function migrateTagsToRoles(person: Person & { tags?: string[] }): PersonRoleAssignment[] {
   if (Array.isArray(person.roles) && person.roles.length) {
@@ -29,21 +31,45 @@ function migrateTagsToRoles(person: Person & { tags?: string[] }): PersonRoleAss
   return tags.map((role) => ({ role: String(role), subRole: null, status: "no_response" as RoleStatus }));
 }
 
-export function normalizePersonRecord(p: Person & { tags?: string[] }): Person {
+export function normalizePersonRecord(
+  saved: Person & { tags?: string[]; title?: unknown; companyName?: unknown }
+): Person {
+  // Older files hold job titles and employers, which are no longer kept.
+  const { title: _title, companyName: _employer, ...p } = saved;
   return {
     ...p,
     email: p.email ?? null,
     phone: p.phone ?? null,
     notes: p.notes ?? null,
-    companyId: p.companyId ?? null,
-    companyName: p.companyName ?? null,
+    companyId: p.companyId || null,
     roles: migrateTagsToRoles(p),
   };
+}
+
+/** Rows without a proper web address are dropped: these links are public. */
+export function normalizeResources(rows: unknown): SponsorResource[] {
+  if (!Array.isArray(rows)) return [];
+  return rows
+    .map((r) => ({ label: String(r?.label ?? "").trim(), url: String(r?.url ?? "").trim() }))
+    .filter((r) => /^https?:\/\/\S+$/i.test(r.url) && URL.canParse(r.url))
+    .map((r) => ({ ...r, label: r.label || new URL(r.url).hostname.replace(/^www\./, "") }));
+}
+
+export function normalizeSubtracks(rows: unknown): Subtrack[] {
+  if (!Array.isArray(rows)) return [];
+  return rows
+    .map((r) => ({
+      id: String(r?.id || newId()),
+      name: String(r?.name ?? "").trim(),
+      description: String(r?.description ?? "").trim() || null,
+    }))
+    .filter((r) => r.name);
 }
 
 export function normalizeEventRecord(record: EventRecord): EventRecord {
   const sponsors: EventSponsor[] = (record.sponsors || []).map((s) => ({
     ...s,
+    resources: normalizeResources(s.resources),
     status: normalizeRoleStatus((s as EventSponsor).status),
     representatives: (s.representatives || []).map((r) => ({
       userId: r.userId,
@@ -114,6 +140,7 @@ export function normalizeEventRecord(record: EventRecord): EventRecord {
 
   return {
     ...record,
+    tracks: (record.tracks || []).map((t) => ({ ...t, subtracks: normalizeSubtracks(t.subtracks) })),
     sponsors,
     partners,
     speakers,

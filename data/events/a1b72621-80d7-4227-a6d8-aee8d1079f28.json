@@ -1,0 +1,407 @@
+{
+  "event": {
+    "id": "a1b72621-80d7-4227-a6d8-aee8d1079f28",
+    "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+    "name": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+    "type": "hackathon",
+    "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Silicon Valley for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together San Francisco's sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Agent37, Lyzr, AdaL, Finch, and Band.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
+    "theme": null,
+    "dayLabel": "Thu, Nov 19",
+    "eventDate": "2026-11-19",
+    "endDate": null,
+    "startTime": "14:00",
+    "endTime": "17:00",
+    "location": "Mission District, San Francisco, CA",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/bc8etq9q"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": "- Solo builders or a team of two.\n- All projects must be built with sponsor tools to qualify for their prizes.\n- Use AdaL to create demo videos showcasing your projects for presentation.\n- Other tools can also be used.\n- All code must be written during the event. Existing libraries and APIs are fine.",
+    "submission": "Submit a public repo link and a demo of no more than 2 minutes before 3:00 PM on November 19.",
+    "judging": null,
+    "groupLink": "https://chat.whatsapp.com/Gz1CaAcsnfZE9i6WxzbOr1",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.075Z",
+    "updatedAt": "2026-12-26T11:03:31.122Z",
+    "lumaLink": "https://luma.com/bc8etq9q",
+    "eventbriteLink": null
+  },
+  "tracks": [
+    {
+      "id": "5b239bb6-d2f4-44c5-a2bc-36b544f0d82f",
+      "name": "Security: Attack & Defend",
+      "description": "Build AI agents that simulate cyberattacks and defend systems against potential threats in a controlled environment.\nRed Agent identifies vulnerabilities, tests system defenses, and exposes security weaknesses. Blue Agent detects threats, analyzes vulnerabilities, and strengthens system security. The Red Agent shares its findings with the Blue Agent, which uses them to detect threats and improve system defenses.\nExample: One agent attempts to breach a test application while the other detects the attack and recommends security fixes.",
+      "subtracks": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "4b6edcd5-4387-47c7-912a-c45b9670dea2",
+      "name": "Finance: Analyze & Trade",
+      "description": "Build AI agents that research financial markets, identify investment opportunities, and make data-driven trading decisions. Analyst Agent gathers market data, tracks trends, and identifies potential investment opportunities. Trader Agent uses market insights to make decisions and execute simulated trades. The Analyst Agent shares market insights with the Trader Agent, which uses them to make informed trading decisions.\nExample: One agent tracks stock trends and identifies opportunities while another executes simulated trades based on its analysis.",
+      "subtracks": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "52334a1a-db00-454a-96b4-918a36d277f5",
+      "name": "Marketing: Create & Copy",
+      "description": "Build AI agents that work together to create complete marketing campaigns with engaging visuals and compelling content. Visual Agent generates campaign images, promotional creatives, and marketing videos. Copy Agent creates matching headlines, captions, ad copy, and social media content. The Visual Agent shares creative concepts with the Copy Agent, which turns them into matching marketing content.\nExample: Give the agents a product description and get campaign visuals, social media posts, and matching ad copy.",
+      "subtracks": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "0420bfe2-3b40-476c-a96e-82ead71d3f5c",
+      "name": "Voice: Listen & Act",
+      "description": "Build AI agents that talk, listen and take action through natural voice conversations.\nThe Voice Agent handles real-time speech: it understands what the user says, detects intent and replies naturally. The Action Agent carries out the task by booking, looking up, updating or escalating. The Voice Agent passes the user's intent to the Action Agent, which completes the task and sends the result back to be spoken to the user.\nExample: A user calls to book an appointment. One agent handles the conversation while the other checks availability and confirms the booking.",
+      "subtracks": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "aee8feb6-f98f-4c56-92ff-c729f4adf0df",
+      "name": "Research: Data & Build",
+      "description": "Build AI agents that collect information, analyze data, and turn research into useful applications.\nData Agent searches the web, gathers live information, and organizes it into structured data. Builder Agent transforms the collected data into websites, dashboards, or interactive applications. The Data Agent passes its findings to the Builder Agent, which uses them to create functional, data-driven products.\nExample: One agent collects live industry data while another turns it into an interactive research dashboard.",
+      "subtracks": [],
+      "sortOrder": 4
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "922d5c90-4340-42fe-9885-ee295ad58064",
+      "companyId": "aeeb497e-4490-41cc-a99b-fabafb9de69d",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "ed652a1b-0130-45a6-9a08-0e24c6d926f1",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "11846313-0f82-47e5-968f-5db2687a0023",
+      "companyId": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 2,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "4b80aa57-7e8e-4702-b869-50c6d9baf975",
+      "companyId": "d23c3043-0393-4395-8740-5531f3e4e190",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 3,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "f8ff6ff6-39f1-402d-ae2d-d85727fca65d",
+      "companyId": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 4,
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "988468a5-acad-435f-a6e1-0ec36f5180d9",
+      "companyId": "882365e2-3fe6-4f5b-895c-3a9b7e92148e",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "representatives": []
+    },
+    {
+      "id": "45071513-9b28-4bfc-9abe-29a810fbfc81",
+      "companyId": "9dc1b8a9-6d85-422a-b3cc-adeff42e5646",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "representatives": []
+    }
+  ],
+  "prizes": [
+    {
+      "id": "06ec9ff9-dc0f-44cf-a092-1bb34ab57974",
+      "trackId": null,
+      "sponsorId": "922d5c90-4340-42fe-9885-ee295ad58064",
+      "companyId": "aeeb497e-4490-41cc-a99b-fabafb9de69d",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of BAND",
+      "amount": "$250 cash",
+      "currency": "USD",
+      "sortOrder": 0
+    },
+    {
+      "id": "67ee235f-814f-40b0-9bb2-8dbb0d27ec3b",
+      "trackId": null,
+      "sponsorId": "ed652a1b-0130-45a6-9a08-0e24c6d926f1",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "first",
+      "customLabel": null,
+      "prizeName": "1 year of AdaL Pro",
+      "amount": "$240 value",
+      "currency": "USD",
+      "sortOrder": 1
+    },
+    {
+      "id": "ce1d7c75-26d8-4231-b6ed-8457db0d796e",
+      "trackId": null,
+      "sponsorId": "ed652a1b-0130-45a6-9a08-0e24c6d926f1",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "second",
+      "customLabel": null,
+      "prizeName": "6 months of AdaL Pro",
+      "amount": "$120 value",
+      "currency": "USD",
+      "sortOrder": 2
+    },
+    {
+      "id": "99f473e5-619d-4cef-b3ac-b323a5c9ef8b",
+      "trackId": null,
+      "sponsorId": "ed652a1b-0130-45a6-9a08-0e24c6d926f1",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "third",
+      "customLabel": null,
+      "prizeName": "3 months of AdaL Pro",
+      "amount": "$60 value",
+      "currency": "USD",
+      "sortOrder": 3
+    },
+    {
+      "id": "fd939280-bea4-468d-b97f-53b54ffa5299",
+      "trackId": null,
+      "sponsorId": "ed652a1b-0130-45a6-9a08-0e24c6d926f1",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "AdaL Pro plan credits",
+      "amount": "$500 in credits",
+      "currency": "USD",
+      "sortOrder": 4
+    },
+    {
+      "id": "4a999a3d-d780-455c-99d3-061f0f0ea729",
+      "trackId": null,
+      "sponsorId": "f8ff6ff6-39f1-402d-ae2d-d85727fca65d",
+      "companyId": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Agent37",
+      "amount": "$1,500 in credits",
+      "currency": "USD",
+      "sortOrder": 5
+    },
+    {
+      "id": "d97c4480-71aa-44dd-8246-955f09820fb6",
+      "trackId": null,
+      "sponsorId": "4b80aa57-7e8e-4702-b869-50c6d9baf975",
+      "companyId": "d23c3043-0393-4395-8740-5531f3e4e190",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Lyzr",
+      "amount": "$250 cash + $250 AI tool credit",
+      "currency": "USD",
+      "sortOrder": 6
+    }
+  ],
+  "schedule": [
+    {
+      "id": "3adf13e2-0be4-4ecb-8b59-b1bad88fc81d",
+      "startTime": "2026-11-19T22:00:00.000Z",
+      "endTime": "2026-11-19T23:00:00.000Z",
+      "topic": "Demos and judging",
+      "sortOrder": 0,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "48a8eec7-bf91-4aab-8678-b42329e197a8",
+      "startTime": "2026-11-19T23:00:00.000Z",
+      "endTime": "2026-11-20T00:00:00.000Z",
+      "topic": "Winners and prize distribution",
+      "sortOrder": 1,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "bfae16a4-8877-4967-be78-5dbd230b07ef",
+      "startTime": "2026-11-20T00:00:00.000Z",
+      "endTime": "2026-11-20T01:00:00.000Z",
+      "topic": "Diwali celebration and networking",
+      "sortOrder": 2,
+      "isSkipped": false,
+      "speakers": []
+    }
+  ],
+  "speakers": [],
+  "judges": [
+    {
+      "id": "fb8ec5f1-6807-438a-9bcd-1ea046db0158",
+      "userId": "967ce10f-2d9b-4aba-a4c0-b2bc2f08665e",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "49d91c86-4652-46bf-ad2a-dea4de92e916",
+      "userId": "4e705402-6872-446c-b178-b4ce70a0d161",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "bc59c659-4d33-46aa-b4b8-29a3b900ca4d",
+      "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "64cb1854-fd56-4abe-9b4c-44736b2709c5",
+      "userId": "c623a066-df19-4a9b-b9d2-164a286f7bca",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "465e9164-82ac-44ac-af8e-d4e9d9e121d9",
+      "userId": "a6f949f8-76ce-4ab5-9b56-7e5734cbcf7f",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "3e7c93da-bfa7-43ad-bede-91beb9a5c10e",
+      "userId": "936f27da-ef37-4460-80fd-7cb11d244b21",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    },
+    {
+      "id": "59f108e6-54b1-47b3-8916-00f1fb758e53",
+      "userId": "e7f933ee-cc4d-45f1-bc1a-2fa5860be7b2",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 6
+    },
+    {
+      "id": "2ea61543-7af5-4d2f-b9f4-6cc22b348c4f",
+      "userId": "96b0389e-2b86-46eb-975d-7302a06f6b83",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 7
+    },
+    {
+      "id": "a71bd8a1-be17-4c4a-9f53-8b5879ae0d64",
+      "userId": "815240df-a781-491e-a9e3-83b3f56828d7",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 8
+    },
+    {
+      "id": "40ae68ec-bebd-4c67-be2d-67c19f6a5ea8",
+      "userId": "61794d47-c3c8-4b9c-aa97-cf233bfa5361",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 9
+    },
+    {
+      "id": "5cdcac81-8eca-40f1-958d-bc8d06a9ff6b",
+      "userId": "1892e293-3b9d-4c45-a850-e8f428b992b0",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 10
+    }
+  ],
+  "hosts": [
+    {
+      "id": "b97365aa-49bf-48e5-8dae-30deea4b0962",
+      "userId": "96b0389e-2b86-46eb-975d-7302a06f6b83",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "ecc2f9ec-7679-4c6a-bb38-7ff1c3d8b1a6",
+      "userId": "b939a155-68e5-4bd1-9136-a0f8813a423e",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "edcdab60-84cf-4c0a-8275-7a0d579ff194",
+      "userId": "aa17a635-9aeb-47a8-afd6-36535384366c",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "1e7d0da8-29cd-474b-a928-14c15e98a5f0",
+      "userId": "7b4f66e1-5e37-4295-a547-832cede5f135",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "4ccef1f3-2f71-450f-bf96-205126610f8e",
+      "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "c9cbc85e-8273-409e-96f9-c84486f27676",
+      "userId": "168a2323-d30e-4bd6-93e2-abaad08452de",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    }
+  ],
+  "associated": [],
+  "staffRoles": [],
+  "links": [],
+  "photos": [],
+  "liveState": null
+}

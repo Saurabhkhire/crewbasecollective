@@ -11,8 +11,8 @@ type CommunityLinks = {
 };
 
 const defaults: CommunityLinks = {
-  whatsapp: "",
-  discord: "https://discord.gg/3ptzZKgjud",
+  whatsapp: "https://chat.whatsapp.com/Ftl8e8ds49Z1vPMaTsORUq",
+  discord: "https://discord.gg/ernN9PSfk5",
   x: "",
   lumaCalendar: "https://luma.com/calendar/cal-3A00RBKfF0vkoAd",
 };

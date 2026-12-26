@@ -32,6 +32,8 @@ type PasteImageFieldProps = {
   previewClassName?: string;
   /** Shown in help text for single-image sync (e.g. "cover") */
   syncLabel?: string;
+  /** Offer "Sync folder". Turn off where files have no meaningful names. */
+  sync?: boolean;
 };
 
 export function PasteImageField({
@@ -50,6 +52,7 @@ export function PasteImageField({
   disabled = false,
   previewClassName = "h-20 w-32 rounded-lg border border-zinc-700 object-contain bg-zinc-950",
   syncLabel,
+  sync = true,
 }: PasteImageFieldProps) {
   const zoneRef = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
@@ -167,7 +170,9 @@ export function PasteImageField({
         className="rounded-lg border border-dashed border-zinc-700 bg-zinc-900/40 p-4 outline-none focus:border-brand-400"
       >
         <p className="text-sm text-zinc-400">
-          {multiple
+          {!sync
+            ? `Paste ${multiple ? "images" : "an image"} (Ctrl+V) or upload.`
+            : multiple
             ? `Paste images (Ctrl+V) or upload — saved to data/images/${folder} as 1, 2, 3… Sync folder renames existing files to 1, 2, 3… and updates the gallery.`
             : `Paste an image (Ctrl+V), upload, or click Sync folder to use ${syncHint} from data/images/${folder}${syncFolders.length ? ` (also checks ${syncFolders.map((f) => `data/images/${f}`).join(", ")})` : ""}.`}
         </p>
@@ -191,15 +196,17 @@ export function PasteImageField({
               }}
             />
           </label>
-          <button
-            type="button"
-            className="btn-secondary inline-flex"
-            disabled={disabled || busy}
-            onClick={syncFromFolder}
-          >
-            <FolderSync className="mr-1 h-4 w-4" />
-            {syncButtonLabel}
-          </button>
+          {sync && (
+            <button
+              type="button"
+              className="btn-secondary inline-flex"
+              disabled={disabled || busy}
+              onClick={syncFromFolder}
+            >
+              <FolderSync className="mr-1 h-4 w-4" />
+              {syncButtonLabel}
+            </button>
+          )}
           {!multiple && imageUrl ? (
             <button
               type="button"

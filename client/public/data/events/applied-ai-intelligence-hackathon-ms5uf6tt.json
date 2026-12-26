@@ -24,44 +24,55 @@
     "createdAt": "2026-07-26T10:48:32.629Z",
     "updatedAt": "2026-08-17T10:16:27.793Z",
     "lumaLinks": [],
-    "eventbriteLinks": []
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [
     {
       "id": "3d01935d-d88b-41bb-80dd-44a40cb54e78",
       "name": "Finance",
       "description": "Build AI solutions that improve personal finance, banking, investment analysis, fraud detection, risk management, or financial operations.",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "subtracks": []
     },
     {
       "id": "8ad577ee-1ee7-47ba-b69a-ca3c3b769eae",
       "name": "Law",
       "description": "Create AI tools that simplify legal research, contract analysis, compliance, document automation, or access to legal services.",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "subtracks": []
     },
     {
       "id": "44a4db5d-7540-4e9f-9f54-a72b2380d546",
       "name": "Healthcare",
       "description": "Develop intelligent applications for patient care, medical diagnostics, healthcare operations, clinical decision support, or wellness.",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "subtracks": []
     },
     {
       "id": "1fa1d4b7-096b-4960-9207-b179adb0e838",
       "name": "Marketing",
       "description": "Use AI to enhance customer engagement, content creation, campaign optimization, personalization, analytics, and brand growth.",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "subtracks": []
     },
     {
       "id": "f080aba5-9141-4fb7-8ab4-d652d764308e",
       "name": "Education",
       "description": "Design AI-powered learning experiences, tutoring systems, skill assessment tools, personalized education, or classroom assistants.",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "subtracks": []
     },
     {
       "id": "f32bd312-a791-4b55-8a08-9e6a33f69c32",
       "name": "Choose your Own",
       "description": "Choose any project you want to work on",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "subtracks": []
     }
   ],
   "sponsors": [
@@ -71,11 +82,11 @@
       "companyWebsite": "https://www.tigrisdata.com/",
       "companyLogo": "/images/companies/tigris-data.png",
       "companyDescription": "Tigris Data is a cloud storage company that provides a globally distributed, S3-compatible object storage service designed for modern applications, especially AI and machine learning workloads",
+      "resources": [],
       "representatives": [
         {
           "username": "Rebecca Burd",
           "linkedin": "https://www.linkedin.com/in/rebecca-burd/",
-          "role": "GTM",
           "companyName": "Tigris Data"
         }
       ]
@@ -86,17 +97,16 @@
       "companyWebsite": "https://apify.com/",
       "companyLogo": "/images/companies/apify.png",
       "companyDescription": "Apify is a cloud platform for web scraping, data extraction, and browser automation that helps developers and businesses collect, process, and analyze web data at scale. It provides ready-made tools (Actors) and infrastructure for automating web tasks, crawling websites, and building data pipelines.",
+      "resources": [],
       "representatives": [
         {
           "username": "Petros Hong",
           "linkedin": "https://www.linkedin.com/in/petroshong/",
-          "role": "DevRel",
           "companyName": "Apify"
         },
         {
           "username": "Lukas Bekr",
           "linkedin": "https://www.linkedin.com/in/lukasbekr/",
-          "role": "DevRel",
           "companyName": "Apify"
         }
       ]
@@ -107,11 +117,11 @@
       "companyWebsite": "https://nebius.com/",
       "companyLogo": "/images/companies/nebius.png",
       "companyDescription": "​Nebius provides full-stack AI cloud infrastructure for developers, startups, enterprises, and research teams. Its platform helps teams build, train, and deploy AI products in a secure, high-performance, and cost-efficient environment.",
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -122,17 +132,16 @@
       "companyWebsite": "https://www.daytona.io/",
       "companyLogo": "/images/companies/daytona.png",
       "companyDescription": "Daytona is a secure and scalable infrastructure platform for running AI-generated code and AI agent workflows. It provides isolated, programmable environments (sandboxes) where developers and AI systems can safely execute code, test applications, and run complex workflows without risking underlying",
+      "resources": [],
       "representatives": [
         {
           "username": "Marijan Cipcic",
           "linkedin": "https://www.linkedin.com/in/marijan-cipcic-9bab3049/",
-          "role": "DevRel",
           "companyName": "Daytona"
         },
         {
           "username": "Borna Perak",
           "linkedin": "https://www.linkedin.com/in/bornaperak/",
-          "role": "DevRel",
           "companyName": "Daytona"
         }
       ]
@@ -143,11 +152,11 @@
       "companyWebsite": "https://render.com/",
       "companyLogo": "/images/companies/render.png",
       "companyDescription": "Render is a cloud application platform that helps developers build, deploy, and scale web applications, APIs, databases, and background services without managing complex infrastructure. It provides a simple developer experience with automatic deployments, managed services, and scalable hosting.",
+      "resources": [],
       "representatives": [
         {
           "username": "Hazal Mestci",
           "linkedin": "https://www.linkedin.com/in/hazalmestci/",
-          "role": "DevRel",
           "companyName": "Render"
         }
       ]
@@ -158,11 +167,11 @@
       "companyWebsite": "https://insforge.dev/",
       "companyLogo": "/images/companies/insforge.png",
       "companyDescription": "​InsForge is building agent-native cloud infrastructure for modern AI development. It brings together model gateway, compute, deployment, database, authentication, and more so AI coding agents can operate across the full development workflow.",
+      "resources": [],
       "representatives": [
         {
           "username": "Tony Chwang",
           "linkedin": "https://www.linkedin.com/in/tony-chang-0430/",
-          "role": "Co Founder",
           "companyName": "InsForge"
         }
       ]
@@ -173,11 +182,11 @@
       "companyWebsite": "https://opsera.ai/",
       "companyLogo": "/images/companies/opsera.png",
       "companyDescription": "Opsera is an AI-powered continuous delivery and DevOps automation platform that helps organizations streamline software delivery, improve engineering productivity, and manage complex DevOps workflows. It provides a unified platform to build, deploy, secure, and monitor applications across multiple environments and cloud providers.",
+      "resources": [],
       "representatives": [
         {
           "username": "Rene Turcios",
           "linkedin": "https://www.linkedin.com/in/reneturcios/",
-          "role": "Ambdassedor",
           "companyName": "Replit"
         }
       ]
@@ -188,17 +197,16 @@
       "companyWebsite": "https://www.rtrvr.ai/",
       "companyLogo": "/images/companies/retriver-ai.png",
       "companyDescription": "Retriver AI is an AI web agent platform that enables users to automate web browsing, data extraction, and repetitive browser workflows using natural language. Instead of writing custom scripts or web scrapers, you describe a task in plain English, and the AI agent performs it in a real browser.",
+      "resources": [],
       "representatives": [
         {
           "username": "Arjun Chintapalli",
           "linkedin": "https://www.linkedin.com/in/arjun-chintapalli/",
-          "role": "Co-Founder",
           "companyName": "Retriver AI"
         },
         {
           "username": "Bhavani Kalisetty",
           "linkedin": "https://www.linkedin.com/in/bhavani-kalisetty/",
-          "role": "Co-Founder",
           "companyName": "Retriver AI"
         }
       ]
@@ -209,11 +217,11 @@
       "companyWebsite": null,
       "companyLogo": "/images/companies/brain2.png",
       "companyDescription": "A second brain to help humans liberate their first one",
+      "resources": [],
       "representatives": [
         {
           "username": "Tejal Rangdal",
           "linkedin": "https://www.linkedin.com/in/tejalrangdal/",
-          "role": "Co-Founder",
           "companyName": "Brain2"
         }
       ]
@@ -224,11 +232,11 @@
       "companyWebsite": "https://kalibr.systems/",
       "companyLogo": "/images/companies/kalibr.jpg",
       "companyDescription": "Kalibr is an AI infrastructure platform designed to make AI agents more reliable, efficient, and autonomous. It helps AI systems complete complex, multi-step workflows by monitoring execution, detecting failures, and dynamically improving how models and tools are used",
+      "resources": [],
       "representatives": [
         {
           "username": "Devon Kelly",
           "linkedin": "https://www.linkedin.com/in/devon-kelley-0333a674/",
-          "role": "Founder",
           "companyName": "Kalibr"
         }
       ]
@@ -239,11 +247,11 @@
       "companyWebsite": "https://www.tavily.com/",
       "companyLogo": "/images/companies/tavily.png",
       "companyDescription": "​Tavily gives builders powerful search and research infrastructure for AI applications. It helps teams create agents, tools, and workflows that can access relevant web information and reason with better context.",
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -480,62 +488,38 @@
     {
       "username": "Colin Lowenberg",
       "linkedin": "https://www.linkedin.com/in/wifi/",
-      "eventDay": "2026-05-31",
-      "startTime": "2026-05-31T17:00:00.000Z",
-      "endTime": "2026-05-31T17:10:00.000Z",
       "topic": "Nebius AI cloud and Tavily",
-      "title": "DevRel",
       "companyName": "Nebius"
     },
     {
       "username": "Rene Turcios",
       "linkedin": "https://www.linkedin.com/in/reneturcios/",
-      "eventDay": "2026-05-31",
-      "startTime": "2026-05-31T17:10:00.000Z",
-      "endTime": "2026-05-31T17:20:00.000Z",
       "topic": "AI-Powered DevOps Automation in Opsera",
-      "title": "Ambdassedor",
       "companyName": "Replit"
     },
     {
       "username": "Tony Chwang",
       "linkedin": "https://www.linkedin.com/in/tony-chang-0430/",
-      "eventDay": "2026-05-31",
-      "startTime": "2026-05-31T17:20:00.000Z",
-      "endTime": "2026-05-31T17:30:00.000Z",
       "topic": "Agent-native backend in InsForge",
-      "title": "Co Founder",
       "companyName": "InsForge"
     },
     {
       "username": "Lukas Bekr",
       "linkedin": "https://www.linkedin.com/in/lukasbekr/",
-      "eventDay": "2026-05-31",
-      "startTime": "2026-05-31T17:30:00.000Z",
-      "endTime": "2026-05-31T17:40:00.000Z",
       "topic": "Web Scraping & Automation in Apify",
-      "title": "DevRel",
       "companyName": "Apify"
     },
     {
       "username": "Borna Perak",
       "linkedin": "https://www.linkedin.com/in/bornaperak/",
-      "eventDay": "2026-05-31",
-      "startTime": "2026-05-31T17:40:00.000Z",
-      "endTime": "2026-05-31T17:50:00.000Z",
       "topic": "Cloud Sandbox in Daytona",
-      "title": "DevRel",
       "companyName": "Daytona"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-      "eventDay": "2026-05-31",
-      "startTime": "2026-05-31T17:50:00.000Z",
-      "endTime": "2026-05-31T18:00:00.000Z",
       "topic": "Rules, Tracks & Submission",
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     }
   ],
   "judges": [
@@ -543,113 +527,97 @@
       "username": "Merve Isler",
       "linkedin": "https://www.linkedin.com/in/misslers/",
       "role": null,
-      "title": "Ecosystem Builder",
-      "companyName": "AI Builders"
+      "companyName": null
     },
     {
       "username": "JJ Caffey",
       "linkedin": "https://www.linkedin.com/in/sarahjjcaffey/",
       "role": null,
-      "title": "Angel Investor and Co Founder",
-      "companyName": "Venture Foragers"
+      "companyName": null
     },
     {
       "username": "Abhi Vasanth",
       "linkedin": "https://www.linkedin.com/in/abhinandanvasanthin/",
       "role": null,
-      "title": "Senior Data Engineer",
-      "companyName": "Pacific Gas and Electric Company"
+      "companyName": null
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Vince Kohli",
       "linkedin": "https://www.linkedin.com/in/vincekohli/",
       "role": null,
-      "title": "Strategic Advisor",
-      "companyName": "Google Deepmind"
+      "companyName": null
     },
     {
       "username": "Arjun Chintapalli",
       "linkedin": "https://www.linkedin.com/in/arjun-chintapalli/",
       "role": null,
-      "title": "Co-Founder",
       "companyName": "Retriver AI"
     },
     {
       "username": "Bhavani Kalisetty",
       "linkedin": "https://www.linkedin.com/in/bhavani-kalisetty/",
       "role": null,
-      "title": "Co-Founder",
       "companyName": "Retriver AI"
     },
     {
       "username": "Tony Chwang",
       "linkedin": "https://www.linkedin.com/in/tony-chang-0430/",
       "role": null,
-      "title": "Co Founder",
       "companyName": "InsForge"
     },
     {
       "username": "Colin Lowenberg",
       "linkedin": "https://www.linkedin.com/in/wifi/",
       "role": null,
-      "title": "DevRel",
       "companyName": "Nebius"
     },
     {
       "username": "Hazal Mestci",
       "linkedin": "https://www.linkedin.com/in/hazalmestci/",
       "role": null,
-      "title": "DevRel",
       "companyName": "Render"
     },
     {
       "username": "Devon Kelly",
       "linkedin": "https://www.linkedin.com/in/devon-kelley-0333a674/",
       "role": null,
-      "title": "Founder",
       "companyName": "Kalibr"
     },
     {
       "username": "Marijan Cipcic",
       "linkedin": "https://www.linkedin.com/in/marijan-cipcic-9bab3049/",
       "role": null,
-      "title": "DevRel",
       "companyName": "Daytona"
     },
     {
       "username": "Borna Perak",
       "linkedin": "https://www.linkedin.com/in/bornaperak/",
       "role": null,
-      "title": "DevRel",
       "companyName": "Daytona"
     },
     {
       "username": "Petros Hong",
       "linkedin": "https://www.linkedin.com/in/petroshong/",
       "role": null,
-      "title": "DevRel",
       "companyName": "Apify"
     },
     {
       "username": "Lukas Bekr",
       "linkedin": "https://www.linkedin.com/in/lukasbekr/",
       "role": null,
-      "title": "DevRel",
       "companyName": "Apify"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     }
   ],
   "hosts": [
@@ -659,8 +627,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Senior Data Engineer",
-      "companyName": "Pacific Gas and Electric Company"
+      "companyName": null
     },
     {
       "username": "Saurabh Khire",
@@ -668,8 +635,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     }
   ],
   "volunteers": [],

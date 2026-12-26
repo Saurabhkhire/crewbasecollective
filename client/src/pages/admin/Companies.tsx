@@ -63,6 +63,7 @@ const empty = { name: "", logoUrl: "", website: "", linkedin: "", email: "", inf
 
 const TYPE_FILTER_OPTIONS = [
   { value: "sponsor", label: "Sponsor" },
+  { value: "host", label: "Host" },
   { value: "venue", label: "Venue partner" },
   { value: "ventures", label: "Ventures partner" },
   { value: "community", label: "Community partner" },

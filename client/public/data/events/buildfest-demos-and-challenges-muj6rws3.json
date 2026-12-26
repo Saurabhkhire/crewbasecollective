@@ -26,7 +26,12 @@
     "createdAt": "2026-09-05T14:44:22.471Z",
     "updatedAt": "2026-09-27T02:15:17.428Z",
     "lumaLink": "https://luma.com/5agzmgqu",
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -36,17 +41,16 @@
       "companyWebsite": "https://kylon.io/",
       "companyLogo": "/images/companies/kylon.png",
       "companyDescription": "​Kylon is an AI agent team that runs your entire business.",
+      "resources": [],
       "representatives": [
         {
           "username": "Saurabh Khire",
           "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-          "role": "Founder",
-          "companyName": "Crewbase Collective"
+          "companyName": "Kylon"
         },
         {
           "username": "Christina Bowllan",
           "linkedin": "https://www.linkedin.com/in/christina-bowllan-074563177/",
-          "role": "Founding Team",
           "companyName": "Kylon"
         }
       ]
@@ -57,11 +61,11 @@
       "companyWebsite": "https://tenki.cloud/",
       "companyLogo": "/images/companies/tenki.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -72,11 +76,11 @@
       "companyWebsite": "https://wasmer.io/",
       "companyLogo": "/images/companies/wasmer.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Ayush Ojha",
           "linkedin": "https://www.linkedin.com/in/ayushozha/",
-          "role": "Devrel",
           "companyName": "Wasmer"
         }
       ]
@@ -87,11 +91,11 @@
       "companyWebsite": "https://askthew.com/",
       "companyLogo": "/images/companies/ask-the-w.png",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Yezhisai Murugesan",
           "linkedin": "https://www.linkedin.com/in/yezhisaim/",
-          "role": "Founder",
           "companyName": "Ask the W"
         }
       ]
@@ -102,11 +106,11 @@
       "companyWebsite": "https://cloud.rocketride.ai/",
       "companyLogo": "/images/companies/rocketride.jpg",
       "companyDescription": "RocketRide is an open-source AI workflow platform that enables developers to build, debug, and deploy AI applications without ever leaving their IDE. Its powerful meta-harness streamlines the entire development lifecycle, making it easy to create, test, and optimize AI workflows in one place.",
+      "resources": [],
       "representatives": [
         {
           "username": "Mansi More",
           "linkedin": "https://www.linkedin.com/in/mansimore9/",
-          "role": "AI Growth Engineer",
           "companyName": "RocketRide"
         }
       ]
@@ -117,18 +121,17 @@
       "companyWebsite": "https://finchip.ai/",
       "companyLogo": "/images/companies/finchip-ai.jpg",
       "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "resources": [],
       "representatives": [
         {
           "username": "Gary Yang",
           "linkedin": "https://www.linkedin.com/in/gary-yangge/",
-          "role": "Founding Partner",
           "companyName": "Finchip AI"
         },
         {
           "username": "Martina Beg",
           "linkedin": "https://www.linkedin.com/in/martinabeg/",
-          "role": "GTM Lead",
-          "companyName": "Abaka AI"
+          "companyName": "Finchip AI"
         }
       ]
     },
@@ -138,11 +141,11 @@
       "companyWebsite": "https://flatkey.ai/",
       "companyLogo": "/images/companies/flatkey.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Sofia Kao",
           "linkedin": "https://www.linkedin.com/in/sofia-kao/",
-          "role": "Co-Founder",
           "companyName": "Flatkey"
         }
       ]
@@ -153,11 +156,11 @@
       "companyWebsite": "https://promptql.io/",
       "companyLogo": "/images/companies/promptql.png",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Jakob Prince",
           "linkedin": "https://www.linkedin.com/in/jakobprince/",
-          "role": "AI Strategist",
           "companyName": "PromptQL"
         }
       ]
@@ -168,11 +171,11 @@
       "companyWebsite": "https://www.unlimit.com/",
       "companyLogo": "/images/companies/unlimit.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Robin Meister",
           "linkedin": "https://www.linkedin.com/in/robinmeister/",
-          "role": "Partnership Manager",
           "companyName": "Unlimit"
         }
       ]
@@ -183,11 +186,11 @@
       "companyWebsite": "https://www.sartori.al/",
       "companyLogo": "/images/companies/sar.png",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Sumit Jadgale",
           "linkedin": "https://www.linkedin.com/in/sumitjagdale/",
-          "role": "Founder",
           "companyName": "Sartorial"
         }
       ]
@@ -198,11 +201,11 @@
       "companyWebsite": "https://nebius.com/",
       "companyLogo": "/images/companies/nebius.png",
       "companyDescription": "​Nebius provides full-stack AI cloud infrastructure for developers, startups, enterprises, and research teams. Its platform helps teams build, train, and deploy AI products in a secure, high-performance, and cost-efficient environment.",
+      "resources": [],
       "representatives": [
         {
           "username": "Colin Lowenberg",
           "linkedin": "https://www.linkedin.com/in/wifi/",
-          "role": "DevRel",
           "companyName": "Nebius"
         }
       ]
@@ -213,11 +216,11 @@
       "companyWebsite": "https://adalagent.ai/",
       "companyLogo": "/images/companies/adal.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Aria Shi",
           "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
-          "role": "Head of GTM",
           "companyName": "AdaL"
         }
       ]
@@ -228,11 +231,11 @@
       "companyWebsite": "https://lore.link/",
       "companyLogo": "/images/companies/lore.png",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Kaia Colban",
           "linkedin": "https://www.linkedin.com/in/kaia-colban-13a415a2/",
-          "role": "CPO",
           "companyName": "Lore"
         }
       ]
@@ -243,11 +246,11 @@
       "companyWebsite": "https://lightsage.com/",
       "companyLogo": "/images/companies/lightsage.png",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Sean Er",
           "linkedin": "https://www.linkedin.com/in/seaner/",
-          "role": "Co Founder & CTO",
           "companyName": "LightSage"
         }
       ]
@@ -258,11 +261,11 @@
       "companyWebsite": "https://www.joinmassive.com/",
       "companyLogo": "/images/companies/massive.jpg",
       "companyDescription": null,
+      "resources": [],
       "representatives": [
         {
           "username": "Jason Gellman",
           "linkedin": "https://www.linkedin.com/in/jason-gellman/",
-          "role": "Partnerships and GTM",
           "companyName": "Massive"
         }
       ]
@@ -281,7 +284,6 @@
         {
           "username": "Sean Chiu",
           "linkedin": "https://www.linkedin.com/in/seanchiuai/",
-          "role": "Head of Ambassedor",
           "companyName": "Builder Base"
         }
       ]
@@ -298,7 +300,6 @@
         {
           "username": "Gary Li",
           "linkedin": "https://www.linkedin.com/in/yungang-gary-li/",
-          "role": "Head of Growth",
           "companyName": "Articuler AI"
         }
       ]
@@ -315,7 +316,6 @@
         {
           "username": "Alex Marin",
           "linkedin": "https://www.linkedin.com/in/alex-marin-83b369113/",
-          "role": "Founder",
           "companyName": "NerdConf"
         }
       ]
@@ -332,7 +332,6 @@
         {
           "username": "Deepak Chawla",
           "linkedin": "https://www.linkedin.com/in/deepakchawla1307/",
-          "role": "Founder",
           "companyName": "AIHouse"
         }
       ]
@@ -349,7 +348,6 @@
         {
           "username": "Vin Wanfan",
           "linkedin": "https://www.linkedin.com/in/vinwanfan/",
-          "role": "Founder",
           "companyName": "BridgeUS"
         }
       ]
@@ -366,7 +364,6 @@
         {
           "username": "Josh Shulman",
           "linkedin": "https://www.linkedin.com/in/jdshulman/",
-          "role": "Product Marketing Manager",
           "companyName": "We Are Developers"
         }
       ]
@@ -400,161 +397,97 @@
     {
       "username": "Vince Kohli",
       "linkedin": "https://www.linkedin.com/in/vincekohli/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-10T23:30:00.000Z",
-      "endTime": "2026-09-10T23:35:00.000Z",
       "topic": "Introduction and Physical AI Room",
-      "title": "Strategic Advisor",
-      "companyName": "Google Deepmind"
+      "companyName": null
     },
     {
       "username": "Sean Chiu",
       "linkedin": "https://www.linkedin.com/in/seanchiuai/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-10T23:35:00.000Z",
-      "endTime": "2026-09-10T23:40:00.000Z",
       "topic": "How organizers can create better events using BuilderBase",
-      "title": "Head of Ambassedor",
       "companyName": "Builder Base"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-10T23:40:00.000Z",
-      "endTime": "2026-09-10T23:45:00.000Z",
       "topic": "Create AI Agents team using Kylon",
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Colin Lowenberg",
       "linkedin": "https://www.linkedin.com/in/wifi/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-10T23:45:00.000Z",
-      "endTime": "2026-09-10T23:55:00.000Z",
       "topic": "Run code and AI workloads reliably in sandboxes or cloud compute using runners using Tenki",
-      "title": "DevRel",
       "companyName": "Nebius"
     },
     {
       "username": "Sofia Kao",
       "linkedin": "https://www.linkedin.com/in/sofia-kao/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-10T23:55:00.000Z",
-      "endTime": "2026-09-11T00:05:00.000Z",
       "topic": "Access hundreds of AI models through one API and compare their results, speed, and cost using Flatkey",
-      "title": "Co-Founder",
       "companyName": "Flatkey"
     },
     {
       "username": "Gary Yang",
       "linkedin": "https://www.linkedin.com/in/gary-yangge/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T00:05:00.000Z",
-      "endTime": "2026-09-11T00:15:00.000Z",
       "topic": "Give AI agents reusable skills to perform specific tasks more reliably using Finchip",
-      "title": "Founding Partner",
       "companyName": "Finchip AI"
     },
     {
       "username": "Yezhisai Murugesan",
       "linkedin": "https://www.linkedin.com/in/yezhisaim/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T00:15:00.000Z",
-      "endTime": "2026-09-11T00:25:00.000Z",
       "topic": "Figure out what to build with AI, what to automate, and where humans add the most value with Ask the W",
-      "title": "Founder",
       "companyName": "Ask the W"
     },
     {
       "username": "Mansi More",
       "linkedin": "https://www.linkedin.com/in/mansimore9/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T00:25:00.000Z",
-      "endTime": "2026-09-11T00:35:00.000Z",
       "topic": "Build AI and data pipelines directly in your IDE, from raw data to structured output with RocketRide",
-      "title": "AI Growth Engineer",
       "companyName": "RocketRide"
     },
     {
       "username": "Sumit Jadgale",
       "linkedin": "https://www.linkedin.com/in/sumitjagdale/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T00:35:00.000Z",
-      "endTime": "2026-09-11T00:45:00.000Z",
       "topic": "Discover and recommend products using context like fit, color, material, reviews, and images in Sartorial",
-      "title": "Founder",
       "companyName": "Sartorial"
     },
     {
       "username": "Ayush Ojha",
       "linkedin": "https://www.linkedin.com/in/ayushozha/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T00:45:00.000Z",
-      "endTime": "2026-09-11T00:55:00.000Z",
       "topic": "Package and run code anywhere with WebAssembly using Wasmer",
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
       "username": "Jakob Prince",
       "linkedin": "https://www.linkedin.com/in/jakobprince/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T00:55:00.000Z",
-      "endTime": "2026-09-11T01:05:00.000Z",
       "topic": "Turn team conversations and questions into actionable results with AI with PromptQL",
-      "title": "AI Strategist",
       "companyName": "PromptQL"
     },
     {
       "username": "Robin Meister",
       "linkedin": "https://www.linkedin.com/in/robinmeister/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T01:05:00.000Z",
-      "endTime": "2026-09-11T01:15:00.000Z",
       "topic": "Move money across borders by connecting global payments, financial accounts, and digital asset rails",
-      "title": "Partnership Manager",
       "companyName": "Unlimit"
     },
     {
       "username": "Kaia Colban",
       "linkedin": "https://www.linkedin.com/in/kaia-colban-13a415a2/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T01:15:00.000Z",
-      "endTime": "2026-09-11T01:25:00.000Z",
       "topic": "Bring people and AI agents together to collaborate on work-in-progress and learn from each other with Lore",
-      "title": "CPO",
       "companyName": "Lore"
     },
     {
       "username": "Jason Gellman",
       "linkedin": "https://www.linkedin.com/in/jason-gellman/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T01:25:00.000Z",
-      "endTime": "2026-09-11T01:30:00.000Z",
       "topic": "Give AI agents reliable, real-time access to the web across 195+ countries with Massive",
-      "title": "Partnerships and GTM",
       "companyName": "Massive"
     },
     {
       "username": "Sean Er",
       "linkedin": "https://www.linkedin.com/in/seaner/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T01:30:00.000Z",
-      "endTime": "2026-09-11T01:35:00.000Z",
       "topic": "Help AI agents discover, evaluate, and use your APIs, CLIs, and MCPs more effectively. in LightSage",
-      "title": "Co Founder & CTO",
       "companyName": "LightSage"
     },
     {
       "username": "Vin Wanfan",
       "linkedin": "https://www.linkedin.com/in/vinwanfan/",
-      "eventDay": "2026-09-10",
-      "startTime": "2026-09-11T01:35:00.000Z",
-      "endTime": "2026-09-11T01:40:00.000Z",
       "topic": "Match right people using BridgeUs",
-      "title": "Founder",
       "companyName": "BridgeUS"
     }
   ],
@@ -566,8 +499,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -575,7 +507,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
@@ -584,7 +515,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Head of Ambassedor",
       "companyName": "Builder Base"
     },
     {
@@ -593,7 +523,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "AI Growth Engineer",
       "companyName": "RocketRide"
     },
     {
@@ -602,7 +531,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "CPO",
       "companyName": "Lore"
     },
     {
@@ -611,7 +539,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Head of GTM",
       "companyName": "AdaL"
     },
     {
@@ -620,7 +547,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
       "companyName": "BridgeUS"
     },
     {
@@ -629,7 +555,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
       "companyName": "NerdConf"
     },
     {
@@ -638,7 +563,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Head of Growth",
       "companyName": "Articuler AI"
     },
     {
@@ -647,7 +571,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "DevRel",
       "companyName": "Nebius"
     }
   ],

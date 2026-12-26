@@ -1,0 +1,356 @@
+{
+  "event": {
+    "id": "a1b72621-80d7-4227-a6d8-aee8d1079f28",
+    "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+    "name": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+    "type": "hackathon",
+    "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Silicon Valley for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together San Francisco's sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Agent37, Lyzr, AdaL, Finch, and Band.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
+    "theme": null,
+    "dayLabel": "Thu, Nov 19",
+    "eventDate": "2026-11-19",
+    "endDate": null,
+    "startTime": "14:00",
+    "endTime": "17:00",
+    "location": "Mission District, San Francisco, CA",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/bc8etq9q"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": "- Solo builders or a team of two.\n- All projects must be built with sponsor tools to qualify for their prizes.\n- Use AdaL to create demo videos showcasing your projects for presentation.\n- Other tools can also be used.\n- All code must be written during the event. Existing libraries and APIs are fine.",
+    "submission": "Submit a public repo link and a demo of no more than 2 minutes before 3:00 PM on November 19.",
+    "judging": null,
+    "groupLink": "https://chat.whatsapp.com/Gz1CaAcsnfZE9i6WxzbOr1",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.075Z",
+    "updatedAt": "2026-12-26T11:03:31.122Z",
+    "lumaLink": "https://luma.com/bc8etq9q",
+    "eventbriteLink": null
+  },
+  "tracks": [
+    {
+      "id": "5b239bb6-d2f4-44c5-a2bc-36b544f0d82f",
+      "name": "Security: Attack & Defend",
+      "description": "Build AI agents that simulate cyberattacks and defend systems against potential threats in a controlled environment.\nRed Agent identifies vulnerabilities, tests system defenses, and exposes security weaknesses. Blue Agent detects threats, analyzes vulnerabilities, and strengthens system security. The Red Agent shares its findings with the Blue Agent, which uses them to detect threats and improve system defenses.\nExample: One agent attempts to breach a test application while the other detects the attack and recommends security fixes.",
+      "subtracks": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "4b6edcd5-4387-47c7-912a-c45b9670dea2",
+      "name": "Finance: Analyze & Trade",
+      "description": "Build AI agents that research financial markets, identify investment opportunities, and make data-driven trading decisions. Analyst Agent gathers market data, tracks trends, and identifies potential investment opportunities. Trader Agent uses market insights to make decisions and execute simulated trades. The Analyst Agent shares market insights with the Trader Agent, which uses them to make informed trading decisions.\nExample: One agent tracks stock trends and identifies opportunities while another executes simulated trades based on its analysis.",
+      "subtracks": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "52334a1a-db00-454a-96b4-918a36d277f5",
+      "name": "Marketing: Create & Copy",
+      "description": "Build AI agents that work together to create complete marketing campaigns with engaging visuals and compelling content. Visual Agent generates campaign images, promotional creatives, and marketing videos. Copy Agent creates matching headlines, captions, ad copy, and social media content. The Visual Agent shares creative concepts with the Copy Agent, which turns them into matching marketing content.\nExample: Give the agents a product description and get campaign visuals, social media posts, and matching ad copy.",
+      "subtracks": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "0420bfe2-3b40-476c-a96e-82ead71d3f5c",
+      "name": "Voice: Listen & Act",
+      "description": "Build AI agents that talk, listen and take action through natural voice conversations.\nThe Voice Agent handles real-time speech: it understands what the user says, detects intent and replies naturally. The Action Agent carries out the task by booking, looking up, updating or escalating. The Voice Agent passes the user's intent to the Action Agent, which completes the task and sends the result back to be spoken to the user.\nExample: A user calls to book an appointment. One agent handles the conversation while the other checks availability and confirms the booking.",
+      "subtracks": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "aee8feb6-f98f-4c56-92ff-c729f4adf0df",
+      "name": "Research: Data & Build",
+      "description": "Build AI agents that collect information, analyze data, and turn research into useful applications.\nData Agent searches the web, gathers live information, and organizes it into structured data. Builder Agent transforms the collected data into websites, dashboards, or interactive applications. The Data Agent passes its findings to the Builder Agent, which uses them to create functional, data-driven products.\nExample: One agent collects live industry data while another turns it into an interactive research dashboard.",
+      "subtracks": [],
+      "sortOrder": 4
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "922d5c90-4340-42fe-9885-ee295ad58064",
+      "companyName": "BAND",
+      "companyWebsite": "https://www.band.ai/",
+      "companyLogo": "/images/companies/band.png",
+      "companyDescription": "​BAND is an enterprise-grade interaction layer that enables humans and AI agents to collaborate seamlessly. It provides real-time communication, built-in governance, and a structured framework for managing complex multi-agent systems securely and at scale.",
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "ed652a1b-0130-45a6-9a08-0e24c6d926f1",
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "11846313-0f82-47e5-968f-5db2687a0023",
+      "companyName": "Finch",
+      "companyWebsite": "https://www.finchtech.ai",
+      "companyLogo": null,
+      "companyDescription": "Finch provides agent skills that give AI agents reusable capabilities for performing specific tasks. Skills can help make agents more useful, structured, and consistent.",
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "4b80aa57-7e8e-4702-b869-50c6d9baf975",
+      "companyName": "Lyzr",
+      "companyWebsite": "https://www.lyzr.ai/",
+      "companyLogo": "/images/companies/lyzr.jpg",
+      "companyDescription": "Build production-grade, multi-agent AI workflows for sports analytics or coaching insights using a low-code agentic framework.",
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "f8ff6ff6-39f1-402d-ae2d-d85727fca65d",
+      "companyName": "Agent37",
+      "companyWebsite": "https://www.agent37.com",
+      "companyLogo": null,
+      "companyDescription": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "988468a5-acad-435f-a6e1-0ec36f5180d9",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "AIHouse",
+      "companyWebsite": "https://www.aihouze.xyz/",
+      "companyLogo": "/images/companies/aihouse.png",
+      "companyDescription": "​AIHouse is the community layer powering this ecosystem. Built for founders, researchers, engineers, students, and AI enthusiasts, AI House creates a space where people consistently learn, share, collaborate, and grow together.",
+      "representatives": []
+    },
+    {
+      "id": "45071513-9b28-4bfc-9abe-29a810fbfc81",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "HiDevs",
+      "companyWebsite": "http://hidevs.xyz",
+      "companyLogo": null,
+      "companyDescription": "HiDevs is a Builder Intelligence Platform for the agentic era. It helps developers turn ideas into production-grade AI agents through personalized guidance, intelligent evaluation, continuous feedback and contextual memory.",
+      "representatives": []
+    }
+  ],
+  "prizes": [
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of BAND",
+      "amount": "$250 cash",
+      "currency": "USD",
+      "companyName": "BAND"
+    },
+    {
+      "placement": "first",
+      "customLabel": null,
+      "prizeName": "1 year of AdaL Pro",
+      "amount": "$240 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "second",
+      "customLabel": null,
+      "prizeName": "6 months of AdaL Pro",
+      "amount": "$120 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "third",
+      "customLabel": null,
+      "prizeName": "3 months of AdaL Pro",
+      "amount": "$60 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "AdaL Pro plan credits",
+      "amount": "$500 in credits",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Agent37",
+      "amount": "$1,500 in credits",
+      "currency": "USD",
+      "companyName": "Agent37"
+    },
+    {
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Lyzr",
+      "amount": "$250 cash + $250 AI tool credit",
+      "currency": "USD",
+      "companyName": "Lyzr"
+    }
+  ],
+  "schedule": [
+    {
+      "id": "3adf13e2-0be4-4ecb-8b59-b1bad88fc81d",
+      "startTime": "2026-11-19T22:00:00.000Z",
+      "endTime": "2026-11-19T23:00:00.000Z",
+      "topic": "Demos and judging",
+      "speakers": []
+    },
+    {
+      "id": "48a8eec7-bf91-4aab-8678-b42329e197a8",
+      "startTime": "2026-11-19T23:00:00.000Z",
+      "endTime": "2026-11-20T00:00:00.000Z",
+      "topic": "Winners and prize distribution",
+      "speakers": []
+    },
+    {
+      "id": "bfae16a4-8877-4967-be78-5dbd230b07ef",
+      "startTime": "2026-11-20T00:00:00.000Z",
+      "endTime": "2026-11-20T01:00:00.000Z",
+      "topic": "Diwali celebration and networking",
+      "speakers": []
+    }
+  ],
+  "speakers": [],
+  "judges": [
+    {
+      "username": "Merve Isler",
+      "linkedin": "https://www.linkedin.com/in/misslers/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Subash Rajaseelan",
+      "linkedin": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Jax Koh",
+      "linkedin": "https://www.linkedin.com/in/jaxkoh/",
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Anya Ozmen",
+      "linkedin": "https://www.linkedin.com/in/anyakaryaozmen/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Sarah Hatcher",
+      "linkedin": "https://www.linkedin.com/in/sarah-hatcher-ai/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Amitabh Das",
+      "linkedin": "https://www.linkedin.com/in/das-amitabh/",
+      "role": null,
+      "companyName": "Agent OS"
+    },
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Ali Amjad",
+      "linkedin": "https://www.linkedin.com/in/ali-amjad-a80732137/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Zubair Zafar",
+      "linkedin": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "NarasingaMoorthy V",
+      "linkedin": null,
+      "role": null,
+      "companyName": null
+    }
+  ],
+  "hosts": [
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Deepak Chawla",
+      "linkedin": "https://www.linkedin.com/in/deepakchawla1307/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AIHouse"
+    },
+    {
+      "username": "Rakesh Kumar",
+      "linkedin": "https://www.linkedin.com/in/rakesh-visualstrategist/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Amarachi Amaechi",
+      "linkedin": "https://www.linkedin.com/in/amaechi-amarachi/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Vaibhavi Pai",
+      "linkedin": "https://www.linkedin.com/in/vaibhavi-pai/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Lyzr"
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [],
+  "photos": [],
+  "sponsorPackages": []
+}

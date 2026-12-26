@@ -1,10 +1,13 @@
-﻿import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Plus, Trash2, Settings2, Search } from "lucide-react";
+import { EventLinksField } from "@/components/admin/EventLinksField";
+import { SyncDescriptionButton, SyncReview, SyncSources, useEventSync } from "@/components/admin/EventSync";
+import { RulesFields } from "@/components/admin/RulesFields";
 import { PasteImageField } from "@/components/admin/PasteImageField";
-import { LinkListField } from "@/components/admin/LinkListField";
 import { MultiFilterSelect, matchesAnyFilter } from "@/components/admin/MultiFilterSelect";
 import { api } from "@/lib/api";
+import { linksToEvent, type EventLink } from "@/lib/event-links";
 import { eventImageFolder, sanitizeImageBasename } from "@/lib/upload";
 import { EVENT_TYPE_LABELS } from "@/lib/utils";
 import LocationPicker from "@/components/LocationPicker";
@@ -57,9 +60,10 @@ const empty = {
   locationLng: "",
   coverImageUrl: "",
   coverPageUrl: "",
-  lumaLinks: [""] as string[],
-  eventbriteLinks: [""] as string[],
   groupLink: "",
+  rules: "",
+  submission: "",
+  judging: "",
   isPartnerEvent: false,
 };
 
@@ -68,12 +72,28 @@ export default function AdminEvents() {
   const [events, setEvents] = useState<EventRow[]>([]);
   const [form, setForm] = useState(empty);
   const [showForm, setShowForm] = useState(false);
+  const [links, setLinks] = useState<EventLink[]>([]);
+  /** The type starts as a guess; a sync may correct it until someone chooses. */
+  const [typeChosen, setTypeChosen] = useState(false);
+  /** Set once the event exists, so a second try after an error does not create it again. */
+  const createdId = useRef("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<string[]>([]);
   const [visibilityFilter, setVisibilityFilter] = useState<string[]>([]);
   const [partnerFilter, setPartnerFilter] = useState<string[]>([]);
+
+  const { isPartnerEvent: _flag, ...formText } = form;
+  const sync = useEventSync({
+    values: { ...formText, type: typeChosen ? form.type : "" },
+    links,
+    onValues: (patch) => {
+      setForm((prev) => ({ ...prev, ...patch }));
+      if (patch.type) setTypeChosen(true);
+    },
+    onLinks: setLinks,
+  });
 
   const load = async () => {
     try {
@@ -125,8 +145,7 @@ export default function AdminEvents() {
       // Always live on save — no draft/publish step
       const payload = {
         ...form,
-        lumaLinks: form.lumaLinks.map((s) => s.trim()).filter(Boolean),
-        eventbriteLinks: form.eventbriteLinks.map((s) => s.trim()).filter(Boolean),
+        ...linksToEvent(links),
         startTime: form.startTime || null,
         endTime: form.endTime || null,
         endDate: form.endDate || null,
@@ -135,10 +154,12 @@ export default function AdminEvents() {
         isPublished: true,
       };
       const created = await api<EventRow>("/api/admin/events", {
-        method: "POST",
-        body: JSON.stringify(payload),
+        method: createdId.current ? "PUT" : "POST",
+        body: JSON.stringify({ ...payload, id: createdId.current || undefined }),
       });
+      createdId.current = created.id;
       setEvents((prev) => [created, ...prev.filter((e) => e.id !== created.id)]);
+      await sync.save(created.id);
       navigate(`/admin/events/${created.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save failed");
@@ -168,9 +189,13 @@ export default function AdminEvents() {
           </p>
         </div>
         <button
-          className="btn-primary"
+          className="btn-primary shrink-0"
           onClick={() => {
             setForm(empty);
+            setLinks([]);
+            setTypeChosen(false);
+            createdId.current = "";
+            sync.reset();
             setShowForm(true);
           }}
         >
@@ -178,7 +203,7 @@ export default function AdminEvents() {
         </button>
       </div>
 
-      {error && (
+      {error && !showForm && (
         <p className="mt-4 rounded-lg border border-red-900/60 bg-red-950/40 px-3 py-2 text-sm text-red-300">
           {error}
         </p>
@@ -187,6 +212,8 @@ export default function AdminEvents() {
       {showForm && (
         <div className="card mt-6 space-y-4">
           <h2 className="font-semibold text-zinc-100">New Event</h2>
+          <EventLinksField links={links} onChange={setLinks} onSync={sync.syncLink} busy={sync.busy} />
+          <SyncSources sync={sync} />
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="label">Name *</label>
@@ -201,7 +228,10 @@ export default function AdminEvents() {
               <select
                 className="input-field"
                 value={form.type}
-                onChange={(e) => setForm({ ...form, type: e.target.value })}
+                onChange={(e) => {
+                  setForm({ ...form, type: e.target.value });
+                  setTypeChosen(true);
+                }}
               >
                 {EVENT_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -273,6 +303,7 @@ export default function AdminEvents() {
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
               />
+              <SyncDescriptionButton sync={sync} description={form.description} />
             </div>
             <div className="sm:col-span-2">
               <PasteImageField
@@ -285,22 +316,6 @@ export default function AdminEvents() {
                 syncFolders={[eventImageFolder(form.name)]}
                 syncNames={["cover", sanitizeImageBasename(form.name)]}
                 syncLabel="cover"
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <LinkListField
-                label="Luma links"
-                placeholder="https://lu.ma/..."
-                values={form.lumaLinks}
-                onChange={(lumaLinks) => setForm({ ...form, lumaLinks })}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <LinkListField
-                label="Eventbrite links"
-                placeholder="https://www.eventbrite.com/..."
-                values={form.eventbriteLinks}
-                onChange={(eventbriteLinks) => setForm({ ...form, eventbriteLinks })}
               />
             </div>
             <div className="sm:col-span-2">
@@ -323,9 +338,21 @@ export default function AdminEvents() {
               </label>
             </div>
           </div>
+          <details open={Boolean(form.rules || form.submission || form.judging) || undefined}>
+            <summary className="cursor-pointer text-sm text-brand-400 hover:underline">Rules, submission and judging</summary>
+            <div className="mt-3">
+              <RulesFields values={form as unknown as Record<string, string>} onChange={(key, value) => setForm((prev) => ({ ...prev, [key]: value }))} />
+            </div>
+          </details>
+          <SyncReview sync={sync} eventType={form.type} />
+          {error && (
+            <p role="alert" className="text-sm text-red-300">
+              {error}
+            </p>
+          )}
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={save} disabled={saving}>
-              {saving ? "Saving..." : "Save & configure details"}
+            <button className="btn-primary" onClick={save} disabled={saving || Boolean(sync.busy)}>
+              {saving ? "Saving..." : sync.count ? `Save event with ${sync.count} found rows` : "Save & configure details"}
             </button>
             <button className="btn-secondary" onClick={() => setShowForm(false)}>
               Cancel

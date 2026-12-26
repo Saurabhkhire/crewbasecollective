@@ -1,0 +1,52 @@
+{
+  "packages": [
+    {
+      "id": "a83f5c19-d1a3-4f56-9970-8cbdced3c812",
+      "slug": "ag-sponsorship-my439z0h",
+      "title": "Ag sponsorship",
+      "tagline": null,
+      "eventId": "dab2fe64-d501-4541-ae62-de744d6e7cb9",
+      "isPublished": true,
+      "tiers": [
+        {
+          "id": "f25175f6-c6e0-44ad-9f8c-d663bac74b7c",
+          "name": "Gold",
+          "amount": 1000,
+          "prizeAmount": 500,
+          "benefits": [
+            {
+              "id": "0e07f3b3-1074-4b22-b551-5d35eccb96de",
+              "title": "name",
+              "detail": null
+            },
+            {
+              "id": "f892454d-f02b-424f-a6cd-6e9a85f0d09b",
+              "title": "logo pl",
+              "detail": null
+            }
+          ]
+        },
+        {
+          "id": "541706bc-0c20-47d9-8d36-a440f9dab6f8",
+          "name": "Silver",
+          "amount": 500,
+          "prizeAmount": 250,
+          "benefits": [
+            {
+              "id": "f86c8ae1-8071-470a-a711-8e6520930b27",
+              "title": "Visible",
+              "detail": null
+            },
+            {
+              "id": "54417550-bcf0-4657-b721-4f7304fee548",
+              "title": "good",
+              "detail": null
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-12-26T07:19:38.366Z",
+      "updatedAt": "2026-12-26T07:19:38.366Z"
+    }
+  ]
+}

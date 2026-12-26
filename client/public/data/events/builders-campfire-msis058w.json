@@ -26,7 +26,12 @@
     "createdAt": "2026-07-31T09:47:07.256Z",
     "updatedAt": "2026-08-08T05:36:57.102Z",
     "lumaLink": "https://luma.com/vsl63ftr",
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -36,11 +41,11 @@
       "companyWebsite": "https://kylon.io/",
       "companyLogo": "/images/companies/kylon.png",
       "companyDescription": "​Kylon is an AI agent team that runs your entire business.",
+      "resources": [],
       "representatives": [
         {
           "username": "Christina Bowllan",
           "linkedin": "https://www.linkedin.com/in/christina-bowllan-074563177/",
-          "role": "Founding Team",
           "companyName": "Kylon"
         }
       ]
@@ -51,6 +56,7 @@
       "companyWebsite": "https://cresca.ai/",
       "companyLogo": "/images/companies/cresca.png",
       "companyDescription": "Cresca is an AI-powered relationship memory tool that helps users capture, organize, and recall important details about the people they meet, making it easier to build and maintain meaningful connections.",
+      "resources": [],
       "representatives": []
     }
   ],
@@ -66,8 +72,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -75,7 +80,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
@@ -84,8 +88,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Co Founder",
-      "companyName": "Satorial"
+      "companyName": null
     },
     {
       "username": "Kimson Doan",
@@ -93,8 +96,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Content Strategist",
-      "companyName": "Kataria Digital"
+      "companyName": null
     },
     {
       "username": "Robin Meister",
@@ -102,7 +104,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Partnership Manager",
       "companyName": "Unlimit"
     },
     {
@@ -111,8 +112,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "GTM",
-      "companyName": "Photon.codes"
+      "companyName": null
     },
     {
       "username": "Christina Bowllan",
@@ -120,7 +120,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founding Team",
       "companyName": "Kylon"
     }
   ],

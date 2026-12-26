@@ -145,6 +145,57 @@
   font-weight: 600;
 }
 
+/* cover picture behind the first slide; the scrim keeps the text readable on any photo */
+.deck-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 30%, rgba(0, 0, 0, 0.85));
+}
+
+/* past events */
+.deck-photos h2 {
+  margin-bottom: 20px;
+  font-size: clamp(28px, 3.6vw, 48px);
+}
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: clamp(120px, 31vh, 340px);
+  gap: 10px;
+}
+.deck-grid.is-1 {
+  grid-template-columns: 1fr;
+  grid-auto-rows: 62vh;
+}
+.deck-grid.is-2,
+.deck-grid.is-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.deck-grid.is-2 {
+  grid-auto-rows: clamp(200px, 56vh, 620px);
+}
+.deck-grid.is-3 img:first-child,
+.deck-grid.is-5 img:first-child {
+  grid-column: span 2;
+}
+.deck-grid.is-3 img:last-child {
+  grid-column: span 3;
+}
+.deck-grid.is-3 img:nth-child(2) {
+  grid-column: span 1;
+}
+.deck-grid img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  animation: deck-in 0.45s ease-out calc(var(--i) * 90ms) both;
+}
+
 /* all tiers: steps whose height follows the amount */
 .deck-levels h2,
 .deck-close h2 {
@@ -405,6 +456,20 @@
 }
 
 @media (max-width: 640px) {
+  .deck-backdrop {
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.25) 45%);
+  }
+  .deck-grid,
+  .deck-grid.is-4 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 22vh;
+  }
+  .deck-grid.is-3 img:nth-child(n) {
+    grid-column: span 1;
+  }
+  .deck-grid.is-3 img:first-child {
+    grid-column: span 2;
+  }
   /* steps turn into rows: names stay readable on a phone */
   .deck-steps {
     flex-direction: column;
@@ -430,7 +495,8 @@
   .deck-slide > div,
   .deck-steps button,
   .deck-bar span,
-  .deck-tier li {
+  .deck-tier li,
+  .deck-grid img {
     animation: none;
   }
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Copy, Pencil, Play, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Copy, Pencil, Play, Plus, Trash2 } from "lucide-react";
 import { PitchDeck } from "@/components/PitchDeck";
+import { PasteImageField } from "@/components/admin/PasteImageField";
 import { api } from "@/lib/api";
 import {
   formatMoney,
@@ -17,10 +18,17 @@ interface SponsorPackage {
   tagline: string | null;
   eventId: string | null;
   isPublished: boolean;
+  coverImageUrl: string | null;
+  photos: string[];
   tiers: SponsorTier[];
 }
 
-type EventOption = Omit<PackageEvent, "slug"> & { id: string; slug: string; isPublished: boolean };
+type EventOption = Omit<PackageEvent, "slug"> & {
+  id: string;
+  slug: string;
+  isPublished: boolean;
+  coverImageUrl: string | null;
+};
 
 interface FormBenefit {
   id: string;
@@ -44,6 +52,8 @@ interface Form {
   tagline: string;
   eventId: string;
   isPublished: boolean;
+  coverImageUrl: string;
+  photos: string[];
   tiers: FormTier[];
 }
 
@@ -63,6 +73,8 @@ const emptyForm = (eventId = ""): Form => ({
   tagline: "",
   eventId,
   isPublished: false,
+  coverImageUrl: "",
+  photos: [],
   tiers: [newTier()],
 });
 
@@ -74,6 +86,7 @@ function toForm(p: SponsorPackage): Form {
     ...p,
     tagline: p.tagline || "",
     eventId: p.eventId || "",
+    coverImageUrl: p.coverImageUrl || "",
     tiers: p.tiers.map((t) => ({
       id: t.id,
       name: t.name,
@@ -354,6 +367,146 @@ function TierCard({
   );
 }
 
+type Pictures = Pick<Form, "coverImageUrl" | "photos">;
+
+/** Cover of the deck and pictures from past events: uploaded, or picked from an event's gallery. */
+function DeckPictures({
+  coverImageUrl,
+  photos,
+  hasEventCover,
+  onChange,
+}: Pictures & {
+  hasEventCover: boolean;
+  /** Takes an updater, because uploads finish after other edits. */
+  onChange: (change: (prev: Pictures) => Partial<Pictures>) => void;
+}) {
+  const [galleries, setGalleries] = useState<
+    { eventId: string; eventName: string; urls: string[] }[] | null
+  >(null);
+  const [galleryId, setGalleryId] = useState("");
+  const [error, setError] = useState("");
+  const gallery = galleries?.find((g) => g.eventId === galleryId);
+
+  const openGalleries = async () => {
+    setError("");
+    try {
+      const rows = await api<NonNullable<typeof galleries>>("/api/admin/event-photos");
+      setGalleries(rows);
+      setGalleryId(rows[0]?.eventId ?? "");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load past events");
+    }
+  };
+  const toggle = (url: string) =>
+    onChange((prev) => ({
+      photos: prev.photos.includes(url) ? prev.photos.filter((x) => x !== url) : [...prev.photos, url],
+    }));
+
+  return (
+    <section className="card mt-4 space-y-6">
+      <div>
+        <PasteImageField
+          label="Cover picture"
+          imageUrl={coverImageUrl || null}
+          onImageUrl={(url) => onChange(() => ({ coverImageUrl: url }))}
+          folder="packages"
+          naming="random"
+          sync={false}
+        />
+        <p className="mt-1 text-xs text-zinc-400">
+          Fills the first slide.{hasEventCover && !coverImageUrl ? " Without one, the event cover is used." : ""}
+        </p>
+      </div>
+
+      <div>
+        <PasteImageField
+          label="Past event pictures"
+          onImageUrl={() => {}}
+          folder="packages"
+          naming="random"
+          sync={false}
+          multiple
+          onMultipleUrls={(urls) => onChange((prev) => ({ photos: [...prev.photos, ...urls] }))}
+        />
+        <p className="mt-1 text-xs text-zinc-400">
+          Shows sponsors the crowd and the place. Six pictures fill one slide.
+        </p>
+        {photos.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {photos.map((url, i) => (
+              <li key={url} className="w-36">
+                <img src={url} alt="" className="h-24 w-36 rounded-lg object-cover" />
+                <div className="flex justify-between">
+                  <IconButton
+                    label={`Move picture ${i + 1} earlier`}
+                    disabled={i === 0}
+                    onClick={() => onChange((prev) => ({ photos: move(prev.photos, i, -1) }))}
+                  >
+                    <ArrowLeft size={16} />
+                  </IconButton>
+                  <IconButton label={`Remove picture ${i + 1}`} danger onClick={() => toggle(url)}>
+                    <Trash2 size={16} />
+                  </IconButton>
+                  <IconButton
+                    label={`Move picture ${i + 1} later`}
+                    disabled={i === photos.length - 1}
+                    onClick={() => onChange((prev) => ({ photos: move(prev.photos, i, 1) }))}
+                  >
+                    <ArrowRight size={16} />
+                  </IconButton>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {!galleries ? (
+          <button type="button" className="btn-secondary mt-3" onClick={openGalleries}>
+            Pick from past events
+          </button>
+        ) : !galleries.length ? (
+          <p className="mt-3 text-sm text-zinc-400">No event has gallery photos yet.</p>
+        ) : (
+          <div className="mt-3 rounded-lg border border-zinc-800 p-3">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <label>
+                <span className="label">Pictures from</span>
+                <select className="input-field" value={galleryId} onChange={(e) => setGalleryId(e.target.value)}>
+                  {galleries.map((g) => (
+                    <option key={g.eventId} value={g.eventId}>
+                      {g.eventName} ({g.urls.length})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="button" className="btn-secondary" onClick={() => setGalleries(null)}>
+                Done
+              </button>
+            </div>
+            <div className="mt-3 grid max-h-80 grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-5">
+              {gallery?.urls.map((url, i) => (
+                <button
+                  key={url}
+                  type="button"
+                  aria-label={`Picture ${i + 1}`}
+                  aria-pressed={photos.includes(url)}
+                  className={`overflow-hidden rounded-lg border-2 ${
+                    photos.includes(url) ? "border-brand-500" : "border-transparent"
+                  }`}
+                  onClick={() => toggle(url)}
+                >
+                  <img src={url} alt="" loading="lazy" className="h-24 w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+      </div>
+    </section>
+  );
+}
+
 /**
  * List and editor for sponsor packages. With `eventId` it is the "Sponsor packages" tab of that
  * event's Manage page: only that event's packages, and new ones belong to it.
@@ -427,13 +580,17 @@ export function SponsorPackagesManager({
 
   const eventOf = (id: string | null) => events.find((e) => e.id === id) || null;
 
-  const showPreview = (p: Pick<SponsorPackage, "title" | "tagline" | "eventId" | "tiers">) => {
+  const showPreview = (
+    p: Pick<SponsorPackage, "title" | "tagline" | "eventId" | "coverImageUrl" | "photos" | "tiers">
+  ) => {
     const event = eventOf(p.eventId);
     setPreview({
       slug: "preview",
       title: p.title || "Untitled package",
       tagline: p.tagline,
       event: event && { ...event, slug: event.isPublished ? event.slug : null },
+      coverImageUrl: p.coverImageUrl || event?.coverImageUrl || null,
+      photos: p.photos,
       tiers: p.tiers.map((t) => ({ ...t, name: t.name || "Unnamed tier" })),
     });
   };
@@ -452,6 +609,8 @@ export function SponsorPackagesManager({
             tagline: form.tagline,
             eventId: form.eventId || null,
             isPublished: form.isPublished,
+            coverImageUrl: form.coverImageUrl || null,
+            photos: form.photos,
             tiers: toTiers(form),
           }),
         }
@@ -586,6 +745,13 @@ export function SponsorPackagesManager({
           </div>
         </section>
 
+        <DeckPictures
+          coverImageUrl={form.coverImageUrl}
+          photos={form.photos}
+          hasEventCover={Boolean(event?.coverImageUrl)}
+          onChange={(change) => setForm((prev) => prev && { ...prev, ...change(prev) })}
+        />
+
         <h2 className="mt-8 text-lg font-semibold text-zinc-100">Tiers</h2>
         <div className="mt-3 space-y-4">
           {form.tiers.map((tier, i) => (
@@ -641,6 +807,8 @@ export function SponsorPackagesManager({
                   title: form.title.trim(),
                   tagline: form.tagline.trim() || null,
                   eventId: form.eventId || null,
+                  coverImageUrl: form.coverImageUrl || null,
+                  photos: form.photos,
                   tiers: toTiers(form),
                 })
               }

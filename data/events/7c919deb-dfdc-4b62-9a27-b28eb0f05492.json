@@ -1,0 +1,329 @@
+{
+  "event": {
+    "id": "7c919deb-dfdc-4b62-9a27-b28eb0f05492",
+    "slug": "diwali-festiverse-the-agent-to-agent-hackathon-india-edition-my4b9vss",
+    "name": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
+    "type": "hackathon",
+    "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Banglore for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together India sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Lyzr, AdaL, Finch, and Band.\n\nHow the hackathon works\nThe initial build and evaluation phase takes place completely online. Based on final submissions, only the top 10 shortlisted teams will be invited to the offline finale at OJone, Bengaluru on 5 December, where they will demo their multi-agent systems live in front of the jury.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
+    "theme": null,
+    "dayLabel": "Sat, Dec 5",
+    "eventDate": "2026-12-05",
+    "endDate": null,
+    "startTime": "17:00",
+    "endTime": "21:00",
+    "location": "OJone Building, 72, Service Rd, LRDE Layout, Doddanekundi, Marathahalli, Bengaluru, Karnataka 560037, India",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/pmntx4p4"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": "- Registration: 10 Nov 2026, 9:00 AM IST (register on the HiDevs platform)\n- Architecture Copilot (optional): 10 Nov 2026, 9:00 AM IST\n- Dr. Agent repo evaluation: 10 Nov 2026, 9:00 AM IST\n- Final submission deadline: 2 Dec 2026, 10:00 PM IST\n- Top finalists announced: 3 Dec 2026, 10:00 PM IST\n- Live finale: 5 Dec 2026 at OJone, Bengaluru",
+    "judging": "The top 10 teams from the online round demo live in front of the jury at the finale.",
+    "groupLink": null,
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.132Z",
+    "updatedAt": "2026-12-26T11:03:31.148Z",
+    "lumaLink": "https://luma.com/pmntx4p4",
+    "eventbriteLink": null
+  },
+  "tracks": [
+    {
+      "id": "a8411375-8c4f-4814-a693-369b14e742ee",
+      "name": "Security: Attack & Defend",
+      "description": "Build AI agents that simulate cyberattacks and defend systems against potential threats in a controlled environment.\nRed Agent identifies vulnerabilities, tests system defenses, and exposes security weaknesses. Blue Agent detects threats, analyzes vulnerabilities, and strengthens system security. The Red Agent shares its findings with the Blue Agent, which uses them to detect threats and improve system defenses.\nExample: One agent attempts to breach a test application while the other detects the attack and recommends security fixes.",
+      "subtracks": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "df27ff6a-7694-4a82-9807-a6eaae5f4e68",
+      "name": "Finance: Analyze & Trade",
+      "description": "Build AI agents that research financial markets, identify investment opportunities, and make data-driven trading decisions. Analyst Agent gathers market data, tracks trends, and identifies potential investment opportunities. Trader Agent uses market insights to make decisions and execute simulated trades. The Analyst Agent shares market insights with the Trader Agent, which uses them to make informed trading decisions.\nExample: One agent tracks stock trends and identifies opportunities while another executes simulated trades based on its analysis.",
+      "subtracks": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "744ba8f7-4bd2-4949-a2ee-a5f5e15f128f",
+      "name": "Marketing: Create & Copy",
+      "description": "Build AI agents that work together to create complete marketing campaigns with engaging visuals and compelling content. Visual Agent generates campaign images, promotional creatives, and marketing videos. Copy Agent creates matching headlines, captions, ad copy, and social media content. The Visual Agent shares creative concepts with the Copy Agent, which turns them into matching marketing content.\nExample: Give the agents a product description and get campaign visuals, social media posts, and matching ad copy.",
+      "subtracks": [],
+      "sortOrder": 2
+    },
+    {
+      "id": "78cef080-98f3-4ff3-9a6b-eb045a14f01b",
+      "name": "Voice: Listen & Act",
+      "description": "Build AI agents that talk, listen and take action through natural voice conversations.\nThe Voice Agent handles real-time speech: it understands what the user says, detects intent and replies naturally. The Action Agent carries out the task by booking, looking up, updating or escalating. The Voice Agent passes the user's intent to the Action Agent, which completes the task and sends the result back to be spoken to the user.\nExample: A user calls to book an appointment. One agent handles the conversation while the other checks availability and confirms the booking.",
+      "subtracks": [],
+      "sortOrder": 3
+    },
+    {
+      "id": "9c338ec3-60bd-49ff-9c5a-c676af6e7b42",
+      "name": "Research: Data & Build",
+      "description": "Build AI agents that collect information, analyze data, and turn research into useful applications.\nData Agent searches the web, gathers live information, and organizes it into structured data. Builder Agent transforms the collected data into websites, dashboards, or interactive applications. The Data Agent passes its findings to the Builder Agent, which uses them to create functional, data-driven products.\nExample: One agent collects live industry data while another turns it into an interactive research dashboard.",
+      "subtracks": [],
+      "sortOrder": 4
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "e0223959-44c7-476a-aaed-8b5186127414",
+      "companyId": "aeeb497e-4490-41cc-a99b-fabafb9de69d",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "9ee49fec-c32e-476b-b541-76a61b4d5994",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "fbd41653-f34b-424d-ad90-34d629194f45",
+      "companyId": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 2,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "9195af91-43c1-414f-83bb-96b1d027ded5",
+      "companyId": "d23c3043-0393-4395-8740-5531f3e4e190",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 3,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "b0e35e24-bc0d-40a0-b2a3-9909b2eb6856",
+      "companyId": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 4,
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "17347a70-528e-47d9-84c4-c4f4fba43a56",
+      "companyId": "882365e2-3fe6-4f5b-895c-3a9b7e92148e",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "representatives": []
+    },
+    {
+      "id": "f795610d-ad10-4259-845e-62075a0b1d6c",
+      "companyId": "9dc1b8a9-6d85-422a-b3cc-adeff42e5646",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "representatives": []
+    }
+  ],
+  "prizes": [
+    {
+      "id": "d75290d3-d28d-4dda-947b-6d3e0c99b7bb",
+      "trackId": null,
+      "sponsorId": "e0223959-44c7-476a-aaed-8b5186127414",
+      "companyId": "aeeb497e-4490-41cc-a99b-fabafb9de69d",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of BAND",
+      "amount": "$250 cash",
+      "currency": "USD",
+      "sortOrder": 0
+    },
+    {
+      "id": "46cfc17f-7079-4a2e-86e6-3d1744e906cd",
+      "trackId": null,
+      "sponsorId": "9ee49fec-c32e-476b-b541-76a61b4d5994",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "first",
+      "customLabel": null,
+      "prizeName": "1 year of AdaL Pro",
+      "amount": "$240 value",
+      "currency": "USD",
+      "sortOrder": 1
+    },
+    {
+      "id": "4b5c7eb7-f8d2-42a2-ad86-74066ffe8deb",
+      "trackId": null,
+      "sponsorId": "9ee49fec-c32e-476b-b541-76a61b4d5994",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "second",
+      "customLabel": null,
+      "prizeName": "6 months of AdaL Pro",
+      "amount": "$120 value",
+      "currency": "USD",
+      "sortOrder": 2
+    },
+    {
+      "id": "f847d984-00e0-4ee9-bc90-909fdd0c31bb",
+      "trackId": null,
+      "sponsorId": "9ee49fec-c32e-476b-b541-76a61b4d5994",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "third",
+      "customLabel": null,
+      "prizeName": "3 months of AdaL Pro",
+      "amount": "$60 value",
+      "currency": "USD",
+      "sortOrder": 3
+    },
+    {
+      "id": "e53aa4ab-67a5-40a8-a7ad-af0e489178e3",
+      "trackId": null,
+      "sponsorId": "9ee49fec-c32e-476b-b541-76a61b4d5994",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "AdaL Pro plan credits",
+      "amount": "$500 in credits",
+      "currency": "USD",
+      "sortOrder": 4
+    },
+    {
+      "id": "8f2a3e04-6bff-41dc-9a0a-c899dd6bc9c1",
+      "trackId": null,
+      "sponsorId": "b0e35e24-bc0d-40a0-b2a3-9909b2eb6856",
+      "companyId": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Agent37",
+      "amount": "$200 cash + $1,500 in credits",
+      "currency": "USD",
+      "sortOrder": 5
+    },
+    {
+      "id": "5fd02961-e3ba-40b2-8469-1ff72f957f26",
+      "trackId": null,
+      "sponsorId": "9195af91-43c1-414f-83bb-96b1d027ded5",
+      "companyId": "d23c3043-0393-4395-8740-5531f3e4e190",
+      "placement": "winning",
+      "customLabel": null,
+      "prizeName": "Best use of Lyzr",
+      "amount": "$250 cash + $250 AI tool credit",
+      "currency": "USD",
+      "sortOrder": 6
+    }
+  ],
+  "schedule": [
+    {
+      "id": "c0a40e89-be3c-411e-ba75-e2343b8fe0e1",
+      "startTime": "2026-12-06T01:00:00.000Z",
+      "endTime": "2026-12-06T02:00:00.000Z",
+      "topic": "Demos and judging",
+      "sortOrder": 0,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "b2f8c233-8bd0-4652-a752-f74aa2fdea88",
+      "startTime": "2026-12-06T02:00:00.000Z",
+      "endTime": "2026-12-06T03:00:00.000Z",
+      "topic": "Winners and prize distribution",
+      "sortOrder": 1,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "86791b3d-6040-4f72-974e-b73a5e002a13",
+      "startTime": "2026-12-06T03:00:00.000Z",
+      "endTime": "2026-12-06T04:00:00.000Z",
+      "topic": "Diwali celebration and networking",
+      "sortOrder": 2,
+      "isSkipped": false,
+      "speakers": []
+    }
+  ],
+  "speakers": [],
+  "judges": [],
+  "hosts": [
+    {
+      "id": "ee81dd3a-23c7-40a3-8e53-8bc61fe68775",
+      "userId": "96b0389e-2b86-46eb-975d-7302a06f6b83",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "f3791c25-2718-4e5e-a249-5efa5f239ab5",
+      "userId": "b939a155-68e5-4bd1-9136-a0f8813a423e",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "777ef274-f812-4654-a58f-3393933584e1",
+      "userId": "aa17a635-9aeb-47a8-afd6-36535384366c",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "7a08e27b-be54-465f-b79d-97f207995bdd",
+      "userId": "7b4f66e1-5e37-4295-a547-832cede5f135",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "925cc545-5ecb-4970-b665-ab7d8ac74663",
+      "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "31876fab-93ae-4615-b7f3-5f1efc067374",
+      "userId": "168a2323-d30e-4bd6-93e2-abaad08452de",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    }
+  ],
+  "associated": [],
+  "staffRoles": [],
+  "links": [],
+  "photos": [],
+  "liveState": null
+}

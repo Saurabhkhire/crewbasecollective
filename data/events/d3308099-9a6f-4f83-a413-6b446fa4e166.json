@@ -1,0 +1,470 @@
+{
+  "event": {
+    "id": "d3308099-9a6f-4f83-a413-6b446fa4e166",
+    "slug": "yc-agent-builder-demo-night-my4b9vn1",
+    "name": "YC Agent Builder Demo Night",
+    "type": "pitch_competition",
+    "description": "If you are an early-stage founder building AI agents, come spend an evening in San Francisco with other founders doing the same.\nFounders will pitch what they are building, show their agent at work, and take questions from the judges. The rest of the night is for meeting people working on the same problems you are.\n\nWant to pitch? Pick the \"Founder, applying to pitch\" ticket, and we will reach out to finalists before December 5.\n\nPitch formats\nMain stage pitch (5 minutes): about 2 minutes to pitch, with a hard stop at 3, then 2 minutes of live questions from the judges and the room.\nLightning pitch (1 minute): one minute to show what you are building and where it is headed. Open to builders at every stage, from first prototype to paying customers.",
+    "theme": null,
+    "dayLabel": "Thu, Dec 10",
+    "eventDate": "2026-12-10",
+    "endDate": null,
+    "startTime": "17:00",
+    "endTime": "20:00",
+    "location": "SoMa, San Francisco, CA",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": "/images/covers/yc-agentic-demo-night.png",
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/jrphacta"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": "Our judges pick the main stage teams for strong traction, a sharp insight or big potential.",
+    "groupLink": null,
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:30.925Z",
+    "updatedAt": "2026-12-26T11:03:31.052Z",
+    "lumaLink": "https://luma.com/jrphacta",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [
+    {
+      "id": "f2130944-3416-4092-99f6-a92e0af430d2",
+      "companyId": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "resources": [
+        {
+          "label": "Get up to $3,000 in Agent37 credits",
+          "url": "https://cal.com/team/agent37/cloud"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "d5b25bfb-0b91-4a84-a0ca-6979415afd82",
+      "companyId": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "resources": [
+        {
+          "label": "Apply for 12 months free",
+          "url": "https://autheco.atlassian.net/servicedesk/customer/portal/4/group/9/create/53"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "110d9795-eac8-4d58-9266-86c4ec4c6b12",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "personId": null,
+      "status": "confirmed",
+      "sortOrder": 2,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "4dd541ad-95fc-4ca8-8bf4-22dd890e35a2",
+      "companyId": "1439b760-5c6b-49e4-b8cd-03d76204676a",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "representatives": []
+    },
+    {
+      "id": "0f7973a9-3871-4f49-ad8e-c2282b012d2d",
+      "companyId": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "representatives": []
+    },
+    {
+      "id": "1a5435d5-da35-40f8-93b6-5e29474246f2",
+      "companyId": "621d61fe-1b67-4743-b16a-240c163a59bf",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 2,
+      "representatives": []
+    },
+    {
+      "id": "6a4fe936-3118-4a0d-a945-ff7e3c8fe895",
+      "companyId": "f07e1e6b-c801-4137-8fb6-1c3a689e5519",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 3,
+      "representatives": []
+    },
+    {
+      "id": "39d83687-81de-4877-9be0-b9fb88748f82",
+      "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 4,
+      "representatives": []
+    },
+    {
+      "id": "e7767e09-1c25-4d46-b7c7-25ed16a4910b",
+      "companyId": "7fc8e3a0-0852-4744-8c81-3379a24061e9",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 5,
+      "representatives": []
+    },
+    {
+      "id": "8d0d9253-003f-4504-b9d2-54163e07278c",
+      "companyId": "9df9877e-e9fb-47d1-9cde-8853924ca375",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 6,
+      "representatives": []
+    },
+    {
+      "id": "21eb38c1-7bf1-432f-92e0-3e37796a34d0",
+      "companyId": "639dff36-56e2-4c49-8708-c6e6572a2319",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 7,
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [
+    {
+      "id": "059af2b4-c30d-482f-8c99-92fd0dfac43e",
+      "startTime": "2026-12-11T01:00:00.000Z",
+      "endTime": "2026-12-11T01:30:00.000Z",
+      "topic": "Doors open, pizza, drinks and networking",
+      "sortOrder": 0,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "88247ca9-7c36-4f24-ac01-9f5fd4c7a443",
+      "startTime": "2026-12-11T01:30:00.000Z",
+      "endTime": "2026-12-11T01:35:00.000Z",
+      "topic": "Welcome from Agent37",
+      "sortOrder": 1,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "7f6ee2bc-c857-49e2-bd59-3aedc9805285",
+      "startTime": "2026-12-11T01:35:00.000Z",
+      "endTime": "2026-12-11T02:05:00.000Z",
+      "topic": "Fireside chat: What investors want from AI agent companies right now",
+      "sortOrder": 2,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "73f0eac8-da9e-4e85-8f72-0ec845138858",
+      "startTime": "2026-12-11T02:05:00.000Z",
+      "endTime": "2026-12-11T03:05:00.000Z",
+      "topic": "Main stage founder pitches",
+      "sortOrder": 3,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "952a9a98-c7bb-4e48-a9c9-b800e7931204",
+      "startTime": "2026-12-11T03:05:00.000Z",
+      "endTime": "2026-12-11T03:15:00.000Z",
+      "topic": "Lightning round, judges decide",
+      "sortOrder": 4,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "3b67357b-e18d-4b5b-a1cc-59723e792108",
+      "startTime": "2026-12-11T03:15:00.000Z",
+      "endTime": "2026-12-11T03:25:00.000Z",
+      "topic": "Prizes and winners",
+      "sortOrder": 5,
+      "isSkipped": false,
+      "speakers": []
+    },
+    {
+      "id": "0e88d9f0-643a-4bee-8d7a-f0962b0e3b5c",
+      "startTime": "2026-12-11T03:25:00.000Z",
+      "endTime": "2026-12-11T04:00:00.000Z",
+      "topic": "Networking",
+      "sortOrder": 6,
+      "isSkipped": false,
+      "speakers": []
+    }
+  ],
+  "speakers": [
+    {
+      "id": "a072b17a-a8c7-4299-9e08-574fffeddd41",
+      "userId": "9e5f6a8a-536a-41e4-9a48-2ac3e501aacd",
+      "topic": "Fireside chat: What investors want from AI agent companies right now",
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "c7c9491e-c968-4ab6-b34d-4f8008c8326d",
+      "userId": "59823d13-260b-41ea-868e-2ce37d4148ad",
+      "topic": "Fireside chat moderator",
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "4b271cbf-4232-4fda-95d5-40ab43a2a658",
+      "userId": "8f269e57-6a68-4559-99bd-041636cc1693",
+      "topic": "Main stage pitch: Hypersocial (HyperCoder)",
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "bef7dfb6-473d-4679-ab59-aacce6233cf5",
+      "userId": "96ed50fd-d93b-4c6e-ab21-6107eb463ae4",
+      "topic": "Main stage pitch: Blaze",
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "1e5b1df3-aeb5-4582-b770-9a3ba910191b",
+      "userId": "ab06bb92-0612-4bbb-943c-d742affcd5f2",
+      "topic": "Main stage pitch: LedgerUp",
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "4ca03885-a703-4395-a3ef-bf764367ae4d",
+      "userId": "df47b23d-c5b6-4a73-ac4b-90fcfa2d5141",
+      "topic": "Main stage pitch: Echo",
+      "status": "confirmed",
+      "sortOrder": 5
+    },
+    {
+      "id": "0720bc86-87e0-4613-927f-c1cbc71626bc",
+      "userId": "322618e2-05ca-4da5-86cd-5fd1a30caad4",
+      "topic": "Main stage pitch: Wasmer",
+      "status": "confirmed",
+      "sortOrder": 6
+    },
+    {
+      "id": "66f9a7be-5017-4407-a3f6-ca7864e38a83",
+      "userId": "7cda97d8-1591-492c-a2d6-7c5689ee810c",
+      "topic": "Main stage pitch: Composal",
+      "status": "confirmed",
+      "sortOrder": 7
+    },
+    {
+      "id": "63f38f67-dd98-4e48-9eb1-2342c542b390",
+      "userId": "1194e3e8-6c6b-4803-a018-9a44a16b4a9c",
+      "topic": "Main stage pitch: Quivly",
+      "status": "confirmed",
+      "sortOrder": 8
+    },
+    {
+      "id": "3af5790f-60d8-4b23-b313-575c24edabe8",
+      "userId": "66322d30-e5c8-4fc9-9379-7cfd4cedafff",
+      "topic": "Main stage pitch: Minerva",
+      "status": "confirmed",
+      "sortOrder": 9
+    },
+    {
+      "id": "7500e72d-4e31-443a-88e3-6f2aa2f1ac20",
+      "userId": "91dad58b-d131-4396-85ea-2428a5ab2df8",
+      "topic": "Main stage pitch: NitroLens AI",
+      "status": "confirmed",
+      "sortOrder": 10
+    },
+    {
+      "id": "6f36e816-5284-44b5-b9e5-32cf160f9ae8",
+      "userId": "4d920f21-7110-4d6f-a584-edda483e3a84",
+      "topic": "Main stage pitch: Alphie",
+      "status": "confirmed",
+      "sortOrder": 11
+    },
+    {
+      "id": "27c3ae86-1453-42bd-be5a-4082e04cc4fe",
+      "userId": "f4f4a617-7b7a-4832-8377-6a9e276f30c4",
+      "topic": "Main stage pitch: SobelAI",
+      "status": "confirmed",
+      "sortOrder": 12
+    },
+    {
+      "id": "7ecbed86-7868-4a81-91fb-fde26a1facee",
+      "userId": "93e27b79-9ced-4e9b-a527-77e90354763e",
+      "topic": "Main stage pitch: Buivo",
+      "status": "confirmed",
+      "sortOrder": 13
+    },
+    {
+      "id": "7606cd5b-c070-4528-afd4-4fda6a68d916",
+      "userId": "fbe2300f-5be4-4016-b8fd-fc9928953cf5",
+      "topic": "Main stage pitch: xulux",
+      "status": "confirmed",
+      "sortOrder": 14
+    },
+    {
+      "id": "0a5eb89f-9847-4620-843b-31a014dee870",
+      "userId": "4f49de03-82f4-4cbd-b648-674806c4657a",
+      "topic": "Main stage pitch: Bitewise",
+      "status": "confirmed",
+      "sortOrder": 15
+    }
+  ],
+  "judges": [
+    {
+      "id": "e72d10f0-a671-4366-95ec-c1a88b66e533",
+      "userId": "9e5f6a8a-536a-41e4-9a48-2ac3e501aacd",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "e1d7c65f-79d7-4fc9-8ecd-b07ff0ccd5f5",
+      "userId": "fde6ab8d-fd32-43cb-89d1-3c695fb2375f",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "d8dc59ee-ba1f-437d-bdaf-d2c804453899",
+      "userId": "2234c8fa-c0d5-41f1-b042-05478fe10ef3",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "7e055612-701d-48c0-9c48-1e3ce1d34b0c",
+      "userId": "f10b52b4-66e4-45dd-8ce2-13d1ffae2c3b",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "3d947133-05f4-4ab4-80f8-19c956530088",
+      "userId": "13511e40-7954-49b4-b052-99c3fdb4c400",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "5c5f3058-ae66-4167-ba55-5dc2af4b6dc7",
+      "userId": "5c6ab865-942f-4dc4-a256-c4927c8c85a2",
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    }
+  ],
+  "hosts": [
+    {
+      "id": "f2364050-50cf-411a-8c56-b2f0dca23214",
+      "userId": "96b0389e-2b86-46eb-975d-7302a06f6b83",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "df83ab8c-4be3-4ee5-95f5-fac7b38b0856",
+      "userId": "7b4f66e1-5e37-4295-a547-832cede5f135",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "1819f5f2-8051-4f3f-8044-91c16a1f397c",
+      "userId": "f10b52b4-66e4-45dd-8ce2-13d1ffae2c3b",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "cab4188b-13c1-4209-9773-eb02366b7a6b",
+      "userId": "2234c8fa-c0d5-41f1-b042-05478fe10ef3",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "b30abd91-73fe-4fdf-8a5d-c115d9e37ecd",
+      "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "291d055a-649c-4421-8b11-02d463cbcc53",
+      "userId": "6d4f7208-29cf-4c48-bfe1-251f043a891c",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 5
+    },
+    {
+      "id": "02137d90-0ff0-482c-add2-dca9a9cdf7ae",
+      "userId": "d51b9790-f420-4820-b1ed-034f5e1c7209",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 6
+    },
+    {
+      "id": "a4a1e0ac-f09f-4ad6-8a16-68b34bde6f47",
+      "userId": "4450b872-09cb-4f64-87a6-268c9b3ca160",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 7
+    }
+  ],
+  "associated": [],
+  "staffRoles": [],
+  "links": [],
+  "photos": [],
+  "liveState": null
+}

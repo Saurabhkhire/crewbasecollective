@@ -16,7 +16,7 @@
 
 1. `npm run dev:cms` (or `dev:all`)
 2. Open http://localhost:5174/admin
-3. **Events** → create an event (name, type, date) → open it → fill tabs (basics, tracks, sponsors, partners, prizes, schedule, speakers, judges, hosts, volunteers, associated, people, links, photos)
+3. **Events** → create an event (name, type, date) → open it → fill tabs (basics, tracks, sponsors, hosts, partners, prizes, schedule, speakers, judges, hosted by, volunteers, associated, people, links, photos)
 4. **Sponsors & Partners** → companies + logos. **People** → directory + role assignments
 5. Every save writes `data/` and rebuilds `client/public/data` + `client/public/images` immediately
 6. Check the public view at http://localhost:5173 (run `npm run dev` or `dev:all`)
@@ -101,9 +101,24 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 
 1. For one event: Events → **Manage** → **Sponsor packages** tab. For a generic package: **Sponsor Packages** in the menu
 2. For each tier: name, amount, split between prizes and operation costs (slider or dollars), and benefit blocks
-3. **Preview deck** plays it with unsaved changes included
-4. Tick **Show in public** (in the editor or directly in the list; untick to hide it again), then `npm run publish:content`
-5. Send sponsors `/packages/{slug}`. Upcoming events also get a "Sponsor this event" button on their page
+3. Add a cover picture and past event pictures (upload, paste or pick from an event)
+4. **Preview deck** plays it with unsaved changes included
+5. Tick **Show in public** (in the editor or directly in the list; untick to hide it again), then `npm run publish:content`
+6. Send sponsors `/packages/{slug}`. Event packages also show as "Sponsor deck" on the event page; generic ones only at `/packages`
+
+---
+
+## WF-13 — Fill an event from its page (Sync)
+
+1. **Add Event**, or **Manage** → **Basics**. Under **Event page links** pick the source (Luma, Eventbrite, one from Settings, or **Other…** and type a name) and paste the address. Add as many links as needed
+2. Press **Sync** on a link. Empty fields are filled; what you wrote stays, with the page's version offered next to it
+3. Or write the description and press **Sync from description**; or open **Paste text or use a CSV / Excel file**
+   Rules, submission and judging texts fill their own boxes. A person's job title is never saved; their organization is only a choice from saved or found companies
+4. Check **Found by sync** (sponsors, hosts, judges, schedule…), then save the event. Only ticked rows are added
+5. Sync again any time: what is already on the event is skipped, and companies and people are matched to saved ones by name, website, LinkedIn or email
+6. Add logos and pictures by hand
+
+More sources for the list: **Settings → Event link sources**.
 
 ---
 

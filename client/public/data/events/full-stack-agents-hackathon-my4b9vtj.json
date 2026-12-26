@@ -1,0 +1,339 @@
+{
+  "event": {
+    "id": "00cd4500-a71a-41bb-9f41-917f14d734a9",
+    "slug": "full-stack-agents-hackathon-my4b9vtj",
+    "name": "Full-Stack Agents Hackathon",
+    "type": "hackathon",
+    "description": "Most agents today can talk. Fewer can produce real output, operate real software, and carry context from one session to the next. This hackathon is about building agents that do all three.\n\nBuild a working prototype in one of three tracks: generative video, browser automation, or persistent memory. The day opens with a hands-on technical session on AdaL, the agentic video editor every team will build on. Projects are evaluated by a panel of judges.\n\nWhat to bring\nYour laptop and an idea, or come ready to find one (and a team) on the spot.",
+    "theme": null,
+    "dayLabel": "Fri, Nov 13",
+    "eventDate": "2026-11-13",
+    "endDate": null,
+    "startTime": "14:00",
+    "endTime": "21:00",
+    "location": "FOCUS Innovation Studio, 181 2nd St, San Francisco, CA 94105",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": null,
+    "coverPageUrl": null,
+    "lumaLinks": [
+      "https://luma.com/adalagent-i97q"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": "- Teams of 1 to 4. Solo builders are welcome, and teams can form on site.\n- All projects must be built with AdaL. Create a demo video showcasing your project for the presentation.\n- Other tools can also be used.\n- All code must be written during the event. Existing libraries and APIs are fine.",
+    "submission": "Submit a public repo link and a demo of no more than 2 minutes before 8:00 PM.",
+    "judging": null,
+    "groupLink": "https://discord.gg/NK6pqXJnNf",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-26T11:03:31.159Z",
+    "updatedAt": "2026-12-26T11:03:31.196Z",
+    "lumaLink": "https://luma.com/adalagent-i97q",
+    "eventbriteLink": null
+  },
+  "tracks": [
+    {
+      "id": "5a2ae0bc-b44a-4e00-80b5-9ef6871e43c5",
+      "name": "AI Video Creation: From Idea to Final Cut",
+      "description": "Build an agent that takes a brief and produces a finished video. It should handle the script, scene generation, voiceover and edit as one end-to-end pipeline.\nExample: Build a video creation agent that takes a product idea, writes a script, generates scenes, adds voiceovers, and produces a ready-to-share video.",
+      "subtracks": [],
+      "sortOrder": 0
+    },
+    {
+      "id": "c5f28d5f-e662-4f3e-88f3-1abe72cf6118",
+      "name": "Browser Automation: Let Agents Do the Browsing",
+      "description": "Build an agent that operates the web on a user's behalf: navigating multi-step flows, extracting structured data, and completing forms reliably across sites. Go-to-market workflows like account research, lead enrichment and CRM updates are fair game.\nExample: Build an agent that discovers relevant events, compares details across websites, fills out registration forms, and helps complete sign-ups.",
+      "subtracks": [],
+      "sortOrder": 1
+    },
+    {
+      "id": "a08e2909-7067-4ebc-a1e2-07accf865156",
+      "name": "Agent Memory: Give Your Agents the Ability to Remember",
+      "description": "Build a memory layer that persists across sessions and across models, keeping decisions, preferences and project history as the agent switches between providers.\nExample: Build a shared memory system that lets you switch between AI models while preserving project history, preferences, decisions, and previous work.",
+      "subtracks": [],
+      "sortOrder": 2
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "b5a99ab8-744f-44c8-8718-801dad7877e6",
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "resources": [
+        {
+          "label": "Download AdaL Desktop",
+          "url": "https://adalagent.ai/download"
+        },
+        {
+          "label": "Launch video library",
+          "url": "https://adalagent.ai/launch-library"
+        }
+      ],
+      "representatives": []
+    },
+    {
+      "id": "6b087be3-c29c-4ae6-a810-6b25b2f9adc2",
+      "companyName": "Glasser",
+      "companyWebsite": "https://glasser.ai/",
+      "companyLogo": "/images/companies/glasser.jpg",
+      "companyDescription": null,
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "231446fc-45bc-466c-b666-ef58d304a753",
+      "companyName": "Finch",
+      "companyWebsite": "https://www.finchtech.ai",
+      "companyLogo": null,
+      "companyDescription": "Finch provides agent skills that give AI agents reusable capabilities for performing specific tasks. Skills can help make agents more useful, structured, and consistent.",
+      "resources": [],
+      "representatives": []
+    },
+    {
+      "id": "91bedad1-3865-4bcb-a133-5b311d555844",
+      "companyName": "Tenki",
+      "companyWebsite": "https://tenki.cloud/",
+      "companyLogo": "/images/companies/tenki.jpg",
+      "companyDescription": null,
+      "resources": [],
+      "representatives": []
+    }
+  ],
+  "partners": [
+    {
+      "id": "67e4c37c-1ba5-4209-88b3-dab3aae8ba2f",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "AdaL",
+      "companyWebsite": "https://adalagent.ai/",
+      "companyLogo": "/images/companies/adal.jpg",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "77100899-a9c3-4194-806e-ef3486fa3046",
+      "partnerType": "venue",
+      "customType": null,
+      "companyName": "Innovation Properties Group",
+      "companyWebsite": "https://ipgsf.com",
+      "companyLogo": null,
+      "companyDescription": "Innovation Properties Group (IPG) is a San Francisco-based commercial real estate firm that helps startups and growing companies find spaces for their next chapter. With deep Bay Area expertise across AI, robotics, technology, and life sciences, IPG guides clients through site selection, lease negotiations, and expansion planning.",
+      "representatives": []
+    },
+    {
+      "id": "014ca815-9e23-4c0b-a2a6-137d377495c7",
+      "partnerType": "venue",
+      "customType": null,
+      "companyName": "FOCUS Innovation Studio",
+      "companyWebsite": "https://focus-sf.com",
+      "companyLogo": null,
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "6eba529e-4d07-438e-9c00-e0ced2a53e86",
+      "partnerType": "community",
+      "customType": null,
+      "companyName": "BuildClub",
+      "companyWebsite": "https://buildclub.ai/",
+      "companyLogo": "/images/companies/buildclub.png",
+      "companyDescription": null,
+      "representatives": []
+    }
+  ],
+  "prizes": [
+    {
+      "placement": "first",
+      "customLabel": null,
+      "prizeName": "1 year of AdaL Pro",
+      "amount": "$200 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "second",
+      "customLabel": null,
+      "prizeName": "6 months of AdaL Pro",
+      "amount": "$120 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    },
+    {
+      "placement": "third",
+      "customLabel": null,
+      "prizeName": "3 months of AdaL Pro",
+      "amount": "$60 value",
+      "currency": "USD",
+      "companyName": "AdaL"
+    }
+  ],
+  "schedule": [
+    {
+      "id": "03a68cfe-e1fb-47eb-9169-78c3c5320f1f",
+      "startTime": "2026-11-13T22:00:00.000Z",
+      "endTime": "2026-11-13T23:00:00.000Z",
+      "topic": "Check-in and team formation",
+      "speakers": []
+    },
+    {
+      "id": "9bff63aa-b314-45d4-be2d-74b200559d29",
+      "startTime": "2026-11-13T23:00:00.000Z",
+      "endTime": "2026-11-14T00:00:00.000Z",
+      "topic": "Technical session: building agents with AdaL",
+      "speakers": []
+    },
+    {
+      "id": "62d901ad-ecb7-46f0-861c-0aeb613f3c87",
+      "startTime": "2026-11-14T00:00:00.000Z",
+      "endTime": "2026-11-14T03:00:00.000Z",
+      "topic": "Hacking",
+      "speakers": []
+    },
+    {
+      "id": "c4d17fec-f779-455b-bd64-0075ff77104c",
+      "startTime": "2026-11-14T03:00:00.000Z",
+      "endTime": "2026-11-14T04:00:00.000Z",
+      "topic": "Submissions close, judging",
+      "speakers": []
+    },
+    {
+      "id": "66e96cc5-165c-4cbb-bf6b-debf9f3ffdf2",
+      "startTime": "2026-11-14T04:00:00.000Z",
+      "endTime": "2026-11-14T05:00:00.000Z",
+      "topic": "Finalist demos and awards",
+      "speakers": []
+    }
+  ],
+  "speakers": [],
+  "judges": [
+    {
+      "username": "Merve Isler",
+      "linkedin": "https://www.linkedin.com/in/misslers/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Pratima Garg",
+      "linkedin": "https://www.linkedin.com/in/pratima-garg/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Jax Koh",
+      "linkedin": "https://www.linkedin.com/in/jaxkoh/",
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Ali Amjad",
+      "linkedin": "https://www.linkedin.com/in/ali-amjad-a80732137/",
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Zubair Zafar",
+      "linkedin": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "NarasingaMoorthy V",
+      "linkedin": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Adnan Mohammed",
+      "linkedin": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Abhishek Garg",
+      "linkedin": "https://www.linkedin.com/in/abhishek-garg-growth/",
+      "role": null,
+      "companyName": null
+    }
+  ],
+  "hosts": [
+    {
+      "username": "Saurabh Khire",
+      "linkedin": "https://www.linkedin.com/in/saurabhkhire",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Jax Koh",
+      "linkedin": "https://www.linkedin.com/in/jaxkoh/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Aria Shi",
+      "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "AdaL"
+    },
+    {
+      "username": "Ivan Smiljanic",
+      "linkedin": "https://www.linkedin.com/in/ivansmiljanic/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Innovation Properties Group"
+    },
+    {
+      "username": "Scarlett Xiao",
+      "linkedin": "https://www.linkedin.com/in/xiaog100",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Glasser"
+    },
+    {
+      "username": "Annie Liao",
+      "linkedin": "https://www.linkedin.com/in/annieliaoo/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "BuildClub"
+    },
+    {
+      "username": "Abhishek Garg",
+      "linkedin": "https://www.linkedin.com/in/abhishek-garg-growth/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Sahar Mor",
+      "linkedin": "​ https://www.linkedin.com/in/sahar-mor",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Bond AI"
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [],
+  "photos": [],
+  "sponsorPackages": []
+}

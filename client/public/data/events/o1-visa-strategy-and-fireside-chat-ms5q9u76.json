@@ -24,7 +24,12 @@
     "createdAt": "2026-07-27T04:58:01.709Z",
     "updatedAt": "2026-07-30T21:29:17.518Z",
     "lumaLinks": [],
-    "eventbriteLinks": []
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -34,6 +39,7 @@
       "companyWebsite": "https://o1assist.com/",
       "companyLogo": "/images/companies/o1-assist.jpg",
       "companyDescription": "O-1 Assist is an AI-powered platform that helps exceptional professionals prepare strong O-1, EB-1A, and Global Talent visa applications. It streamlines the entire petition process by helping applicants build qualifying evidence, organize documentation, and connect with experienced immigration attorneys for filing.",
+      "resources": [],
       "representatives": []
     }
   ],
@@ -60,8 +66,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Founder",
-      "companyName": "Crewbase Collective"
+      "companyName": null
     },
     {
       "username": "Ayush Ojha",
@@ -69,7 +74,6 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Devrel",
       "companyName": "Wasmer"
     },
     {
@@ -78,8 +82,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Co-Founder",
-      "companyName": "Hi Tuto"
+      "companyName": null
     },
     {
       "username": "Abhi Vasanth",
@@ -87,8 +90,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "title": "Senior Data Engineer",
-      "companyName": "Pacific Gas and Electric Company"
+      "companyName": null
     }
   ],
   "volunteers": [],
