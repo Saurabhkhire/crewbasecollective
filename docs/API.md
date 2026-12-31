@@ -19,16 +19,23 @@ Body: `{ email }` → upsert into Supabase `subscribers`.
 - `400` invalid email · `503` Supabase env not set · `500` DB error
 
 ### `POST /api/requests`
-Body is a discriminated union on `type`. Common fields: `name` (required), `email` (required), `linkedin?`, `comments?`, `eventIds: string[]` (≥1, except `contact_us`).
+Body is a discriminated union on `type`. Common fields: `name` (required), `email` (required), `linkedin?`, `comments?`.
+"Event plan" below means `eventIdea` (req), `eventLocation` (req), `eventTiming?`. `eventIds` is always optional; empty means any event.
 
 | `type` | Extra fields |
 |--------|--------------|
-| `sponsorship` | `companyName` (req), `website?`, `description?`, `sponsorshipDetails?` |
-| `judging_speaking` | `judgingSpeakingRole`: `judging` \| `speaking` \| `both` |
-| `partnership` | `partnershipType`: `venue` \| `ventures` \| `community` \| `media` \| `food` \| `other` \| `custom`, `partnershipCustomType?`, `companyName?`, `website?`, `description?` |
-| `member_host` | `memberHostRole`: `member` \| `host` |
-| `volunteer` | — |
-| `contact_us` | `comments` required; `eventIds` optional |
+| `cohost` | event plan, `companyName?`, `website?`, `responsibilities`: 1 or more `{ task, who }`, `who` = `applicant` \| `crewbase` \| `both` \| `undecided` |
+| `managed_event` (we run it for them) | event plan, `companyName?`, `website?`, `expectedAttendance?`, `canBring` (1 or more): `sponsors` \| `marketing` \| `venue_leads` |
+| `event_support` (they run it) | event plan, `companyName?`, `website?`, `expectedAttendance?`, `supportNeeded` (1 or more): `promotion` \| `planning_advice` \| `something_else` |
+| `community_partner` | `companyName` (req), `promotion` (req), `website?`, `communitySize?`, `eventIds?` |
+| `sponsorship` | `companyName` (req), `website?`, `description?`, `sponsorshipDetails?`, `eventIds?` |
+| `partnership` | `partnershipType`: `venue` \| `media` \| `food` \| `ventures` \| `custom`, `partnershipCustomType?`, `companyName?`, `website?`, `description?`, `eventIds?` |
+| `host` | event plan (`eventIdea` optional), `helpWith` (1 or more): `run_the_event` \| `find_a_venue` \| `find_sponsors` \| `bring_a_crowd` \| `find_partners` \| `something_else` |
+| `ambassador` | `ambassadorType`: `campus` \| `city`, `eventLocation` (req), `helpWith` (as above), `monthlyTime`: `yes` \| `more` \| `some_months` |
+| `volunteer` | `eventIds?` |
+| `member` | `teamRoles` (1 or more): `event_host` \| `designer` \| `marketing` \| `event_partnerships` \| `event_sponsorships` \| `software_developer` \| `other`; `commitment`: `part_time` \| `full_time`; `website?` |
+| `judging_speaking` | `judgingSpeakingRole`: `judging` \| `speaking` \| `both`, `eventIds?` |
+| `contact_us` | `comments` required |
 
 Event names are looked up from `events-index.json`. An HTML email goes to `NOTIFY_EMAIL`.
 - `201 { success: true, emailed: boolean }` — if SMTP isn't configured, payload is logged and `emailed: false`.
@@ -51,8 +58,8 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | Method | Path | Body / query |
 |--------|------|--------------|
 | POST | `/upload-logo` | multipart `logo`; query `name` → `/images/companies/...` |
-| POST | `/upload-image` | multipart `image`; query `folder`, `naming` (`random`\|`named`\|`sequential`), `name` |
-| POST | `/upload-images` | multipart `images` (≤20); same query |
+| POST | `/upload-image` | multipart `image` (≤25 MB, no HEIC; errors come back as JSON); query `folder`, `naming` (`random`\|`named`\|`sequential`), `name` |
+| POST | `/upload-images` | multipart `images` (≤20); same query. The CMS screens send one photo per request through `/upload-image` instead |
 | GET | `/resolve-image` | `folder`, `name`, optional `folders[]`, `names[]` → find existing named image URL |
 | GET | `/list-images` | `folder` → URLs in folder |
 
@@ -62,13 +69,14 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | GET | `/companies` | → companies with involvement info |
 | POST | `/companies` | `{ name, logoUrl?, website?, linkedin?, email?, information? }` |
 | PUT | `/companies` | `{ id, ...fields }` |
+| PUT | `/companies/order` | `{ ids }`: every company id in the new order |
 | DELETE | `/companies` | `{ id }` — removes from `companies.json` only; event sponsor/partner rows pointing at it are **not** cleaned up |
 
 ### Sponsor packages
 | Method | Path | Body |
 |--------|------|------|
 | GET | `/sponsor-packages` | → all packages, drafts included |
-| POST | `/sponsor-packages` | `{ title, tagline?, eventId?, isPublished, coverImageUrl?, photos[], tiers[] }` (`eventId: null` = generic) |
+| POST | `/sponsor-packages` | `{ title, tagline?, eventId?, isPublished, coverImageUrl?, links?, background, when, sections[], contact, tiers[], customSponsorship }` (`eventId: null` = generic; fields in CONTENT_SCHEMA.md) |
 | PUT | `/sponsor-packages/:id` | same body; replaces the whole package, keeps its slug |
 | DELETE | `/sponsor-packages/:id` | — |
 | GET | `/event-photos` | pictures in each event's image folder, to pick for a deck |
@@ -77,7 +85,7 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | POST | `/import/apply` | `{ eventId, status, draft }` — adds the rows (no basics) to an existing event. `replace: true` on a company/person row replaces saved details; otherwise only empty ones are filled. Never touches images |
 | GET | `/import/template.csv` | example file with every column |
 
-`tiers[]`: `{ id, name, amount, prizeAmount, benefits: [{ id, title, detail? }] }`. Whole dollars, `prizeAmount` ≤ `amount`. `400 { error }` holds one readable message.
+`tiers[]`: `{ id, name, amount, prizeAmount, customSplit: [{ id, name, percent }], benefits: [{ id, title, detail? }], kind, subTiers[] }`. Whole dollars, `prizeAmount` ≤ `amount`; `customSplit` is empty or adds up to 100. `400 { error }` holds one readable message.
 
 ### People
 | Method | Path | Body |

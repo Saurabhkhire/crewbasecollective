@@ -1,27 +1,33 @@
 {
   "sponsors": [
     {
+      "id": "8fcb5eae-a6d1-4bb3-b35d-05425d33a187",
+      "name": "1024EX",
+      "logoUrl": "/images/companies/1024ex.png",
+      "website": "https://www.1024ex.com"
+    },
+    {
       "id": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
       "name": "AdaL",
-      "logoUrl": "/images/companies/adal.jpg",
+      "logoUrl": "/images/companies/adal.png",
       "website": "https://adalagent.ai/"
     },
     {
       "id": "754d2277-26cc-4416-9d3b-e0779870877e",
       "name": "Agent OS",
-      "logoUrl": "/images/companies/agent-os.jpg",
+      "logoUrl": "/images/companies/agent-os.png",
       "website": "https://app.theagentos.space/"
     },
     {
       "id": "1439b760-5c6b-49e4-b8cd-03d76204676a",
       "name": "Agent37",
-      "logoUrl": null,
+      "logoUrl": "/images/companies/agent37.png",
       "website": "https://www.agent37.com"
     },
     {
       "id": "e0044788-b9ef-4038-8078-367cbf8235cf",
       "name": "AIGO AI",
-      "logoUrl": "/images/companies/aigo-ai.jpg",
+      "logoUrl": "/images/companies/aigo-ai.png",
       "website": "https://aigo.ai/"
     },
     {
@@ -33,7 +39,7 @@
     {
       "id": "5f14a1e0-512d-4906-b8f6-bfbfe56b9c0a",
       "name": "AISA One",
-      "logoUrl": "/images/companies/aisa-one.jpg",
+      "logoUrl": "/images/companies/aisa-one.png",
       "website": "https://aisa.one/"
     },
     {
@@ -47,12 +53,6 @@
       "name": "Ask the W",
       "logoUrl": "/images/companies/ask-the-w.png",
       "website": "https://askthew.com/"
-    },
-    {
-      "id": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
-      "name": "Auth0",
-      "logoUrl": null,
-      "website": "https://auth0.com/"
     },
     {
       "id": "33646e72-dd9d-42e5-b978-4c6c5bae1d50",
@@ -71,6 +71,18 @@
       "name": "Brain2",
       "logoUrl": "/images/companies/brain2.png",
       "website": null
+    },
+    {
+      "id": "71e1067f-3699-4d2c-a724-cd3d0ed6db72",
+      "name": "Bruin",
+      "logoUrl": "/images/companies/bruin.png",
+      "website": null
+    },
+    {
+      "id": "a2ddedba-dedf-43b9-b3cb-80e70cca6d5f",
+      "name": "Casuro",
+      "logoUrl": "/images/companies/casuro.png",
+      "website": "https://Casuro.ai"
     },
     {
       "id": "9b7ff73a-03dd-47d2-8a45-42c74cfe8e22",
@@ -103,33 +115,27 @@
       "website": "https://www.enkryptai.com/"
     },
     {
-      "id": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
-      "name": "Finch",
-      "logoUrl": null,
-      "website": "https://www.finchtech.ai"
-    },
-    {
       "id": "e5b483d9-122c-4d16-9b3f-0a73c7520b03",
-      "name": "Finchip AI",
-      "logoUrl": "/images/companies/finchip-ai.jpg",
-      "website": "https://finchip.ai/"
+      "name": "Finch AI",
+      "logoUrl": "/images/companies/finch-ai.png",
+      "website": "https://finchtech.ai/"
     },
     {
       "id": "e4a5ea7f-981a-4268-b7bd-0c820029e613",
       "name": "Flatkey",
-      "logoUrl": "/images/companies/flatkey.jpg",
+      "logoUrl": "/images/companies/flatkey.png",
       "website": "https://flatkey.ai/"
     },
     {
       "id": "5754b51e-8d51-454d-8e5f-c2099baf94d5",
       "name": "Glasser",
-      "logoUrl": "/images/companies/glasser.jpg",
+      "logoUrl": "/images/companies/glasser.png",
       "website": "https://glasser.ai/"
     },
     {
       "id": "b2a8b6b8-b12c-4cf0-92fe-554491f86636",
       "name": "Google AI Studio",
-      "logoUrl": "/images/companies/google-ai-studio.jpg",
+      "logoUrl": "/images/companies/google-ai-studio.png",
       "website": "https://aistudio.google.com/"
     },
     {
@@ -141,14 +147,20 @@
     {
       "id": "76f43e64-cf39-4c3d-93da-7322286df630",
       "name": "Growing Pies",
-      "logoUrl": "/images/companies/growing-pies.jpg",
+      "logoUrl": "/images/companies/growing-pies.png",
       "website": "https://growingpies.ai/"
     },
     {
       "id": "23f6d519-7c66-4576-a18d-fc4128c70b84",
       "name": "GrowthMasters",
-      "logoUrl": "/images/companies/growthmasters.jpg",
+      "logoUrl": "/images/companies/growthmasters.png",
       "website": "https://growthmasters.io/"
+    },
+    {
+      "id": "d2262fb0-131a-439a-beef-fbe3e0797354",
+      "name": "Harness Router",
+      "logoUrl": "/images/companies/harness-router.png",
+      "website": "https://harnessrouter.ai"
     },
     {
       "id": "a0d39611-427c-4b7d-b19e-2c2113b9f38c",
@@ -171,7 +183,7 @@
     {
       "id": "3a75ca05-cfc5-4fdd-9136-88c565183e34",
       "name": "Kalibr",
-      "logoUrl": "/images/companies/kalibr.jpg",
+      "logoUrl": "/images/companies/kalibr.png",
       "website": "https://kalibr.systems/"
     },
     {
@@ -185,6 +197,12 @@
       "name": "LightSage",
       "logoUrl": "/images/companies/lightsage.png",
       "website": "https://lightsage.com/"
+    },
+    {
+      "id": "90cffd8d-02c5-4821-8149-05a78b3770ac",
+      "name": "LingCode",
+      "logoUrl": "/images/companies/lingcode.png",
+      "website": "https://lingcode.dev"
     },
     {
       "id": "2fdf69d7-58cd-4674-9c56-5fd91c8cd9d8",
@@ -201,7 +219,7 @@
     {
       "id": "d23c3043-0393-4395-8740-5531f3e4e190",
       "name": "Lyzr",
-      "logoUrl": "/images/companies/lyzr.jpg",
+      "logoUrl": "/images/companies/lyzr.png",
       "website": "https://www.lyzr.ai/"
     },
     {
@@ -213,7 +231,7 @@
     {
       "id": "4eb2d7db-061b-4537-8ce5-0cd339cee4ce",
       "name": "Massive",
-      "logoUrl": "/images/companies/massive.jpg",
+      "logoUrl": "/images/companies/massive.png",
       "website": "https://www.joinmassive.com/"
     },
     {
@@ -237,7 +255,7 @@
     {
       "id": "891f7ff9-9fb5-48b9-8ac5-6a666aa11cb3",
       "name": "O1 Assist",
-      "logoUrl": "/images/companies/o1-assist.jpg",
+      "logoUrl": "/images/companies/o1-assist.png",
       "website": "https://o1assist.com/"
     },
     {
@@ -255,7 +273,7 @@
     {
       "id": "13e2b37f-2610-464b-b3d5-71fb32a29f6e",
       "name": "Partnr Network",
-      "logoUrl": null,
+      "logoUrl": "/images/companies/partnr-network.png",
       "website": null
     },
     {
@@ -279,7 +297,7 @@
     {
       "id": "620739f1-9b26-4f12-bf73-bf7d39d602c6",
       "name": "Querit",
-      "logoUrl": "/images/companies/image.png",
+      "logoUrl": "/images/companies/querit.png",
       "website": "https://www.querit.ai/"
     },
     {
@@ -301,16 +319,34 @@
       "website": "https://www.rtrvr.ai/"
     },
     {
+      "id": "768b2bff-373b-4d8e-96df-79adb8bbfd2f",
+      "name": "Riverbit",
+      "logoUrl": "/images/companies/riverbit.png",
+      "website": "https://riverbit.io"
+    },
+    {
       "id": "54bdc2ff-ae28-41ed-9947-3e1568c30ee3",
       "name": "RocketRide",
-      "logoUrl": "/images/companies/rocketride.jpg",
+      "logoUrl": "/images/companies/rocketride.png",
       "website": "https://cloud.rocketride.ai/"
+    },
+    {
+      "id": "89056968-bf44-4281-a6eb-d7ab03d5aef0",
+      "name": "Runware AI",
+      "logoUrl": "/images/companies/runware-ai.png",
+      "website": "https://runware.ai/?utm_source=luma"
     },
     {
       "id": "75909d20-420b-49e7-baad-8cba3eb3b980",
       "name": "Sartorial",
       "logoUrl": "/images/companies/sar.png",
       "website": "https://www.sartori.al/"
+    },
+    {
+      "id": "0f75fb13-30cf-40c9-a310-08beca9f3d04",
+      "name": "Shelled AI",
+      "logoUrl": "/images/companies/shelled-ai.png",
+      "website": "https://www.shelled.ai/"
     },
     {
       "id": "15b62625-a629-406c-a14a-bd7c07e451b8",
@@ -325,9 +361,21 @@
       "website": "https://www.tavily.com/"
     },
     {
+      "id": "c4b45b3e-977f-4b88-87f5-a41f29e65fab",
+      "name": "Teamily AI",
+      "logoUrl": "/images/companies/teamily-ai.png",
+      "website": "https://teamily.ai/"
+    },
+    {
+      "id": "9e66b065-04be-4c40-8514-6c280a791408",
+      "name": "Telem AI",
+      "logoUrl": "/images/companies/telem-ai.png",
+      "website": "https://telem.ai"
+    },
+    {
       "id": "83c7b5bb-86f7-4280-97dd-a148e30452b6",
       "name": "Tenki",
-      "logoUrl": "/images/companies/tenki.jpg",
+      "logoUrl": "/images/companies/tenki.png",
       "website": "https://tenki.cloud/"
     },
     {
@@ -339,7 +387,7 @@
     {
       "id": "ab49b4d3-4304-4eb7-95d3-d6e3eb34e29b",
       "name": "TRAE",
-      "logoUrl": "/images/companies/trae.jpg",
+      "logoUrl": "/images/companies/trae.png",
       "website": "https://www.trae.ai/"
     },
     {
@@ -357,7 +405,7 @@
     {
       "id": "b77957bf-462e-476b-8842-48575b8c20a5",
       "name": "Wasmer",
-      "logoUrl": "/images/companies/wasmer.jpg",
+      "logoUrl": "/images/companies/wasmer.png",
       "website": "https://wasmer.io/"
     },
     {
@@ -369,107 +417,12 @@
   ],
   "partners": [
     {
-      "partnerType": "host",
-      "companies": [
-        {
-          "id": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
-          "name": "AdaL",
-          "logoUrl": "/images/companies/adal.jpg",
-          "website": "https://adalagent.ai/"
-        },
-        {
-          "id": "1439b760-5c6b-49e4-b8cd-03d76204676a",
-          "name": "Agent37",
-          "logoUrl": null,
-          "website": "https://www.agent37.com"
-        },
-        {
-          "id": "12182040-2adf-40f6-a89e-ee0ce42daea0",
-          "name": "AI Start Academy",
-          "logoUrl": null,
-          "website": null
-        },
-        {
-          "id": "882365e2-3fe6-4f5b-895c-3a9b7e92148e",
-          "name": "AIHouse",
-          "logoUrl": "/images/companies/aihouse.png",
-          "website": "https://www.aihouze.xyz/"
-        },
-        {
-          "id": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
-          "name": "Auth0",
-          "logoUrl": null,
-          "website": "https://auth0.com/"
-        },
-        {
-          "id": "9df9877e-e9fb-47d1-9cde-8853924ca375",
-          "name": "Bond AI",
-          "logoUrl": "/images/companies/bond-ai.png",
-          "website": "https://bondcommunity.ai/"
-        },
-        {
-          "id": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
-          "name": "Finch",
-          "logoUrl": null,
-          "website": "https://www.finchtech.ai"
-        },
-        {
-          "id": "5754b51e-8d51-454d-8e5f-c2099baf94d5",
-          "name": "Glasser",
-          "logoUrl": "/images/companies/glasser.jpg",
-          "website": "https://glasser.ai/"
-        },
-        {
-          "id": "9dc1b8a9-6d85-422a-b3cc-adeff42e5646",
-          "name": "HiDevs",
-          "logoUrl": null,
-          "website": "http://hidevs.xyz"
-        },
-        {
-          "id": "7fc8e3a0-0852-4744-8c81-3379a24061e9",
-          "name": "Inflect",
-          "logoUrl": null,
-          "website": "https://joininflect.com"
-        },
-        {
-          "id": "90cffd8d-02c5-4821-8149-05a78b3770ac",
-          "name": "LingCode",
-          "logoUrl": null,
-          "website": null
-        },
-        {
-          "id": "639dff36-56e2-4c49-8708-c6e6572a2319",
-          "name": "NerdConf",
-          "logoUrl": "/images/companies/nerdconf.jpg",
-          "website": "https://www.nerdconf.com/"
-        },
-        {
-          "id": "621d61fe-1b67-4743-b16a-240c163a59bf",
-          "name": "Omnara",
-          "logoUrl": null,
-          "website": "https://www.omnara.com/"
-        },
-        {
-          "id": "f07e1e6b-c801-4137-8fb6-1c3a689e5519",
-          "name": "Supabase",
-          "logoUrl": null,
-          "website": "https://supabase.com/"
-        },
-        {
-          "id": "83c7b5bb-86f7-4280-97dd-a148e30452b6",
-          "name": "Tenki",
-          "logoUrl": "/images/companies/tenki.jpg",
-          "website": "https://tenki.cloud/"
-        }
-      ]
-    },
-    {
       "partnerType": "venue",
       "companies": [
         {
           "id": "8d79a06e-c3a6-40ea-a57a-e74ee9db0c1e",
           "name": "AI Global Campus",
-          "logoUrl": "/images/companies/ai-global-campus.jpg",
+          "logoUrl": "/images/companies/ai-global-campus.png",
           "website": "https://aiglobalcampus.com/"
         },
         {
@@ -481,7 +434,7 @@
         {
           "id": "0465a7df-ba22-4853-a13c-c75ab3b274cb",
           "name": "FOCUS Innovation Studio",
-          "logoUrl": null,
+          "logoUrl": "/images/companies/focus-innovation-studio.png",
           "website": "https://focus-sf.com"
         },
         {
@@ -495,12 +448,6 @@
           "name": "Homebrew Club",
           "logoUrl": "/images/companies/homebrew-club.jpg",
           "website": "https://homebrewclub.berrry.app/"
-        },
-        {
-          "id": "279bcd4e-d16b-4918-b2c0-974a35d5ec47",
-          "name": "Innovation Properties Group",
-          "logoUrl": null,
-          "website": "https://ipgsf.com"
         }
       ]
     },
@@ -510,7 +457,7 @@
         {
           "id": "74593a99-f301-4abb-8276-c7d20dff8205",
           "name": "AI Collective",
-          "logoUrl": "/images/companies/ai-collective.jpg",
+          "logoUrl": "/images/companies/ai-collective.png",
           "website": "https://www.aicollective.com/"
         },
         {
@@ -558,7 +505,7 @@
         {
           "id": "9d045baa-eaff-4021-9156-4e1ba51fa72d",
           "name": "Builder Base",
-          "logoUrl": "/images/companies/builder-base.jpg",
+          "logoUrl": "/images/companies/builder-base.png",
           "website": "https://builderbase.com/"
         },
         {
@@ -588,7 +535,7 @@
         {
           "id": "639dff36-56e2-4c49-8708-c6e6572a2319",
           "name": "NerdConf",
-          "logoUrl": "/images/companies/nerdconf.jpg",
+          "logoUrl": "/images/companies/nerdconf.png",
           "website": "https://www.nerdconf.com/"
         },
         {
@@ -616,7 +563,7 @@
     {
       "id": "8d79a06e-c3a6-40ea-a57a-e74ee9db0c1e",
       "name": "AI Global Campus",
-      "logoUrl": "/images/companies/ai-global-campus.jpg",
+      "logoUrl": "/images/companies/ai-global-campus.png",
       "website": "https://aiglobalcampus.com/"
     },
     {
@@ -628,7 +575,7 @@
     {
       "id": "0465a7df-ba22-4853-a13c-c75ab3b274cb",
       "name": "FOCUS Innovation Studio",
-      "logoUrl": null,
+      "logoUrl": "/images/companies/focus-innovation-studio.png",
       "website": "https://focus-sf.com"
     },
     {
@@ -642,19 +589,13 @@
       "name": "Homebrew Club",
       "logoUrl": "/images/companies/homebrew-club.jpg",
       "website": "https://homebrewclub.berrry.app/"
-    },
-    {
-      "id": "279bcd4e-d16b-4918-b2c0-974a35d5ec47",
-      "name": "Innovation Properties Group",
-      "logoUrl": null,
-      "website": "https://ipgsf.com"
     }
   ],
   "communityPartners": [
     {
       "id": "74593a99-f301-4abb-8276-c7d20dff8205",
       "name": "AI Collective",
-      "logoUrl": "/images/companies/ai-collective.jpg",
+      "logoUrl": "/images/companies/ai-collective.png",
       "website": "https://www.aicollective.com/"
     },
     {
@@ -702,7 +643,7 @@
     {
       "id": "9d045baa-eaff-4021-9156-4e1ba51fa72d",
       "name": "Builder Base",
-      "logoUrl": "/images/companies/builder-base.jpg",
+      "logoUrl": "/images/companies/builder-base.png",
       "website": "https://builderbase.com/"
     },
     {
@@ -732,7 +673,7 @@
     {
       "id": "639dff36-56e2-4c49-8708-c6e6572a2319",
       "name": "NerdConf",
-      "logoUrl": "/images/companies/nerdconf.jpg",
+      "logoUrl": "/images/companies/nerdconf.png",
       "website": "https://www.nerdconf.com/"
     },
     {

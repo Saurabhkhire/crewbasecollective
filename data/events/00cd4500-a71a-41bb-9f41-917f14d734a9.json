@@ -5,7 +5,7 @@
     "name": "Full-Stack Agents Hackathon",
     "type": "hackathon",
     "description": "Most agents today can talk. Fewer can produce real output, operate real software, and carry context from one session to the next. This hackathon is about building agents that do all three.\n\nBuild a working prototype in one of three tracks: generative video, browser automation, or persistent memory. The day opens with a hands-on technical session on AdaL, the agentic video editor every team will build on. Projects are evaluated by a panel of judges.\n\nWhat to bring\nYour laptop and an idea, or come ready to find one (and a team) on the spot.",
-    "theme": null,
+    "theme": "",
     "dayLabel": "Fri, Nov 13",
     "eventDate": "2026-11-13",
     "endDate": null,
@@ -14,8 +14,8 @@
     "location": "FOCUS Innovation Studio, 181 2nd St, San Francisco, CA 94105",
     "locationLat": null,
     "locationLng": null,
-    "coverImageUrl": null,
-    "coverPageUrl": null,
+    "coverImageUrl": "/images/covers/full-stack-agents-hackathon.png",
+    "coverPageUrl": "",
     "lumaLinks": [
       "https://luma.com/adalagent-i97q"
     ],
@@ -29,7 +29,7 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-12-26T11:03:31.159Z",
-    "updatedAt": "2026-12-26T11:03:31.196Z",
+    "updatedAt": "2026-12-31T21:49:47.824Z",
     "lumaLink": "https://luma.com/adalagent-i97q",
     "eventbriteLink": null
   },
@@ -81,15 +81,6 @@
       "personId": null,
       "status": "confirmed",
       "sortOrder": 1,
-      "resources": [],
-      "representatives": []
-    },
-    {
-      "id": "231446fc-45bc-466c-b666-ef58d304a753",
-      "companyId": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
-      "personId": null,
-      "status": "confirmed",
-      "sortOrder": 2,
       "resources": [],
       "representatives": []
     },
@@ -372,7 +363,58 @@
   ],
   "associated": [],
   "staffRoles": [],
-  "links": [],
-  "photos": [],
-  "liveState": null
+  "links": [
+    {
+      "id": "9065be02-eed9-4b3f-9e73-07f8f9c981b8",
+      "label": "Post",
+      "url": "https://lnkd.in/p/gidKhMW3",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "b857a7b0-fe9b-4904-a732-c845870b7c41",
+      "imageUrl": "/images/events/full-stack-agents-hackathon/1.webp",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "20ccf363-c9f9-4ab6-817a-63c30d9ec8d1",
+      "imageUrl": "/images/events/full-stack-agents-hackathon/2.webp",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "dd233600-835f-4d76-9bde-da8ffb26ab71",
+      "imageUrl": "/images/events/full-stack-agents-hackathon/3.webp",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "0d2bae0c-6281-4e2b-b5a4-000ee2088b9c",
+      "imageUrl": "/images/events/full-stack-agents-hackathon/4.webp",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "5ff1816b-fc1d-4c9c-865c-374f5800df0a",
+      "imageUrl": "/images/events/full-stack-agents-hackathon/5.webp",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "951418ac-bdd0-47df-8776-937689fa2fbd",
+      "imageUrl": "/images/events/full-stack-agents-hackathon/6.webp",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "0a1de892-01f2-4a6b-acb8-e22ca86ed4d7",
+      "imageUrl": "/images/events/full-stack-agents-hackathon/7.webp",
+      "caption": null,
+      "sortOrder": 6
+    }
+  ],
+  "liveState": null,
+  "externals": []
 }

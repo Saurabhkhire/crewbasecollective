@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Outlet, Navigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -12,6 +13,9 @@ import SponsorDeckPage from "@/pages/SponsorDeck";
 import PeoplePage from "@/pages/People";
 import GetInvolvedPage from "@/pages/GetInvolved";
 import NotFoundPage from "@/pages/NotFound";
+
+// Loaded on its own, so the editor does not slow down the rest of the site.
+const PitchDeckCreatePage = lazy(() => import("@/pages/PitchDeckCreate"));
 
 function PublicLayout() {
   return (
@@ -32,8 +36,17 @@ function PublicLayout() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/packages/:slug" element={<SponsorDeckPage />} />
+      {/* No menu, and not linked from anywhere: only for people who know the address. */}
+      <Route
+        path="/pitch-deck-create"
+        element={
+          <Suspense fallback={null}>
+            <PitchDeckCreatePage />
+          </Suspense>
+        }
+      />
       <Route element={<PublicLayout />}>
+        <Route path="/packages/:slug" element={<SponsorDeckPage />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/events/:slug" element={<EventDetailPage />} />

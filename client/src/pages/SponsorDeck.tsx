@@ -1,41 +1,42 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { PitchDeck } from "@/components/PitchDeck";
 import { loadData } from "@/lib/api";
 import type { PublicSponsorPackage } from "@/lib/sponsor-packages";
 
-/** /packages/:slug — full-screen deck, so it sits outside the normal page layout. */
 export default function SponsorDeckPage() {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const [pkg, setPkg] = useState<PublicSponsorPackage | null>(null);
-  const [missing, setMissing] = useState(false);
+  const [result, setResult] = useState<{ slug?: string; pkg?: PublicSponsorPackage } | null>(null);
 
   useEffect(() => {
+    let active = true;
     loadData<{ packages: PublicSponsorPackage[] }>("/data/sponsor-packages.json")
-      .then((data) => {
-        const found = data.packages.find((p) => p.slug === slug);
-        if (found) setPkg(found);
-        else setMissing(true);
+      .then(({ packages }) => {
+        if (active) setResult({ slug, pkg: packages.find((p) => p.slug === slug) });
       })
-      .catch(() => setMissing(true));
+      .catch(() => {
+        if (active) setResult({ slug });
+      });
+    return () => { active = false; };
   }, [slug]);
 
-  const exit = useCallback(() => navigate("/packages"), [navigate]);
+  const pkg = result?.slug === slug ? result?.pkg : undefined;
 
-  if (pkg) return <PitchDeck pkg={pkg} onExit={exit} />;
   return (
-    <div className="grid min-h-screen place-items-center px-6 text-center">
-      {missing ? (
-        <div>
-          <h1 className="section-title">This deck isn't available</h1>
-          <Link to="/packages" className="mt-4 inline-block text-[var(--cyan)] hover:underline">
-            See all sponsor packages
+    <div className="mx-auto w-[90%] max-w-5xl pb-20 pt-[130px] print:py-8">
+      <div className="mb-6 flex flex-wrap gap-4 text-sm print:hidden">
+        <Link to="/packages" className="text-[var(--cyan)] hover:underline">All sponsorship decks</Link>
+        {pkg?.event?.slug && (
+          <Link to={`/events/${encodeURIComponent(pkg.event.slug)}`} className="text-[var(--muted)] hover:text-white">
+            Back to event
           </Link>
-        </div>
+        )}
+      </div>
+      {pkg ? <PitchDeck key={pkg.slug} pkg={pkg} /> : !result || result.slug !== slug ? (
+        <Loader2 aria-label="Loading deck" className="h-8 w-8 animate-spin text-[var(--cyan)]" />
       ) : (
-        <Loader2 className="h-8 w-8 animate-spin text-[var(--cyan)]" />
+        <h1 className="section-title">This deck isn't available</h1>
       )}
     </div>
   );

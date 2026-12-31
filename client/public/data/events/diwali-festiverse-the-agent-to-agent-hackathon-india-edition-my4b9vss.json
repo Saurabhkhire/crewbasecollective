@@ -5,7 +5,7 @@
     "name": "Diwali Festiverse: The Agent-to-Agent Hackathon (India Edition)",
     "type": "hackathon",
     "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Banglore for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together India sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Lyzr, AdaL, Finch, and Band.\n\nHow the hackathon works\nThe initial build and evaluation phase takes place completely online. Based on final submissions, only the top 10 shortlisted teams will be invited to the offline finale at OJone, Bengaluru on 5 December, where they will demo their multi-agent systems live in front of the jury.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
-    "theme": null,
+    "theme": "",
     "dayLabel": "Sat, Dec 5",
     "eventDate": "2026-12-05",
     "endDate": null,
@@ -14,8 +14,8 @@
     "location": "OJone Building, 72, Service Rd, LRDE Layout, Doddanekundi, Marathahalli, Bengaluru, Karnataka 560037, India",
     "locationLat": null,
     "locationLng": null,
-    "coverImageUrl": null,
-    "coverPageUrl": null,
+    "coverImageUrl": "/images/covers/diwali-festiverse-the-agent-to-agent-hackathon-india-edition.png",
+    "coverPageUrl": "",
     "lumaLinks": [
       "https://luma.com/pmntx4p4"
     ],
@@ -25,11 +25,11 @@
     "rules": null,
     "submission": "- Registration: 10 Nov 2026, 9:00 AM IST (register on the HiDevs platform)\n- Architecture Copilot (optional): 10 Nov 2026, 9:00 AM IST\n- Dr. Agent repo evaluation: 10 Nov 2026, 9:00 AM IST\n- Final submission deadline: 2 Dec 2026, 10:00 PM IST\n- Top finalists announced: 3 Dec 2026, 10:00 PM IST\n- Live finale: 5 Dec 2026 at OJone, Bengaluru",
     "judging": "The top 10 teams from the online round demo live in front of the jury at the finale.",
-    "groupLink": null,
+    "groupLink": "",
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-12-26T11:03:31.132Z",
-    "updatedAt": "2026-12-26T11:03:31.148Z",
+    "updatedAt": "2026-12-31T21:12:58.597Z",
     "lumaLink": "https://luma.com/pmntx4p4",
     "eventbriteLink": null
   },
@@ -84,8 +84,8 @@
       "id": "9ee49fec-c32e-476b-b541-76a61b4d5994",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "resources": [
         {
           "label": "Download AdaL Desktop",
@@ -100,10 +100,10 @@
     },
     {
       "id": "fbd41653-f34b-424d-ad90-34d629194f45",
-      "companyName": "Finch",
-      "companyWebsite": "https://www.finchtech.ai",
+      "companyName": "Unknown",
+      "companyWebsite": null,
       "companyLogo": null,
-      "companyDescription": "Finch provides agent skills that give AI agents reusable capabilities for performing specific tasks. Skills can help make agents more useful, structured, and consistent.",
+      "companyDescription": null,
       "resources": [],
       "representatives": []
     },
@@ -111,7 +111,7 @@
       "id": "9195af91-43c1-414f-83bb-96b1d027ded5",
       "companyName": "Lyzr",
       "companyWebsite": "https://www.lyzr.ai/",
-      "companyLogo": "/images/companies/lyzr.jpg",
+      "companyLogo": "/images/companies/lyzr.png",
       "companyDescription": "Build production-grade, multi-agent AI workflows for sports analytics or coaching insights using a low-code agentic framework.",
       "resources": [],
       "representatives": []
@@ -120,7 +120,7 @@
       "id": "b0e35e24-bc0d-40a0-b2a3-9909b2eb6856",
       "companyName": "Agent37",
       "companyWebsite": "https://www.agent37.com",
-      "companyLogo": null,
+      "companyLogo": "/images/companies/agent37.png",
       "companyDescription": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
       "resources": [],
       "representatives": []
@@ -141,10 +141,10 @@
       "id": "f795610d-ad10-4259-845e-62075a0b1d6c",
       "partnerType": "host",
       "customType": null,
-      "companyName": "HiDevs",
-      "companyWebsite": "http://hidevs.xyz",
+      "companyName": null,
+      "companyWebsite": null,
       "companyLogo": null,
-      "companyDescription": "HiDevs is a Builder Intelligence Platform for the agentic era. It helps developers turn ideas into production-grade AI agents through personalized guidance, intelligent evaluation, continuous feedback and contextual memory.",
+      "companyDescription": null,
       "representatives": []
     }
   ],
@@ -238,7 +238,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Deepak Chawla",

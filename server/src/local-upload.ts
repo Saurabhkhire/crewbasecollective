@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import multer from "multer";
 import { IMAGES_DIR } from "./data/repository.js";
 import {
@@ -14,10 +14,17 @@ import {
   sanitizeBasename,
 } from "./image-names.js";
 
+const MAX_IMAGE_MB = 25;
+
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024 },
+  limits: { fileSize: MAX_IMAGE_MB * 1024 * 1024 },
   fileFilter(_req, file, cb) {
+    // Browsers cannot show HEIC, and it would be saved as a broken .jpg.
+    if (/hei[cf]/i.test(file.mimetype) || /\.hei[cf]$/i.test(file.originalname)) {
+      cb(new Error("HEIC photos are not supported. Save it as JPG first."));
+      return;
+    }
     if (!file.mimetype.startsWith("image/")) {
       cb(new Error("Only image files are allowed"));
       return;
@@ -29,6 +36,20 @@ const upload = multer({
 export const singleImageUpload = upload.single("image");
 export const multiImageUpload = upload.array("images", 20);
 export const logoUploadMiddleware = upload.single("logo");
+
+/** Turns a rejected upload into a readable JSON error instead of an HTML error page. */
+export function handleUploadError(err: unknown, _req: Request, res: Response, next: NextFunction) {
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+  let message = err instanceof Error ? err.message : "Upload failed";
+  if (err instanceof multer.MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") message = `This image is over ${MAX_IMAGE_MB} MB.`;
+    if (err.code === "LIMIT_UNEXPECTED_FILE") message = "Too many images in one upload (20 at most).";
+  }
+  res.status(400).json({ error: message });
+}
 
 function extFrom(file: Express.Multer.File): string {
   const fromName = file.originalname.split(".").pop()?.toLowerCase();

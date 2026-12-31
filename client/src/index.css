@@ -436,3 +436,57 @@
     transform: none;
   }
 }
+
+/* "Print or save as PDF" on sponsor decks: keep the dark look, drop the site around it. */
+@media print {
+  html,
+  body {
+    background: #030b13;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  body header.fixed,
+  body footer,
+  .wire-ambient {
+    display: none;
+  }
+}
+
+/* The deck editor is shared with the CMS, whose buttons and fields are smaller and plainer. */
+.deck-editor .card {
+  padding: 1.5rem;
+  border-color: #27272a;
+  border-radius: 0.75rem;
+  background: rgba(24, 24, 27, 0.7);
+}
+.deck-editor .card:hover {
+  transform: none;
+  border-color: #27272a;
+  box-shadow: none;
+}
+.deck-editor .label {
+  color: #d4d4d8;
+}
+.deck-editor .input-field {
+  border-color: #3f3f46;
+  border-radius: 0.5rem;
+  background-color: #18181b;
+  padding: 0.5rem 0.75rem;
+}
+.deck-editor .btn-primary,
+.deck-editor .btn-secondary {
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.deck-editor .btn-secondary {
+  border-color: #3f3f46;
+}

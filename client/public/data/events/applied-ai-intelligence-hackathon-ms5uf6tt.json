@@ -230,7 +230,7 @@
       "id": "e4c19b85-5bce-4c32-8204-a44c400f3830",
       "companyName": "Kalibr",
       "companyWebsite": "https://kalibr.systems/",
-      "companyLogo": "/images/companies/kalibr.jpg",
+      "companyLogo": "/images/companies/kalibr.png",
       "companyDescription": "Kalibr is an AI infrastructure platform designed to make AI agents more reliable, efficient, and autonomous. It helps AI systems complete complex, multi-step workflows by monitoring execution, detecting failures, and dynamically improving how models and tools are used",
       "resources": [],
       "representatives": [
@@ -519,7 +519,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Rules, Tracks & Submission",
-      "companyName": null
+      "companyName": "Govia"
     }
   ],
   "judges": [
@@ -545,7 +545,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Vince Kohli",
@@ -617,7 +617,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     }
   ],
   "hosts": [
@@ -635,7 +635,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     }
   ],
   "volunteers": [],

@@ -22,9 +22,14 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-08-18T21:55:33.302Z",
-    "updatedAt": "2026-10-18T03:11:13.346Z",
+    "updatedAt": "2026-12-29T11:22:46.298Z",
     "lumaLink": null,
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -39,7 +44,8 @@
           "userId": "6a0cdb5d-4781-4dc9-b308-bc978015a90e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "24a0c048-dd14-439b-be74-d9717e347c23",
@@ -52,7 +58,8 @@
           "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "48f929cb-928a-4191-90ab-457cec218c8f",
@@ -65,7 +72,8 @@
           "userId": "2bf73a5a-0a21-4efb-96ed-4560a0e2044c",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "fefe0b80-8602-46fc-864a-cd15a495d1d2",
@@ -78,7 +86,8 @@
           "userId": "310cd184-dcaf-4d74-ac3a-0032c4b9239e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "4b215c74-7d7b-44d9-b3db-65f39b699354",
@@ -91,7 +100,8 @@
           "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "2790d607-8fc8-439c-83b4-ddc873d8d5bc",
@@ -108,7 +118,8 @@
           "userId": "6e829cb6-5dce-46f7-8fcd-26d3e52a644b",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "9d1a9e33-89db-4d94-8ade-bd2af5568eb2",
@@ -121,7 +132,8 @@
           "userId": "012d2990-720c-4054-9f42-7079ff65d67c",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "f23aa3fc-6b0a-4fa7-ab36-6eade66e283b",
@@ -134,7 +146,8 @@
           "userId": "939c0411-0eae-40d6-a22a-6fc63e750374",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "2bf9bf1e-615e-45f2-83e3-cf9408640637",
@@ -147,7 +160,8 @@
           "userId": "a1e9ec7d-2ffd-4013-9c07-08fbd9aedc03",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "de6d0bc6-ed80-4ef7-a650-c988deb76223",
@@ -155,7 +169,8 @@
       "personId": null,
       "status": "confirmed",
       "sortOrder": 9,
-      "representatives": []
+      "representatives": [],
+      "resources": []
     },
     {
       "id": "7ffed172-9a26-4435-8c41-bf26662913ec",
@@ -163,7 +178,8 @@
       "personId": null,
       "status": "confirmed",
       "sortOrder": 10,
-      "representatives": []
+      "representatives": [],
+      "resources": []
     },
     {
       "id": "3685d062-4eab-4132-a484-8385c347e188",
@@ -176,7 +192,8 @@
           "userId": "fe33565d-c604-4e00-a041-810631800cfe",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "15164e47-adf2-4eac-8c7e-abca67a6b715",
@@ -189,7 +206,8 @@
           "userId": "a0e5bad4-947c-4169-8c72-7cc7206a7870",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "cb75bcb2-0c1e-410c-aedd-08dd0fd43639",
@@ -202,7 +220,8 @@
           "userId": "757e6817-2578-4d89-ada3-b0fd365c76bd",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     }
   ],
   "partners": [
@@ -774,8 +793,70 @@
   ],
   "associated": [],
   "staffRoles": [],
-  "links": [],
-  "photos": [],
+  "links": [
+    {
+      "id": "a991fe52-ac4b-4a4f-9cfc-ec4aa6a9053e",
+      "label": "Post",
+      "url": "https://lnkd.in/p/g-ynqTGR",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "c59fb2ab-6364-45f7-86c0-475888ccaf49",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "34c45ee0-45d4-4796-b646-d4fcd9ab9bb6",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "7e5d2b15-d230-440c-a1ab-93e2dc172afd",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/3.png",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "66e01625-289c-47c4-bef7-561bff77a337",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/4.png",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "f5239ec9-2779-43bc-83f3-dc389f423702",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/5.png",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "84eef810-0c17-41c2-b79f-4576eebf110f",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/6.png",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "3ee28276-2974-4a3b-b540-342280891a09",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/7.png",
+      "caption": null,
+      "sortOrder": 6
+    },
+    {
+      "id": "3da5ff78-b90e-40a7-a7fa-f0e84eef9139",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/8.png",
+      "caption": null,
+      "sortOrder": 7
+    },
+    {
+      "id": "9d46e500-d089-4eb9-8ebf-2bcd1be9aea9",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/9.png",
+      "caption": null,
+      "sortOrder": 8
+    }
+  ],
   "liveState": null,
   "externals": []
 }

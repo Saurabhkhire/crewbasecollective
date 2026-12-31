@@ -31,6 +31,7 @@ function spaFallbacks(): Plugin {
         "get-involved",
         "join",
         "packages",
+        "pitch-deck-create",
       ];
       for (const route of staticRoutes) {
         write(`${route}.html`);

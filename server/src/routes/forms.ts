@@ -73,79 +73,219 @@ publicFormsRouter.post("/subscribe", async (req, res) => {
   }
 });
 
-const sponsorshipSchema = z.object({
-  type: z.literal("sponsorship"),
-  name: z.string().min(1),
-  email: z.string().email(),
-  linkedin: z.string().optional(),
-  comments: z.string().optional(),
-  companyName: z.string().min(1),
-  website: z.string().optional(),
-  description: z.string().optional(),
-  sponsorshipDetails: z.string().optional(),
-  eventIds: z.array(z.string()).min(1),
-});
+// Keep the request types and fields the same in server/src/routes/forms.ts,
+// client/api/requests.ts and client/src/lib/work-with-us.ts.
+const optionalText = z.string().optional();
+const requiredText = z.string().trim().min(1);
+const eventIds = z.array(z.string()).optional().default([]);
 
-const judgingSpeakingSchema = z.object({
-  type: z.literal("judging_speaking"),
-  name: z.string().min(1),
+const person = {
+  name: requiredText,
   email: z.string().email(),
-  linkedin: z.string().optional(),
-  comments: z.string().optional(),
-  judgingSpeakingRole: z.enum(["judging", "speaking", "both"]),
-  eventIds: z.array(z.string()).min(1),
-});
-
-const partnershipSchema = z.object({
-  type: z.literal("partnership"),
-  name: z.string().min(1),
-  email: z.string().email(),
-  linkedin: z.string().optional(),
-  companyName: z.string().optional(),
-  website: z.string().optional(),
-  description: z.string().optional(),
-  comments: z.string().optional(),
-  partnershipType: z.enum(["venue", "ventures", "community", "media", "food", "other", "custom"]),
-  partnershipCustomType: z.string().optional(),
-  eventIds: z.array(z.string()).min(1),
-});
-
-const memberHostSchema = z.object({
-  type: z.literal("member_host"),
-  name: z.string().min(1),
-  email: z.string().email(),
-  linkedin: z.string().optional(),
-  comments: z.string().optional(),
-  memberHostRole: z.enum(["member", "host"]),
-  eventIds: z.array(z.string()).min(1),
-});
-
-const volunteerSchema = z.object({
-  type: z.literal("volunteer"),
-  name: z.string().min(1),
-  email: z.string().email(),
-  linkedin: z.string().optional(),
-  comments: z.string().optional(),
-  eventIds: z.array(z.string()).min(1),
-});
-
-const contactUsSchema = z.object({
-  type: z.literal("contact_us"),
-  name: z.string().min(1),
-  email: z.string().email(),
-  linkedin: z.string().optional(),
-  comments: z.string().min(1),
-  eventIds: z.array(z.string()).optional().default([]),
-});
+  linkedin: optionalText,
+  comments: optionalText,
+};
+const organization = { companyName: optionalText, website: optionalText };
+const eventPlan = {
+  eventIdea: requiredText,
+  eventLocation: requiredText,
+  eventTiming: optionalText,
+};
+const helpWith = z
+  .array(
+    z.enum([
+      "run_the_event",
+      "find_a_venue",
+      "find_sponsors",
+      "bring_a_crowd",
+      "find_partners",
+      "something_else",
+    ])
+  )
+  .min(1);
 
 const requestSchema = z.discriminatedUnion("type", [
-  sponsorshipSchema,
-  judgingSpeakingSchema,
-  partnershipSchema,
-  memberHostSchema,
-  volunteerSchema,
-  contactUsSchema,
+  z.object({
+    type: z.literal("cohost"),
+    ...person,
+    ...organization,
+    ...eventPlan,
+    responsibilities: z
+      .array(
+        z.object({
+          task: requiredText,
+          who: z.enum(["applicant", "crewbase", "both", "undecided"]),
+        })
+      )
+      .min(1),
+  }),
+  z.object({
+    type: z.literal("managed_event"),
+    ...person,
+    ...organization,
+    ...eventPlan,
+    expectedAttendance: optionalText,
+    canBring: z.array(z.enum(["sponsors", "marketing", "venue_leads"])).min(1),
+  }),
+  z.object({
+    type: z.literal("event_support"),
+    ...person,
+    ...organization,
+    ...eventPlan,
+    expectedAttendance: optionalText,
+    supportNeeded: z
+      .array(z.enum(["promotion", "planning_advice", "something_else"]))
+      .min(1),
+  }),
+  z.object({
+    type: z.literal("community_partner"),
+    ...person,
+    companyName: requiredText,
+    website: optionalText,
+    communitySize: optionalText,
+    promotion: requiredText,
+    eventIds,
+  }),
+  z.object({
+    type: z.literal("sponsorship"),
+    ...person,
+    companyName: requiredText,
+    website: optionalText,
+    description: optionalText,
+    sponsorshipDetails: optionalText,
+    eventIds,
+  }),
+  z.object({
+    type: z.literal("partnership"),
+    ...person,
+    ...organization,
+    partnershipType: z.enum(["venue", "media", "food", "ventures", "custom"]),
+    partnershipCustomType: optionalText,
+    description: optionalText,
+    eventIds,
+  }),
+  z.object({
+    type: z.literal("host"),
+    ...person,
+    ...eventPlan,
+    eventIdea: optionalText,
+    helpWith,
+  }),
+  z.object({
+    type: z.literal("ambassador"),
+    ...person,
+    ambassadorType: z.enum(["campus", "city"]),
+    eventLocation: requiredText,
+    helpWith,
+    monthlyTime: z.enum(["yes", "more", "some_months"]),
+  }),
+  z.object({ type: z.literal("volunteer"), ...person, eventIds }),
+  z.object({
+    type: z.literal("member"),
+    ...person,
+    teamRoles: z
+      .array(
+        z.enum([
+          "event_host",
+          "designer",
+          "marketing",
+          "event_partnerships",
+          "event_sponsorships",
+          "software_developer",
+          "other",
+        ])
+      )
+      .min(1),
+    commitment: z.enum(["part_time", "full_time"]),
+    website: optionalText,
+  }),
+  z.object({
+    type: z.literal("judging_speaking"),
+    ...person,
+    judgingSpeakingRole: z.enum(["judging", "speaking", "both"]),
+    eventIds,
+  }),
+  z.object({ type: z.literal("contact_us"), ...person, comments: requiredText }),
 ]);
+
+type RequestData = z.infer<typeof requestSchema>;
+
+const REQUEST_TITLES: Record<RequestData["type"], string> = {
+  cohost: "Host with us",
+  managed_event: "Execute the event with your community",
+  event_support: "Community support",
+  community_partner: "Community partner",
+  sponsorship: "Sponsorship",
+  partnership: "Venue or strategic partner",
+  host: "Host an event (individual)",
+  ambassador: "Ambassador",
+  volunteer: "Volunteer",
+  member: "Join the team",
+  judging_speaking: "Speak or judge",
+  contact_us: "Contact us",
+};
+
+const WHO_LABELS = {
+  applicant: "they can do it",
+  crewbase: "they want us to do it",
+  both: "together",
+  undecided: "not decided",
+};
+
+/** "software_developer" -> "Software developer" */
+const readable = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1).replace(/_/g, " ");
+
+/** The rows of the notification email. Empty rows are left out by the email template. */
+function requestEmailRows(
+  data: RequestData,
+  events: { id: string; name: string }[]
+): Record<string, string | undefined> {
+  const list = (values: string[]) => values.map(readable).join(", ");
+  const rows: Record<string, string | undefined> = {
+    "Request Type": REQUEST_TITLES[data.type],
+    Name: data.name,
+    Email: data.email,
+    LinkedIn: data.linkedin,
+  };
+  if ("companyName" in data) rows.Organization = data.companyName;
+  if ("website" in data) rows.Website = data.website;
+  if ("description" in data) rows.Description = data.description;
+  if ("sponsorshipDetails" in data) rows["Sponsorship Details"] = data.sponsorshipDetails;
+  if ("partnershipType" in data) {
+    rows["Partnership Type"] =
+      data.partnershipType === "custom"
+        ? data.partnershipCustomType || "Something else"
+        : readable(data.partnershipType);
+  }
+  if ("communitySize" in data) rows["Community Size"] = data.communitySize;
+  if ("promotion" in data) rows["How They Can Promote"] = data.promotion;
+  if ("responsibilities" in data) {
+    rows["Who Does What"] = data.responsibilities
+      .map(({ task, who }) => `${task}: ${WHO_LABELS[who]}`)
+      .join("; ");
+  }
+  if ("ambassadorType" in data) {
+    rows["Ambassador Type"] = data.ambassadorType === "campus" ? "On campus" : "City or elsewhere";
+  }
+  if ("eventIdea" in data) rows["Event Idea"] = data.eventIdea;
+  if ("eventLocation" in data) rows["City or Campus"] = data.eventLocation;
+  if ("eventTiming" in data) rows.When = data.eventTiming;
+  if ("expectedAttendance" in data) rows["Expected Attendance"] = data.expectedAttendance;
+  if ("canBring" in data) rows["Can Bring"] = list(data.canBring);
+  if ("supportNeeded" in data) rows["Support Needed"] = list(data.supportNeeded);
+  if ("helpWith" in data) rows["Can Help With"] = list(data.helpWith);
+  if ("monthlyTime" in data) rows["One Event per Month"] = readable(data.monthlyTime);
+  if ("teamRoles" in data) rows.Roles = list(data.teamRoles);
+  if ("commitment" in data) rows.Commitment = readable(data.commitment);
+  if ("judgingSpeakingRole" in data) rows.Role = readable(data.judgingSpeakingRole);
+  rows.Comments = data.comments;
+  if ("eventIds" in data) {
+    const names = events.filter((e) => data.eventIds.includes(e.id)).map((e) => e.name);
+    rows.Events = names.join(", ") || "Any event";
+  }
+  return rows;
+}
 
 publicFormsRouter.post("/requests", async (req, res) => {
   try {
@@ -155,38 +295,10 @@ publicFormsRouter.post("/requests", async (req, res) => {
       return;
     }
     const data = parsed.data;
-    const eventIds = "eventIds" in data ? (data.eventIds ?? []) : [];
-    const allEvents = loadEventsIndex();
-    const eventNames = allEvents
-      .filter((e) => eventIds.includes(e.id))
-      .map((e) => e.name);
-
-    const emailData: Record<string, string | string[] | undefined> = {
-      "Request Type": data.type.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase()),
-      Name: data.name,
-      Email: data.email,
-      LinkedIn: data.linkedin,
-      Comments: data.comments,
-      Events: eventNames.join(", ") || "—",
-    };
-
-    if (data.type === "sponsorship") {
-      emailData["Company Name"] = data.companyName;
-      emailData.Website = data.website;
-      emailData.Description = data.description;
-      emailData["Sponsorship Details"] = data.sponsorshipDetails;
-    } else if (data.type === "judging_speaking") {
-      emailData.Role = data.judgingSpeakingRole;
-    } else if (data.type === "partnership") {
-      emailData["Partnership Type"] = data.partnershipType;
-      emailData["Company Name"] = data.companyName;
-      emailData.Website = data.website;
-    } else if (data.type === "member_host") {
-      emailData.Role = data.memberHostRole;
-    }
+    const emailData = requestEmailRows(data, loadEventsIndex());
 
     const sent = await sendNotificationEmail({
-      subject: `[Crewbase] New ${data.type.replace(/_/g, " ")} request from ${data.name}`,
+      subject: `[Crewbase] ${REQUEST_TITLES[data.type]}: ${data.name}`,
       html: buildRequestEmailHtml(emailData),
     });
 
@@ -197,7 +309,7 @@ publicFormsRouter.post("/requests", async (req, res) => {
         res.status(500).json({ error: "Could not send request email" });
         return;
       }
-      console.log("[Request] SMTP not configured. Payload:", { ...data, eventNames });
+      console.log("[Request] SMTP not configured. Payload:", emailData);
     }
 
     res.status(201).json({ success: true, emailed: sent });

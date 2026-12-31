@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import {
   type CompaniesFile,
   type Company,
+  type DeckSection,
+  type DeckWhen,
   type EventRecord,
   type EventSponsor,
   type EventType,
@@ -14,6 +16,8 @@ import {
   type SiteSettings,
   type SponsorPackage,
   type SponsorPackagesFile,
+  type SponsorSubTier,
+  type SponsorTier,
   type EmailTemplateDraft,
   type SmtpSettings,
   type SmtpAccount,
@@ -189,6 +193,15 @@ export function updateCompany(id: string, patch: Partial<Company>): Company | nu
   return companies[idx];
 }
 
+/** The order in the file is the order everywhere: public page, CMS list and pickers. */
+export function reorderCompanies(orderedIds: string[]) {
+  const rank = new Map(orderedIds.map((id, i) => [id, i]));
+  // Companies that are not in the list keep their order, after the others.
+  saveCompanies(
+    listCompanies().sort((a, b) => (rank.get(a.id) ?? orderedIds.length) - (rank.get(b.id) ?? orderedIds.length))
+  );
+}
+
 export function deleteCompany(id: string): boolean {
   const companies = listCompanies();
   const next = companies.filter((c) => c.id !== id);
@@ -201,16 +214,90 @@ export function deleteCompany(id: string): boolean {
 
 export type SponsorPackageInput = Omit<SponsorPackage, "id" | "slug" | "createdAt" | "updatedAt">;
 
+/** Older packages lack some fields; `photos`, section `url` and sub-tier `detail` are from then. */
+type StoredTier = Pick<SponsorTier, "id" | "name" | "amount" | "prizeAmount" | "benefits"> &
+  Partial<Omit<SponsorTier, "subTiers">> & {
+    subTiers?: (Pick<SponsorSubTier, "id" | "name" | "amount"> & Partial<SponsorSubTier> & { detail?: string })[];
+  };
+type StoredSection = Omit<DeckSection, "events" | "place"> &
+  Partial<Pick<DeckSection, "events" | "place">> & { url?: string };
+type StoredSponsorPackage = Omit<
+  SponsorPackage,
+  "when" | "sections" | "contact" | "tiers" | "customSponsorship" | "background"
+> &
+  Partial<Pick<SponsorPackage, "when" | "contact" | "customSponsorship" | "background">> & {
+    photos?: string[];
+    sections?: StoredSection[];
+    tiers: StoredTier[];
+  };
+
+function deckSection(type: DeckSection["type"], title: string, photos: string[] = []): DeckSection {
+  return {
+    id: type,
+    type,
+    hidden: false,
+    place: "flow",
+    title,
+    text: "",
+    boxes: [],
+    events: [],
+    logos: [],
+    links: [],
+    photos,
+    photoPosition: "below",
+    photoLayout: "grid",
+  };
+}
+
+/** A turnout section used to be one event: its title, link and boxes. */
+function normalizeSection({ url = "", ...stored }: StoredSection): DeckSection {
+  const s = { ...stored, place: stored.place ?? "flow" };
+  if (s.events) return { ...s, events: s.events };
+  if (s.type !== "turnout") return { ...s, events: [] };
+  return {
+    ...s,
+    title: "Past turnout",
+    boxes: [],
+    events: [{ id: `${s.id}-event`, title: s.title, url, boxes: s.boxes }],
+  };
+}
+
+function normalizeTier(t: StoredTier): SponsorTier {
+  return {
+    ...t,
+    kind: t.kind ?? "tier",
+    customSplit: t.customSplit ?? [],
+    subTiers: (t.subTiers ?? []).map(({ detail, ...s }) => ({
+      ...s,
+      prizeAmount: s.prizeAmount ?? (t.amount ? Math.round((s.amount * t.prizeAmount) / t.amount) : 0),
+      customSplit: s.customSplit ?? [],
+      benefits: s.benefits ?? (detail ? [{ id: `${s.id}-detail`, title: detail, detail: null }] : []),
+    })),
+  };
+}
+
 export function listSponsorPackages(): SponsorPackage[] {
-  return readJson<SponsorPackagesFile>(sponsorPackagesPath(), { packages: [] }).packages.map((p) => ({
+  const { packages } = readJson<{ packages: StoredSponsorPackage[] }>(sponsorPackagesPath(), {
+    packages: [],
+  });
+  return packages.map(({ photos, ...p }) => ({
     ...p,
     coverImageUrl: p.coverImageUrl ?? null,
-    photos: p.photos ?? [],
+    links: p.links ?? [],
+    background: p.background ?? { preset: "crewbase", imageUrl: "", fade: 80 },
+    when: p.when ?? null,
+    sections: p.sections?.map(normalizeSection) ?? [
+      deckSection("tiers", "Sponsorship options"),
+      ...(photos?.length ? [deckSection("photos", "Photos from past events", photos)] : []),
+    ],
+    contact: p.contact ?? { text: "", emails: [], linkedin: [] },
+    tiers: p.tiers.map(normalizeTier),
+    customSponsorship: p.customSponsorship ?? true,
   }));
 }
 
 function saveSponsorPackages(packages: SponsorPackage[]) {
-  writeJson(sponsorPackagesPath(), { packages });
+  writeJson(sponsorPackagesPath(), { packages } satisfies SponsorPackagesFile);
 }
 
 /**
@@ -230,7 +317,12 @@ function withOwnImages(input: SponsorPackageInput): SponsorPackageInput {
   return {
     ...input,
     coverImageUrl: input.coverImageUrl && own(input.coverImageUrl),
-    photos: input.photos.map(own),
+    background: { ...input.background, imageUrl: own(input.background.imageUrl) },
+    sections: input.sections.map((s) => ({
+      ...s,
+      photos: s.photos.map(own),
+      logos: s.logos.map((l) => ({ ...l, imageUrl: own(l.imageUrl) })),
+    })),
   };
 }
 
@@ -267,13 +359,58 @@ export function deleteSponsorPackage(id: string): boolean {
   return true;
 }
 
+function whenFromEvent(event: EventRecord["event"]): DeckWhen {
+  return {
+    dateMode: "date",
+    date: event.eventDate,
+    endDate: event.endDate ?? "",
+    month: "",
+    weekday: "",
+    dateTargeted: false,
+    startTime: event.startTime ?? "",
+    endTime: event.endTime ?? "",
+    timeTargeted: false,
+    venue: event.location ?? "",
+    venueTargeted: false,
+  };
+}
+
+/** Drops hidden sections and unanswered boxes, and fills in the chosen companies. */
+function publicDeckSections(sections: DeckSection[], companies: Map<string, Company>) {
+  return sections
+    .filter((s) => !s.hidden)
+    .map((s) => ({
+      ...s,
+      boxes: s.boxes.filter((b) => b.value),
+      events: s.events
+        .map((e) => ({ ...e, boxes: e.boxes.filter((b) => b.value) }))
+        .filter((e) => e.boxes.length),
+      links: s.links.filter((l) => l.url),
+      logos: s.logos.flatMap(({ companyId, ...logo }) => {
+        if (!companyId) return logo.name || logo.imageUrl ? [logo] : [];
+        const company = companies.get(companyId);
+        return company
+          ? [{ id: logo.id, name: company.name, website: company.website ?? "", imageUrl: company.logoUrl ?? "" }]
+          : [];
+      }),
+    }));
+}
+
+/** With a custom split the unused prize amount stays private. */
+function publicTier(t: SponsorTier): SponsorTier {
+  const own = <T extends SponsorSubTier>(o: T): T => (o.customSplit.length ? { ...o, prizeAmount: 0 } : o);
+  return { ...own(t), subTiers: t.subTiers.map(own) };
+}
+
 /** Published packages only. A package whose event was deleted is left out. */
 function buildSponsorPackagesPublic(events: EventRecord[]) {
+  const companies = companyMap();
   const byId = new Map(events.map((r) => [r.event.id, r.event]));
   return listSponsorPackages()
     .filter((p) => p.isPublished && (!p.eventId || byId.has(p.eventId)))
     .map((p) => {
       const event = p.eventId ? byId.get(p.eventId)! : null;
+      const showsTiers = p.sections.some((s) => s.type === "tiers" && !s.hidden);
       return {
         slug: p.slug,
         title: p.title,
@@ -282,15 +419,16 @@ function buildSponsorPackagesPublic(events: EventRecord[]) {
           name: event.name,
           // Only link to the event page if that page exists.
           slug: event.isPublished ? event.slug : null,
-          eventDate: event.eventDate,
-          endDate: event.endDate,
-          startTime: event.startTime,
-          endTime: event.endTime,
-          location: event.location,
         },
+        when: p.when ?? (event && whenFromEvent(event)),
         coverImageUrl: p.coverImageUrl ?? event?.coverImageUrl ?? null,
-        photos: p.photos,
-        tiers: p.tiers,
+        links: p.links.filter((l) => l.url),
+        background: p.background,
+        sections: publicDeckSections(p.sections, companies),
+        contact: p.contact,
+        // Hiding the tiers section keeps the prices private too.
+        tiers: showsTiers ? p.tiers.map(publicTier) : [],
+        customSponsorship: showsTiers && p.customSponsorship,
       };
     });
 }
@@ -1079,6 +1217,14 @@ function buildSponsorsPublic() {
     website: string | null;
   };
 
+  const rank = new Map([...companies.keys()].map((id, i) => [id, i]));
+  /** As ordered in the CMS; partners without a saved company go last. */
+  const inOrder = (rows: Iterable<PublicCompany>) =>
+    [...rows].sort(
+      (a, b) =>
+        (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size) || a.name.localeCompare(b.name)
+    );
+
   const sponsors = new Map<string, PublicCompany>();
   const partnersByType = new Map<string, Map<string, PublicCompany>>();
 
@@ -1096,20 +1242,23 @@ function buildSponsorsPublic() {
       if (c) sponsors.set(c.id, toPublic(c));
     }
     for (const p of record.partners) {
-      if (!isConfirmed(p.status) || !p.companyId) continue;
-      const c = companies.get(p.companyId);
-      if (!c) continue;
+      if (!isConfirmed(p.status) || p.partnerType === "host") continue;
+      const c = p.companyId ? companies.get(p.companyId) : undefined;
+      const name = p.customName?.trim();
+      if (!c && !name) continue;
+      const entry = c
+        ? toPublic(c)
+        : { id: `named:${name!.toLowerCase()}`, name: name!, logoUrl: null, website: null };
       const typeKey = p.partnerType || "other";
       if (!partnersByType.has(typeKey)) partnersByType.set(typeKey, new Map());
-      partnersByType.get(typeKey)!.set(c.id, toPublic(c));
+      partnersByType.get(typeKey)!.set(entry.id, entry);
     }
   }
 
   const partnerTypeOrder = [
-    "host",
     "venue",
-    "ventures",
     "community",
+    "ventures",
     "media",
     "food",
     "other",
@@ -1120,9 +1269,7 @@ function buildSponsorsPublic() {
     .filter((type) => (partnersByType.get(type)?.size || 0) > 0)
     .map((type) => ({
       partnerType: type,
-      companies: [...(partnersByType.get(type)?.values() || [])].sort((a, b) =>
-        a.name.localeCompare(b.name)
-      ),
+      companies: inOrder(partnersByType.get(type)?.values() || []),
     }));
 
   // Any unexpected types
@@ -1130,12 +1277,12 @@ function buildSponsorsPublic() {
     if (partnerTypeOrder.includes(type) || map.size === 0) continue;
     partners.push({
       partnerType: type,
-      companies: [...map.values()].sort((a, b) => a.name.localeCompare(b.name)),
+      companies: inOrder(map.values()),
     });
   }
 
   return {
-    sponsors: [...sponsors.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    sponsors: inOrder(sponsors.values()),
     partners,
     // Legacy keys for older clients
     venuePartners: partners.find((p) => p.partnerType === "venue")?.companies || [],

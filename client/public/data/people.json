@@ -4,8 +4,18 @@
       "id": "96b0389e-2b86-46eb-975d-7302a06f6b83",
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-      "companyName": null,
+      "companyName": "Govia",
       "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
         {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
@@ -619,6 +629,16 @@
       "companyName": null,
       "judged": [
         {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
           "eventDate": "2026-11-19"
@@ -777,6 +797,11 @@
           "eventDate": "2026-12-10"
         },
         {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
           "eventDate": "2026-10-19"
@@ -920,6 +945,11 @@
       "companyName": "Wasmer",
       "judged": [
         {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
           "eventName": "Bay Builders Hackathon",
           "slug": "bay-builders-hackathon-ms5sgpk3",
           "eventDate": "2026-07-13"
@@ -1052,7 +1082,7 @@
           "eventName": "BuildFest: Demos and Challenges",
           "slug": "buildfest-demos-and-challenges-muj6rws3",
           "eventDate": "2026-09-10",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ],
       "hosted": [],
@@ -1426,7 +1456,7 @@
       "id": "2bf73a5a-0a21-4efb-96ed-4560a0e2044c",
       "username": "Chelsey Huang",
       "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-      "companyName": "Finchip AI",
+      "companyName": "Finch AI",
       "judged": [
         {
           "eventName": "Universal Hackathon",
@@ -1466,31 +1496,31 @@
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
           "eventDate": "2026-10-19",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "eventName": "Zero Human Startup Hackathon",
           "slug": "zero-human-startup-hackathon-mvd90q80",
           "eventDate": "2026-10-07",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "eventName": "Prompt to Production: AI Builders, Secure Code and Skills Workshop",
           "slug": "prompt-to-production-ai-builders-secure-code-and-skills-workshop-ms5m210p",
           "eventDate": "2026-07-23",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "eventName": "Bay Builders Hackathon",
           "slug": "bay-builders-hackathon-ms5sgpk3",
           "eventDate": "2026-07-13",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "eventName": "Wizard Hackathon",
           "slug": "wizard-hackathon-ms5th4d3",
           "eventDate": "2026-06-28",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ],
       "hosted": [
@@ -1532,7 +1562,7 @@
       "id": "3ba0ec20-3861-40da-90c4-41a0e1eabc29",
       "username": "Coco Wang",
       "linkedin": "https://www.linkedin.com/in/coco-wang-28781b87/",
-      "companyName": "Finchip AI",
+      "companyName": "Finch AI",
       "judged": [],
       "spoke": [],
       "sponsored": [
@@ -1540,19 +1570,19 @@
           "eventName": "Prompt to Production: AI Builders, Secure Code and Skills Workshop",
           "slug": "prompt-to-production-ai-builders-secure-code-and-skills-workshop-ms5m210p",
           "eventDate": "2026-07-23",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "eventName": "Bay Builders Hackathon",
           "slug": "bay-builders-hackathon-ms5sgpk3",
           "eventDate": "2026-07-13",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "eventName": "Wizard Hackathon",
           "slug": "wizard-hackathon-ms5th4d3",
           "eventDate": "2026-06-28",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ],
       "hosted": [
@@ -1584,7 +1614,7 @@
       "id": "bcb420be-2b7d-40ac-b640-a61bb0194148",
       "username": "Gary Yang",
       "linkedin": "https://www.linkedin.com/in/gary-yangge/",
-      "companyName": "Finchip AI",
+      "companyName": "Finch AI",
       "judged": [
         {
           "eventName": "Wizard Hackathon",
@@ -1614,13 +1644,13 @@
           "eventName": "BuildFest: Demos and Challenges",
           "slug": "buildfest-demos-and-challenges-muj6rws3",
           "eventDate": "2026-09-10",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "eventName": "Wizard Hackathon",
           "slug": "wizard-hackathon-ms5th4d3",
           "eventDate": "2026-06-28",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ],
       "hosted": [],
@@ -1880,6 +1910,11 @@
       "linkedin": "https://www.linkedin.com/in/das-amitabh/",
       "companyName": "Agent OS",
       "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
         {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
@@ -2263,6 +2298,11 @@
       ],
       "hosted": [
         {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
           "eventDate": "2026-10-19"
@@ -2442,6 +2482,11 @@
       "companyName": "You.com",
       "judged": [
         {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
           "eventName": "Bay Builders Hackathon",
           "slug": "bay-builders-hackathon-ms5sgpk3",
           "eventDate": "2026-07-13"
@@ -2452,7 +2497,13 @@
           "eventDate": "2026-06-28"
         }
       ],
-      "spoke": [],
+      "spoke": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
       "sponsored": [
         {
           "eventName": "Bay Builders Hackathon",
@@ -2467,7 +2518,13 @@
           "companyName": "You.com"
         }
       ],
-      "hosted": [],
+      "hosted": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
       "partnered": [],
       "volunteered": []
     },
@@ -3000,6 +3057,11 @@
       "companyName": "AdaL",
       "judged": [
         {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
           "eventDate": "2026-11-19"
@@ -3065,6 +3127,11 @@
           "eventDate": "2026-12-05"
         },
         {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
           "eventDate": "2026-11-19"
@@ -3125,7 +3192,7 @@
       "id": "c2ffd60e-ae2f-4289-8e22-c92df4076a50",
       "username": "Clarie Kwon",
       "linkedin": "https://www.linkedin.com/in/hayoungclairekwon/",
-      "companyName": "San Francisco General Intelligence Laboratory",
+      "companyName": null,
       "judged": [
         {
           "eventName": "Universal Hackathon",
@@ -3150,6 +3217,11 @@
       "linkedin": "https://www.linkedin.com/in/ali-amjad-a80732137/",
       "companyName": null,
       "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
         {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
@@ -3551,6 +3623,11 @@
       "spoke": [],
       "sponsored": [],
       "hosted": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
         {
           "eventName": "Full-Stack Agents Hackathon",
           "slug": "full-stack-agents-hackathon-my4b9vtj",
@@ -4048,6 +4125,11 @@
           "eventDate": "2026-12-10"
         },
         {
+          "eventName": "Build Lean, Scale Global: India’s STEM Talent to Fundings from UAE & Singapore (Multiplayer AI Special Session)",
+          "slug": "build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi-my8l2hok",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Full-Stack Agents Hackathon",
           "slug": "full-stack-agents-hackathon-my4b9vtj",
           "eventDate": "2026-11-13"
@@ -4189,6 +4271,16 @@
       ],
       "hosted": [
         {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Full-Stack Agents Hackathon",
           "slug": "full-stack-agents-hackathon-my4b9vtj",
           "eventDate": "2026-11-13"
@@ -4203,6 +4295,16 @@
       "linkedin": "https://www.linkedin.com/in/sarah-hatcher-ai/",
       "companyName": null,
       "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
         {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
@@ -4268,6 +4370,11 @@
       "companyName": null,
       "judged": [
         {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Universal Hackathon",
           "slug": "universal-hackathon-mvebl5cy",
           "eventDate": "2026-10-19"
@@ -4292,384 +4399,6 @@
         }
       ],
       "spoke": [],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "9e5f6a8a-536a-41e4-9a48-2ac3e501aacd",
-      "username": "Sarah Wang",
-      "linkedin": "https://www.linkedin.com/in/sarahq-wang/",
-      "companyName": null,
-      "judged": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "fde6ab8d-fd32-43cb-89d1-3c695fb2375f",
-      "username": "Shogo Minami",
-      "linkedin": "https://www.linkedin.com/in/shogo-minami-854aa3126/",
-      "companyName": null,
-      "judged": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "spoke": [],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "2234c8fa-c0d5-41f1-b042-05478fe10ef3",
-      "username": "Ishaan Sehgal",
-      "linkedin": "https://www.linkedin.com/in/ishaan-sehgal/",
-      "companyName": "Omnara",
-      "judged": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "spoke": [],
-      "sponsored": [],
-      "hosted": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "f10b52b4-66e4-45dd-8ce2-13d1ffae2c3b",
-      "username": "Adam O'Donnell",
-      "linkedin": "https://www.linkedin.com/in/adamfodonnell/",
-      "companyName": "Auth0",
-      "judged": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "spoke": [],
-      "sponsored": [],
-      "hosted": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "5c6ab865-942f-4dc4-a256-c4927c8c85a2",
-      "username": "Bernhard Hausleitner",
-      "linkedin": "https://www.linkedin.com/in/hausleitnerb/",
-      "companyName": null,
-      "judged": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "spoke": [],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "59823d13-260b-41ea-868e-2ce37d4148ad",
-      "username": "Vishnu Krishnaprasad",
-      "linkedin": "https://www.linkedin.com/in/vishnukrishnaprasad/",
-      "companyName": "Agent37",
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "8f269e57-6a68-4559-99bd-041636cc1693",
-      "username": "Selçuk Atlı",
-      "linkedin": "https://www.linkedin.com/in/selcukatli/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "96ed50fd-d93b-4c6e-ab21-6107eb463ae4",
-      "username": "Faiyam Rahman",
-      "linkedin": "https://www.linkedin.com/in/faiyam-rahman/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "ab06bb92-0612-4bbb-943c-d742affcd5f2",
-      "username": "Bailey Spell",
-      "linkedin": "https://www.linkedin.com/in/bailey-spell-b487ab149/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "df47b23d-c5b6-4a73-ac4b-90fcfa2d5141",
-      "username": "Kobe Wang",
-      "linkedin": "https://www.linkedin.com/in/agentmemory/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "322618e2-05ca-4da5-86cd-5fd1a30caad4",
-      "username": "Syrus Akbary",
-      "linkedin": "https://www.linkedin.com/in/syrusakbary/",
-      "companyName": "Wasmer",
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "7cda97d8-1591-492c-a2d6-7c5689ee810c",
-      "username": "Pandelis Zembashis",
-      "linkedin": "https://www.linkedin.com/in/pandelis/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "1194e3e8-6c6b-4803-a018-9a44a16b4a9c",
-      "username": "Arushi Jain",
-      "linkedin": "https://www.linkedin.com/in/arushijain273/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "66322d30-e5c8-4fc9-9379-7cfd4cedafff",
-      "username": "Om Agarwal",
-      "linkedin": "https://www.linkedin.com/in/omagarwal02/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "91dad58b-d131-4396-85ea-2428a5ab2df8",
-      "username": "Ian Chou",
-      "linkedin": "https://www.linkedin.com/in/ian-chou/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "4d920f21-7110-4d6f-a584-edda483e3a84",
-      "username": "Yura Riphyak",
-      "linkedin": "https://www.linkedin.com/in/riphyak/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "f4f4a617-7b7a-4832-8377-6a9e276f30c4",
-      "username": "Runding Wang",
-      "linkedin": "https://www.linkedin.com/in/runding-wang/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "93e27b79-9ced-4e9b-a527-77e90354763e",
-      "username": "Diana Munoz Laredo",
-      "linkedin": "https://www.linkedin.com/in/diana-munoz-lar/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "fbe2300f-5be4-4016-b8fd-fc9928953cf5",
-      "username": "Vivek Shukla",
-      "linkedin": "https://www.linkedin.com/in/vivek-shukla-354977163/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
-      "sponsored": [],
-      "hosted": [],
-      "partnered": [],
-      "volunteered": []
-    },
-    {
-      "id": "4f49de03-82f4-4cbd-b648-674806c4657a",
-      "username": "Liming Wu",
-      "linkedin": "https://www.linkedin.com/in/liming-wu-387bb0151/",
-      "companyName": null,
-      "judged": [],
-      "spoke": [
-        {
-          "eventName": "YC Agent Builder Demo Night",
-          "slug": "yc-agent-builder-demo-night-my4b9vn1",
-          "eventDate": "2026-12-10"
-        }
-      ],
       "sponsored": [],
       "hosted": [],
       "partnered": [],
@@ -4780,6 +4509,11 @@
       "companyName": null,
       "judged": [
         {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
           "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
           "eventDate": "2026-11-19"
@@ -4872,6 +4606,11 @@
       "companyName": null,
       "judged": [
         {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Full-Stack Agents Hackathon",
           "slug": "full-stack-agents-hackathon-my4b9vtj",
           "eventDate": "2026-11-13"
@@ -4935,8 +4674,19 @@
       "id": "76d4de17-94ea-4682-8e6f-20e4702bb035",
       "username": "Ivan Smiljanic",
       "linkedin": "https://www.linkedin.com/in/ivansmiljanic/",
-      "companyName": "Innovation Properties Group",
-      "judged": [],
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
       "spoke": [],
       "sponsored": [],
       "hosted": [
@@ -4965,6 +4715,11 @@
       "sponsored": [],
       "hosted": [
         {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        },
+        {
           "eventName": "Diwali night for AI founders",
           "slug": "diwali-night-for-ai-founders-my4b9vup",
           "eventDate": "2026-11-06"
@@ -4978,7 +4733,13 @@
       "username": "Xavier Huang",
       "linkedin": "https://www.linkedin.com/in/xavierhuang1234/",
       "companyName": "LingCode",
-      "judged": [],
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
       "spoke": [
         {
           "eventName": "Diwali night for AI founders",
@@ -4988,6 +4749,11 @@
       ],
       "sponsored": [],
       "hosted": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        },
         {
           "eventName": "Diwali night for AI founders",
           "slug": "diwali-night-for-ai-founders-my4b9vup",
@@ -5025,6 +4791,16 @@
       "sponsored": [],
       "hosted": [
         {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Build Lean, Scale Global: India’s STEM Talent to Fundings from UAE & Singapore (Multiplayer AI Special Session)",
+          "slug": "build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi-my8l2hok",
+          "eventDate": "2026-11-23"
+        },
+        {
           "eventName": "Diwali night for AI founders",
           "slug": "diwali-night-for-ai-founders-my4b9vup",
           "eventDate": "2026-11-06"
@@ -5046,6 +4822,661 @@
           "eventName": "AI Video Night",
           "slug": "ai-video-night-my4b9vvs",
           "eventDate": "2026-11-03"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "b99a7683-b4ef-481e-a890-d4b81087e96a",
+      "username": "Kate Yanchenko",
+      "linkedin": "https://www.linkedin.com/in/kateyan/",
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "2b63cb5a-8116-4d84-aed4-ad94ae770be3",
+      "username": "Serephina Ha",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "e280f837-5eaa-4a14-aa8b-ca5cd450d5cd",
+      "username": "Maggie Sin",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "39125e97-a561-4e63-b1f8-2fb5f0d1c2b9",
+      "username": "Sumit Jagdale",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "86608069-a905-4455-89f4-d3ccdeec4e69",
+      "username": "Martin Beck",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [],
+      "spoke": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "00c97243-f173-4d48-a919-24ec0fac8a35",
+      "username": "Vibha Choudhary",
+      "linkedin": "https://www.linkedin.com/in/vibha-choudhary-product-manager/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+          "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "74a55f6c-63c6-4da3-82cf-4b3a9be37fed",
+      "username": "Lily",
+      "linkedin": "https://www.linkedin.com/in/huili-chen-a0b99784/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Build Lean, Scale Global: India’s STEM Talent to Fundings from UAE & Singapore (Multiplayer AI Special Session)",
+          "slug": "build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi-my8l2hok",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "0d347363-59bf-4b19-a64e-6417e6940a99",
+      "username": "Benjamin Toney",
+      "linkedin": "https://www.linkedin.com/in/benjamin-toney/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Build Lean, Scale Global: India’s STEM Talent to Fundings from UAE & Singapore (Multiplayer AI Special Session)",
+          "slug": "build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi-my8l2hok",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "14bb3773-af62-469b-900d-6f59b1d1c193",
+      "username": "Connie Lin",
+      "linkedin": "https://www.linkedin.com/in/wenqi-lin-174b2b263/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Build Lean, Scale Global: India’s STEM Talent to Fundings from UAE & Singapore (Multiplayer AI Special Session)",
+          "slug": "build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi-my8l2hok",
+          "eventDate": "2026-11-23"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "bcf90222-aded-4b1f-ad71-503847eeb1a2",
+      "username": "Summer Chen",
+      "linkedin": "https://www.linkedin.com/in/chen-zhe/",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Build Lean, Scale Global: India’s STEM Talent to Fundings from UAE & Singapore (Multiplayer AI Special Session)",
+          "slug": "build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi-my8l2hok",
+          "eventDate": "2026-11-23"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "3086bdf8-9a43-4a7c-970c-785a08d57876",
+      "username": "Prakash Thakur",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "1af8e4f6-b0bb-47aa-8285-90f6ad3baa74",
+      "username": "Patrick Eibl",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "2a186471-58ed-4a1c-b17a-4c408c5d5598",
+      "username": "Tatiana SF",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "dcbd00bc-55fa-4cf5-b4fb-d0698f10c852",
+      "username": "Suyash Saxena",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "546c6c2e-711f-492b-8e84-05a95639c080",
+      "username": "Cici X Mao",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "01eed8fb-daf2-485f-b894-be1bdb737256",
+      "username": "Anna M",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "6d39eced-dc4e-41d8-ae4b-a7afd3d07da9",
+      "username": "Lenka Huang",
+      "linkedin": "https://www.linkedin.com/in/lenka-h-72700945",
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "308fca13-464c-4a3c-8e05-d8afe61f9e9b",
+      "username": "Harshel B",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "9f05442d-5457-4a7f-94ab-c8523939bf28",
+      "username": "AWS Builder Loft",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        },
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "922c3d79-0c11-4ebd-817d-3b8c34251d69",
+      "username": "Anna Hong",
+      "linkedin": "https://www.linkedin.com/in/anna-hong-00a18538",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "7a3630a7-4dc0-46c1-b5d9-2e709d7f69c2",
+      "username": "Vadim Vozmitsel",
+      "linkedin": "https://www.linkedin.com/in/vadimvozmitsel",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "AgentVerse Winterhack (Christmas Edition)",
+          "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+          "eventDate": "2026-12-18"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "63491ecb-8524-48d5-9eb1-59163d56490f",
+      "username": "Mohan Zhang",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "915e9066-ac47-4f04-8c21-5c92a828d908",
+      "username": "Nikhil Kallat",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "6561746c-a91f-4f07-8aaa-a159af66a3d1",
+      "username": "Dipen Chawla",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "11cb23da-377b-4f93-a81c-1e48bd358057",
+      "username": "Ankit Tiwari",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "3ff65698-8f48-4081-b994-f3dacd261ee9",
+      "username": "Naman Shukla",
+      "linkedin": "https://www.linkedin.com/in/shuklanaman",
+      "companyName": "Casuro",
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "4b725bd7-e36a-4f9a-b7ba-36a958c88974",
+      "username": "Fawny Arnyek",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "9e41dbf2-5745-4f40-ac67-76fa0b988861",
+      "username": "Samuel Mao",
+      "linkedin": null,
+      "companyName": "LingCode",
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "25cb0120-32d7-4b87-afe3-9370ee8d2c63",
+      "username": "Abhilash Subhash Sanap",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "54559df6-1982-4ded-b473-a015db522651",
+      "username": "Ismael Mehdid",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "08793b96-386f-41ff-83e8-8667ea4ce267",
+      "username": "Noel Paul Moses",
+      "linkedin": null,
+      "companyName": null,
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "40ca7791-c866-43e3-adc8-85c20c72fb14",
+      "username": "Chetas Parekh",
+      "linkedin": null,
+      "companyName": "Opsera",
+      "judged": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
+        }
+      ],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [],
+      "partnered": [],
+      "volunteered": []
+    },
+    {
+      "id": "09366932-36c3-438e-b68f-6c7f3f365b78",
+      "username": "Cheryl (Xuan) Yang",
+      "linkedin": "https://www.linkedin.com/in/cheryl-yang-702b03159",
+      "companyName": null,
+      "judged": [],
+      "spoke": [],
+      "sponsored": [],
+      "hosted": [
+        {
+          "eventName": "Multiplayer AI Hackathon (Thanksgiving Special)",
+          "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+          "eventDate": "2026-11-23"
         }
       ],
       "partnered": [],

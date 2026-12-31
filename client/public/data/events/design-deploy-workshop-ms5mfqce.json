@@ -64,7 +64,7 @@
         {
           "username": "Saurabh Khire",
           "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-          "companyName": "Replit"
+          "companyName": "Govia"
         }
       ]
     },
@@ -81,7 +81,7 @@
       "id": "f4a5a12c-a2de-4904-b4c4-6b1dcc365590",
       "companyName": "Google AI Studio",
       "companyWebsite": "https://aistudio.google.com/",
-      "companyLogo": "/images/companies/google-ai-studio.jpg",
+      "companyLogo": "/images/companies/google-ai-studio.png",
       "companyDescription": "Google AI Studio is Google's web-based platform for building, testing, and deploying applications powered by Gemini AI models. It provides an intuitive environment for prompt engineering, model experimentation, and API integration, making it easy to prototype and integrate generative AI into applications.",
       "resources": [],
       "representatives": []
@@ -110,7 +110,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",

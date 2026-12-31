@@ -37,7 +37,7 @@
       "id": "674ad6b8-5ab8-47e6-9fb9-7cb20b6d1f27",
       "companyName": "AIGO AI",
       "companyWebsite": "https://aigo.ai/",
-      "companyLogo": "/images/companies/aigo-ai.jpg",
+      "companyLogo": "/images/companies/aigo-ai.png",
       "companyDescription": "Aigo is a Cognitive AI platform focused on building adaptive, self-learning AI systems that go beyond traditional large language models. Instead of relying on massive datasets and probabilistic generation, Aigo emphasizes continuous learning, reasoning, memory, and contextual understanding to create intelligent assistants for enterprise applications",
       "resources": [],
       "representatives": []
@@ -66,7 +66,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",

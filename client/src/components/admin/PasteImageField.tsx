@@ -34,6 +34,8 @@ type PasteImageFieldProps = {
   syncLabel?: string;
   /** Offer "Sync folder". Turn off where files have no meaningful names. */
   sync?: boolean;
+  /** Keep pictures in this browser tab instead of uploading them. */
+  local?: boolean;
 };
 
 export function PasteImageField({
@@ -53,6 +55,7 @@ export function PasteImageField({
   previewClassName = "h-20 w-32 rounded-lg border border-zinc-700 object-contain bg-zinc-950",
   syncLabel,
   sync = true,
+  local = false,
 }: PasteImageFieldProps) {
   const zoneRef = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
@@ -75,24 +78,33 @@ export function PasteImageField({
       if (!files.length) return;
       await run(async () => {
         if (multiple && onMultipleUrls) {
-          const urls = await uploadImages(files, folder, {
-            naming,
-            name: fileName || undefined,
-          });
-          await onMultipleUrls(urls);
-          setHint(`Added ${urls.length} image${urls.length === 1 ? "" : "s"}.`);
+          const { urls, failed } = await uploadImages(
+            files,
+            folder,
+            { naming, name: fileName || undefined, local },
+            (current, total) => setHint(`Uploading ${current} of ${total}…`)
+          );
+          if (urls.length) await onMultipleUrls(urls);
+          setHint(
+            [
+              urls.length ? `${local ? "Added" : "Uploaded"} ${urls.length} image${urls.length === 1 ? "" : "s"}.` : "",
+              ...failed.map((f) => `${local ? "Not added" : "Not uploaded"}: ${f.name} – ${f.reason}`),
+            ]
+              .filter(Boolean)
+              .join("\n")
+          );
           return;
         }
         const file = files[0];
         const url =
           folder === "companies" && fileName
             ? await uploadCompanyLogo(file, fileName)
-            : await uploadImage(file, folder, { naming, name: fileName || undefined });
+            : await uploadImage(file, folder, { naming, name: fileName || undefined, local });
         onImageUrl(url);
-        setHint("Image saved.");
+        setHint(local ? "Image added." : "Image saved.");
       });
     },
-    [fileName, folder, multiple, naming, onImageUrl, onMultipleUrls, run]
+    [fileName, folder, local, multiple, naming, onImageUrl, onMultipleUrls, run]
   );
 
   const onPaste = useCallback(
@@ -171,7 +183,7 @@ export function PasteImageField({
       >
         <p className="text-sm text-zinc-400">
           {!sync
-            ? `Paste ${multiple ? "images" : "an image"} (Ctrl+V) or upload.`
+            ? `Paste ${multiple ? "images" : "an image"} (Ctrl+V) or ${local ? "choose" : "upload"} ${multiple ? "them" : "it"} from your device.`
             : multiple
             ? `Paste images (Ctrl+V) or upload — saved to data/images/${folder} as 1, 2, 3… Sync folder renames existing files to 1, 2, 3… and updates the gallery.`
             : `Paste an image (Ctrl+V), upload, or click Sync folder to use ${syncHint} from data/images/${folder}${syncFolders.length ? ` (also checks ${syncFolders.map((f) => `data/images/${f}`).join(", ")})` : ""}.`}
@@ -182,7 +194,7 @@ export function PasteImageField({
           ) : null}
           <label className="btn-secondary inline-flex cursor-pointer">
             <Upload className="mr-1 h-4 w-4" />
-            {busy ? "Working…" : multiple ? "Upload images" : "Upload image"}
+            {busy ? "Working…" : `${local ? "Choose" : "Upload"} ${multiple ? "images" : "image"}`}
             <input
               type="file"
               accept="image/*"
@@ -218,7 +230,7 @@ export function PasteImageField({
             </button>
           ) : null}
         </div>
-        {hint ? <p className="mt-2 text-sm text-zinc-400">{hint}</p> : null}
+        {hint ? <p className="mt-2 whitespace-pre-line text-sm text-zinc-400">{hint}</p> : null}
       </div>
     </div>
   );

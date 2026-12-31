@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Calendar, Loader2, MessageCircle } from "lucide-react";
 import { RequestForms } from "@/components/RequestForms";
+import { DownloadWorkDeckButton, WorkDeckDialog } from "@/components/WorkDeck";
 import { loadData } from "@/lib/api";
 
 type CommunityLinks = {
@@ -20,6 +21,7 @@ const defaults: CommunityLinks = {
 export default function GetInvolvedPage() {
   const [links, setLinks] = useState<CommunityLinks>(defaults);
   const [loaded, setLoaded] = useState(false);
+  const [deckOpen, setDeckOpen] = useState(false);
 
   useEffect(() => {
     loadData<CommunityLinks>("/data/community-links.json")
@@ -137,11 +139,26 @@ export default function GetInvolvedPage() {
       <section className="mt-16">
         <h2 className="text-xl font-bold text-white">Work with us</h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
-          Sponsorship, partnership, judging, hosting, volunteering, and general contact.
+          Back an event, build one with us or get involved as an individual. Pick what fits and send us a short form.
         </p>
         <div className="mt-8">
           <RequestForms />
         </div>
+        <div className="card mt-10 flex flex-col gap-5 hover:translate-y-0 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 className="text-lg font-semibold text-white">Work with us deck</h3>
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              Every option in one place, ready to read or share with your team.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <button type="button" className="btn-outline-pill" onClick={() => setDeckOpen(true)}>
+              View deck
+            </button>
+            <DownloadWorkDeckButton className="btn-outline-pill" />
+          </div>
+        </div>
+        {deckOpen && <WorkDeckDialog onExit={() => setDeckOpen(false)} />}
       </section>
     </div>
   );

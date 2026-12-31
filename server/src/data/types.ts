@@ -614,14 +614,100 @@ export interface SponsorBenefit {
   detail: string | null;
 }
 
-export interface SponsorTier {
+/** Another version of a tier, with its own full price. */
+export interface SponsorSubTier {
   id: string;
   name: string;
   /** Whole US dollars. */
   amount: number;
   /** Part of `amount` that goes to prizes; the rest covers operation costs. */
   prizeAmount: number;
+  /** Own way to divide `amount`, adding up to 100%. Replaces the prize split unless empty. */
+  customSplit: { id: string; name: string; percent: number }[];
   benefits: SponsorBenefit[];
+}
+
+export interface SponsorTier extends SponsorSubTier {
+  /** Add-ons are listed apart, and only have a split when it is a custom one. */
+  kind: "tier" | "addon";
+  subTiers: SponsorSubTier[];
+}
+
+/** When and where, as shown on the deck. Any part can be blank ("") or marked as a target. */
+export interface DeckWhen {
+  /** Which date fields count: `date`/`endDate`, `month`, or a window from `date` to `endDate`. */
+  dateMode: "none" | "date" | "month" | "between";
+  date: string;
+  endDate: string;
+  /** YYYY-MM */
+  month: string;
+  /** e.g. "Saturday", for when the exact date is open. */
+  weekday: string;
+  dateTargeted: boolean;
+  startTime: string;
+  endTime: string;
+  timeTargeted: boolean;
+  venue: string;
+  venueTargeted: boolean;
+}
+
+export const DECK_SECTION_TYPES = [
+  "text",
+  "audience",
+  "turnout",
+  "recap",
+  "sponsors",
+  "partners",
+  "photos",
+  "links",
+  "tiers",
+] as const;
+
+export interface DeckBox {
+  id: string;
+  label: string;
+  value: string;
+}
+
+/**
+ * One part of a deck, in display order. Every type can have a title, text and photos; the type
+ * decides which other list is filled in. Blank parts are not shown.
+ */
+export interface DeckSection {
+  id: string;
+  type: (typeof DECK_SECTION_TYPES)[number];
+  hidden: boolean;
+  /** photos only: "flow" = in list order, "top" = above the deck title, "end" = after the contact. */
+  place: "flow" | "top" | "end";
+  title: string;
+  text: string;
+  /** audience, recap */
+  boxes: DeckBox[];
+  /** turnout: past events, each with its own boxes. `title` is the heading above all of them. */
+  events: { id: string; title: string; url: string; boxes: DeckBox[] }[];
+  /** sponsors, partners. With a companyId, name/website/image come from that company. */
+  logos: { id: string; companyId: string | null; name: string; website: string; imageUrl: string }[];
+  links: { title: string; url: string }[];
+  photos: string[];
+  photoPosition: "top" | "above" | "between" | "below" | "left" | "right";
+  /** Used when the photos are above or below. */
+  photoLayout: "grid" | "strip" | "large";
+}
+
+/** Colors of the deck, and optionally a picture behind it. */
+export interface DeckBackground {
+  /** A style from client/src/lib/deck-theme.ts, or a color such as "#1a2b3c". */
+  preset: string;
+  imageUrl: string;
+  /** How much of the picture the preset's color covers, in percent, so text stays readable. */
+  fade: number;
+}
+
+export interface DeckContact {
+  text: string;
+  /** Without any, the default sponsorship address is shown. */
+  emails: string[];
+  linkedin: { title: string; url: string }[];
 }
 
 export interface SponsorPackage {
@@ -633,11 +719,19 @@ export interface SponsorPackage {
   /** null = generic package, not tied to one event. */
   eventId: string | null;
   isPublished: boolean;
-  /** Background of the first slide; without one the event cover is used. */
+  /** Top of the deck; without one the event cover is used. */
   coverImageUrl: string | null;
-  /** Pictures from past events, shown on their own slide. */
-  photos: string[];
+  /** Shown under the deck title. */
+  links: { title: string; url: string }[];
+  background: DeckBackground;
+  /** null = use the date, time and location of the event. */
+  when: DeckWhen | null;
+  /** Always has exactly one "tiers" section, which places `tiers` in the deck. */
+  sections: DeckSection[];
+  contact: DeckContact;
   tiers: SponsorTier[];
+  /** Also offer "Custom sponsorship", for sponsors with their own idea or budget. */
+  customSponsorship: boolean;
   createdAt: string;
   updatedAt: string;
 }

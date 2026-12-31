@@ -5,7 +5,7 @@
     "name": "Diwali night for AI founders",
     "type": "mixer",
     "description": "Are you ready for Diwali??\nBecause Diwali is about new beginnings.\nAnd in SF, that usually means someone's starting a company 😛\n\nCome for some yummy Diwali snacks, and stick around to hear from founders on what's next in AI 👀\n\nSpecial guests: Vince Kohli, Alex Marin and Jun Jiang.\n\nTonight's Diwali sweets are courtesy of Partnr Network. If you're hiring engineers or building for students, go find Kritika!",
-    "theme": null,
+    "theme": "",
     "dayLabel": "Fri, Nov 6",
     "eventDate": "2026-11-06",
     "endDate": null,
@@ -14,8 +14,8 @@
     "location": "SoMa, San Francisco, CA",
     "locationLat": null,
     "locationLng": null,
-    "coverImageUrl": null,
-    "coverPageUrl": null,
+    "coverImageUrl": "/images/covers/diwali-night-for-ai-founders.png",
+    "coverPageUrl": "",
     "lumaLinks": [
       "https://luma.com/adalagent-gzch"
     ],
@@ -25,11 +25,11 @@
     "rules": null,
     "submission": null,
     "judging": null,
-    "groupLink": null,
+    "groupLink": "",
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-12-26T11:03:31.201Z",
-    "updatedAt": "2026-12-26T11:03:31.235Z",
+    "updatedAt": "2026-12-31T21:08:36.598Z",
     "lumaLink": "https://luma.com/adalagent-gzch",
     "eventbriteLink": null
   },
@@ -283,7 +283,70 @@
   ],
   "associated": [],
   "staffRoles": [],
-  "links": [],
-  "photos": [],
-  "liveState": null
+  "links": [
+    {
+      "id": "c011f44b-6227-43ec-9bff-42fc91a83f1f",
+      "label": "Post",
+      "url": "https://lnkd.in/p/gQmQ9bu7",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "6a1b9472-f0b9-4fb2-8744-f15d61902cc6",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "d805702e-b55b-4e45-8556-6ecb0eb257c4",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "65a2b1b0-5598-4c9d-a6c9-a635140038ac",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/3.png",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "94c5a559-9ddf-4ad3-8ac7-b9bf97c31c65",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/4.png",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "744f7bf2-0f65-40ab-b1f4-47ff3866c58c",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/5.png",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "1b3f505e-a5fd-4b11-af8b-748675f24342",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/6.png",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "14565637-9d9b-484a-aba7-b98325bcdd0b",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/7.png",
+      "caption": null,
+      "sortOrder": 6
+    },
+    {
+      "id": "b7dc252e-d62d-4237-8302-ae154ab474f8",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/8.png",
+      "caption": null,
+      "sortOrder": 7
+    },
+    {
+      "id": "a58fcccb-61c6-482f-a0b6-2bf7b691474f",
+      "imageUrl": "/images/events/diwali-night-for-ai-founders/9.png",
+      "caption": null,
+      "sortOrder": 8
+    }
+  ],
+  "liveState": null,
+  "externals": []
 }

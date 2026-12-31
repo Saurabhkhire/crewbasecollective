@@ -24,9 +24,14 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-09-05T14:44:22.471Z",
-    "updatedAt": "2026-09-27T02:15:17.428Z",
+    "updatedAt": "2026-12-30T00:03:23.924Z",
     "lumaLink": "https://luma.com/5agzmgqu",
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -45,7 +50,8 @@
           "userId": "6a0cdb5d-4781-4dc9-b308-bc978015a90e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "96800e4e-29a5-447d-b28a-f5630ff4ca4c",
@@ -58,7 +64,8 @@
           "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "f35f1f26-2c6b-4c8c-aee1-39b6295b952d",
@@ -71,7 +78,8 @@
           "userId": "c9427e44-23c3-41b4-892c-bc9ceeeb11df",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "c535df0c-9563-4c33-9b2c-4ecb2cb46f2b",
@@ -84,7 +92,8 @@
           "userId": "a0e5bad4-947c-4169-8c72-7cc7206a7870",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "0c63cc7f-0b8d-4a65-9747-e0cfe3d7fd08",
@@ -97,7 +106,8 @@
           "userId": "310cd184-dcaf-4d74-ac3a-0032c4b9239e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "862ad805-820a-46d0-b147-aa087cf4d2ea",
@@ -114,7 +124,8 @@
           "userId": "cc853936-97be-4466-aa48-ef2df44199e3",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "125208c0-de83-439c-9ea9-4067a77418d4",
@@ -127,7 +138,8 @@
           "userId": "e4c98c71-6202-403c-8642-ee0a92ddb1f0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "ef643a7e-957a-4e18-a182-a2639a42e8d3",
@@ -140,7 +152,8 @@
           "userId": "9ab3236d-008f-4547-ba2f-cc42b43c74d2",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "723fe4bb-a2ac-4ea9-9d87-860a5b5c8861",
@@ -153,7 +166,8 @@
           "userId": "f018a7e1-c984-4ad5-b9d3-869bd6c63f5f",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "c3098abd-a313-4cc0-91ec-621843c4f61f",
@@ -166,7 +180,8 @@
           "userId": "c4da02a5-b89a-4d64-873a-1ed9a67f33ef",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "7e842c9c-083a-4a85-811a-f4b6fb22a729",
@@ -179,7 +194,8 @@
           "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "95729269-d7c2-4534-9c2a-43fecddd6519",
@@ -192,7 +208,8 @@
           "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "7670c385-bab7-4159-85a7-7b108d530ec0",
@@ -205,7 +222,8 @@
           "userId": "501267ae-fd25-4999-a3ab-33d53ca48df4",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "fd289d82-532d-4dad-a95a-922104ded9dd",
@@ -218,7 +236,8 @@
           "userId": "d064f858-0926-433e-be80-57492fdfc7b0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "c2c29f86-614f-407d-8e27-45594b826469",
@@ -231,7 +250,8 @@
           "userId": "4adac916-2caf-43dc-9f5a-e211c4297876",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     }
   ],
   "partners": [
@@ -630,7 +650,44 @@
   "associated": [],
   "staffRoles": [],
   "links": [],
-  "photos": [],
+  "photos": [
+    {
+      "id": "d5b36f14-bbcf-4402-988d-fc1bb62f3ca7",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/1.jpg",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "755e8a4d-10bd-4bc3-93da-a34d19f66a4d",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/2.jpg",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "a7724c93-8323-45c5-9eff-74715c9f5fbe",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/3.jpg",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "7e0887a1-6186-439c-9255-8a709b84ea4d",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/4.jpg",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "d8190e22-8a58-4fc0-94b3-e1c19970f240",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/5.jpg",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "5d83509a-23a0-472f-8e2d-3db13bd70c5a",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/6.jpg",
+      "caption": null,
+      "sortOrder": 5
+    }
+  ],
   "liveState": null,
   "externals": []
 }

@@ -5,7 +5,7 @@
     "name": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
     "type": "hackathon",
     "description": "This Diwali, bring AI agents together to collaborate, compete, and build what one agent alone cannot\n\nWatch AI agents hack, trade, design, and build — together. Join us in the heart of Silicon Valley for an exciting agent-to-agent showdown.\nThis Diwali, we're bringing together San Francisco's sharpest AI minds to build multi-agent systems where AI doesn't just assist, it collaborates.\nThe challenge is to build autonomous agents that communicate, exchange information, delegate tasks, and work together to solve real-world problems.\nTo compete, every team must build and integrate their agents using the developer platforms provided by our sponsors — Agent37, Lyzr, AdaL, Finch, and Band.\n\nAbout Diwali\nDiwali, also known as the Festival of Lights, is one of the most celebrated festivals in India. It symbolizes the victory of light over darkness and good over evil. During Diwali, people decorate their homes with colorful lights, candles, and beautiful rangoli designs. Families celebrate by sharing sweets, exchanging gifts, wearing new clothes, and enjoying fireworks. It is a time of happiness, love, hope, and togetherness.\n\nWho should attend\nFounders, machine learning engineers, and developers pushing the boundaries of autonomous AI communication.",
-    "theme": null,
+    "theme": "",
     "dayLabel": "Thu, Nov 19",
     "eventDate": "2026-11-19",
     "endDate": null,
@@ -14,8 +14,8 @@
     "location": "Mission District, San Francisco, CA",
     "locationLat": null,
     "locationLng": null,
-    "coverImageUrl": null,
-    "coverPageUrl": null,
+    "coverImageUrl": "/images/covers/diwali-festiverse-agent-to-agent-hackathon-sf-edition.png",
+    "coverPageUrl": "",
     "lumaLinks": [
       "https://luma.com/bc8etq9q"
     ],
@@ -29,7 +29,7 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-12-26T11:03:31.075Z",
-    "updatedAt": "2026-12-26T11:03:31.122Z",
+    "updatedAt": "2026-12-31T21:13:21.262Z",
     "lumaLink": "https://luma.com/bc8etq9q",
     "eventbriteLink": null
   },
@@ -401,7 +401,58 @@
   ],
   "associated": [],
   "staffRoles": [],
-  "links": [],
-  "photos": [],
-  "liveState": null
+  "links": [
+    {
+      "id": "7248a4ce-5478-4e34-94bf-d1801cc5461c",
+      "label": "Post",
+      "url": "https://lnkd.in/p/gidKhMW3",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "b4086766-3108-44bb-83bd-79879a8dad80",
+      "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/1.webp",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "aa34505f-893b-48d6-bdb8-6baf765ab793",
+      "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/2.webp",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "03f214cc-54ba-42e3-81cf-7a4d88cf4b5b",
+      "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/3.webp",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "428ffe39-0bde-4eb7-9190-d8e7e6b969d0",
+      "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/4.webp",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "8560d378-aa22-4717-852f-07f37d43df69",
+      "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/5.webp",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "d7a2eeaa-dcdb-46a5-ae1f-238a68f6080f",
+      "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/6.webp",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "ecf94883-5664-4485-a5b3-4cd84608e265",
+      "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/7.webp",
+      "caption": null,
+      "sortOrder": 6
+    }
+  ],
+  "liveState": null,
+  "externals": []
 }

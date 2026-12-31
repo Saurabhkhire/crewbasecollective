@@ -67,6 +67,8 @@ crewbasecollective/
 }
 ```
 
+The order of the list is the order on the public Sponsors & Partners page, in the CMS and in every company picker (CMS → Sponsors & Partners → **Change order**). New companies go last. Inside one event, sponsors and partners have their own `sortOrder`.
+
 **Was Supabase table:** `companies`
 
 ---
@@ -89,9 +91,44 @@ crewbasecollective/
           "name": "Gold",
           "amount": 7500,
           "prizeAmount": 4500,
-          "benefits": [{ "id": "uuid", "title": "100-150 participants", "detail": null }]
+          "customSplit": [],
+          "benefits": [{ "id": "uuid", "title": "100-150 participants", "detail": null }],
+          "kind": "tier",
+          "subTiers": [
+            {
+              "id": "uuid",
+              "name": "With a workshop",
+              "amount": 9000,
+              "prizeAmount": 4500,
+              "customSplit": [{ "id": "uuid", "name": "Food", "percent": 100 }],
+              "benefits": []
+            }
+          ]
         }
       ],
+      "customSponsorship": true,
+      "coverImageUrl": "/images/packages/uuid.jpg",
+      "links": [{ "title": "Event page", "url": "https://..." }],
+      "background": { "preset": "crewbase", "imageUrl": "", "fade": 80 },
+      "when": null,
+      "sections": [
+        {
+          "id": "uuid",
+          "type": "audience",
+          "hidden": false,
+          "place": "flow",
+          "title": "Expected audience and turnout",
+          "text": "",
+          "boxes": [{ "id": "uuid", "label": "Expected reach", "value": "10,000" }],
+          "events": [],
+          "logos": [],
+          "links": [],
+          "photos": [],
+          "photoPosition": "below",
+          "photoLayout": "grid"
+        }
+      ],
+      "contact": { "text": "", "emails": ["events@crewbasecollective.com"], "linkedin": [{ "title": "", "url": "" }] },
       "createdAt": "ISO-8601",
       "updatedAt": "ISO-8601"
     }
@@ -101,7 +138,20 @@ crewbasecollective/
 
 Operation costs are `amount - prizeAmount`. Array order is display order. `slug` never changes.
 
-`coverImageUrl` (first slide; falls back to the event cover) and `photos[]` (past events) live in `images/packages/`. Pictures picked from an event gallery are copied there, because gallery files get renamed.
+- `tiers[].kind`: `tier` or `addon` (listed apart, no prize split). `subTiers[]` are other versions of a tier at their own full price, with their own split and benefits. A sponsor picks one tier or sub-tier per deck, plus any add-ons. A tier with sub-tiers and `amount: 0` can't be picked on its own.
+- `customSplit[]` (tiers, add-ons, sub-tiers): own names and percentages that add up to 100. Empty = prizes / operation costs. When used, `prizeAmount` is published as 0.
+- `customSponsorship`: adds a "Custom sponsorship" option to the deck. On unless turned off.
+- `when`: `null` = use the event's date, time and location. Otherwise `{ dateMode, date, endDate, month, weekday, dateTargeted, startTime, endTime, timeTargeted, venue, venueTargeted }`, where `dateMode` is `none`, `date`, `month` (`YYYY-MM`) or `between` (always shown as a target). `""` = blank, not shown.
+- `sections[]`: the deck in display order. `type`: `text`, `audience`, `recap` (these two use `boxes`), `turnout` (`events[]`: `{ id, title, url, boxes }`, one per past event), `sponsors`, `partners` (`logos`), `photos`, `links`, `tiers`. Every type can have `title`, `text`, `photos` and `links`. The package's own `links` show under the deck title. Exactly one `tiers` section marks where the tiers go.
+- `logos[]`: with a `companyId`, the name, website and logo come from `companies.json` at build time; otherwise `name`, `website` and `imageUrl` are used.
+- `background`: `preset` is a style key from `client/src/lib/deck-theme.ts` (`crewbase`, `light`, `ocean`, `dots-dark`…; never rename a key, saved decks use it) or any color as `#rrggbb`. An unknown key shows as `crewbase`. With an `imageUrl`, the picture is behind the deck and `fade` percent of it is covered by the preset's color.
+- `place` (photos sections only): `flow` = in list order, `top` = above the deck title, `end` = after the contact.
+- `photoPosition`: `top` (above the section title), `above` (under the title), `between` (after the text), `below`, `left`, `right`. `photoLayout` (not for left / right): `grid`, `strip`, `large`.
+- `contact.emails` empty = the default sponsorship address.
+- Not published: hidden sections, boxes without a `value`, past events without any answered box, links without a `url`, and all tiers when the `tiers` section is hidden.
+- Older shapes (top-level `photos[]`, a `turnout` section holding one event, sub-tiers with `detail`) are converted when read, in `listSponsorPackages()`.
+
+`coverImageUrl` (top of the deck; falls back to the event cover), section photos and hand-added logos live in `images/packages/`. Pictures picked from an event gallery are copied there, because gallery files get renamed.
 
 ---
 
@@ -222,7 +272,7 @@ Built by `buildDerivedData()` in `server/src/data/repository.ts`:
 | `events-index.json` | Published events only (`isPublished: true`) | `/events`, home, request forms |
 | `events/{slug}.json` | Denormalized event (names, logos resolved) | `/events/:slug` |
 | `sponsors.json` | Companies grouped as `sponsors`, `partners`, `venuePartners`, `communityPartners` | `/sponsors`, home |
-| `sponsor-packages.json` | Published packages, with event name/date/place resolved | `/packages`, `/packages/:slug` |
+| `sponsor-packages.json` | Published packages, with event name/date/place and companies resolved | `/packages`, `/packages/:slug` |
 | `people.json` | `id, username, linkedin, companyName` (name of the linked organization) + computed `judged`, `spoke`, `sponsored`, `partnered`, `hosted`, `volunteered` event lists | `/people`, home |
 | `community-links.json` | `settings.json → communityLinks` (`whatsapp`, `discord`, `x`, `lumaCalendar`) | footer, `/get-involved` |
 

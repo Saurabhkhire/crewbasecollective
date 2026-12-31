@@ -3,6 +3,8 @@ export type ImageNaming = "random" | "named" | "sequential";
 type UploadOptions = {
   name?: string;
   naming?: ImageNaming;
+  /** Keep the picture in this browser tab; nothing is sent anywhere. */
+  local?: boolean;
 };
 
 /** Sanitize a display name for image filenames / folders (no URL slug suffix). */
@@ -29,64 +31,82 @@ function uploadQuery(folder: string, opts?: UploadOptions): string {
   return params.toString();
 }
 
-/** Upload a single image file; returns the stored URL. */
-export async function uploadImage(
-  file: File,
-  folder = "images",
-  opts?: UploadOptions
-): Promise<string> {
-  const fd = new FormData();
-  fd.append("image", file);
-  const res = await fetch(`/api/admin/upload-image?${uploadQuery(folder, opts)}`, {
-    method: "POST",
-    credentials: "include",
-    body: fd,
-  });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(typeof data.error === "string" ? data.error : "Upload failed");
+const SHRINK_ABOVE_BYTES = 3 * 1024 * 1024;
+const MAX_SIDE_PX = 2560;
+
+/** Shrink big photos before upload: camera files are far larger than the site needs. */
+async function prepareImage(file: File): Promise<File> {
+  if (/\.hei[cf]$/i.test(file.name) || /^image\/hei[cf]/.test(file.type)) {
+    throw new Error("iPhone HEIC photos can't be shown on websites. Save it as JPG first.");
   }
-  const data = (await res.json()) as { url: string };
+  if (!file.type.startsWith("image/")) throw new Error("This is not an image file.");
+  // Redrawing a GIF would lose its animation.
+  if (file.size <= SHRINK_ABOVE_BYTES || file.type === "image/gif") return file;
+
+  const bitmap = await createImageBitmap(file).catch(() => {
+    throw new Error("This image could not be opened. The file may be damaged.");
+  });
+  const scale = Math.min(1, MAX_SIDE_PX / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  // JPG has no transparency, so other formats become WebP.
+  const type = file.type === "image/jpeg" ? "image/jpeg" : "image/webp";
+  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, type, 0.88));
+  if (!blob || blob.size >= file.size) return file;
+  const stem = file.name.replace(/\.[^.]+$/, "");
+  return new File([blob], `${stem}.${type === "image/jpeg" ? "jpg" : "webp"}`, { type });
+}
+
+async function postImage(url: string, field: string, file: File): Promise<string> {
+  const fd = new FormData();
+  fd.append(field, await prepareImage(file));
+  const noServer = "The CMS server did not answer. Check that npm run dev:cms is running.";
+  const res = await fetch(url, { method: "POST", credentials: "include", body: fd }).catch(() => {
+    throw new Error(noServer);
+  });
+  const data = (await res.json().catch(() => ({}))) as { url?: string; error?: unknown };
+  if (!res.ok || !data.url) {
+    throw new Error(typeof data.error === "string" ? data.error : noServer);
+  }
   return data.url;
 }
 
-/** Upload multiple image files; returns stored URLs. */
+/** Upload a single image file; returns the stored URL. */
+export async function uploadImage(file: File, folder = "images", opts?: UploadOptions): Promise<string> {
+  if (opts?.local) return URL.createObjectURL(await prepareImage(file));
+  return postImage(`/api/admin/upload-image?${uploadQuery(folder, opts)}`, "image", file);
+}
+
+/**
+ * Upload any number of images, one request each, so a photo that fails does not stop the rest.
+ * They go in order because the server numbers gallery files 1, 2, 3…
+ */
 export async function uploadImages(
-  files: FileList | File[],
+  files: File[],
   folder = "photos",
-  opts?: UploadOptions
-): Promise<string[]> {
-  const fd = new FormData();
-  Array.from(files).forEach((f) => fd.append("images", f));
-  const res = await fetch(`/api/admin/upload-images?${uploadQuery(folder, opts)}`, {
-    method: "POST",
-    credentials: "include",
-    body: fd,
-  });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(typeof data.error === "string" ? data.error : "Upload failed");
+  opts?: UploadOptions,
+  onProgress?: (current: number, total: number) => void
+): Promise<{ urls: string[]; failed: { name: string; reason: string }[] }> {
+  const urls: string[] = [];
+  const failed: { name: string; reason: string }[] = [];
+  for (const [i, file] of files.entries()) {
+    onProgress?.(i + 1, files.length);
+    try {
+      urls.push(await uploadImage(file, folder, opts));
+    } catch (err) {
+      failed.push({ name: file.name, reason: err instanceof Error ? err.message : "Upload failed" });
+    }
   }
-  const data = (await res.json()) as { urls: string[] };
-  return data.urls;
+  return { urls, failed };
 }
 
 /** Upload company logo saved as companies/{company-name}.ext */
 export async function uploadCompanyLogo(file: File, companyName: string): Promise<string> {
-  const fd = new FormData();
-  fd.append("logo", file);
   const params = new URLSearchParams({ name: companyName });
-  const res = await fetch(`/api/admin/upload-logo?${params}`, {
-    method: "POST",
-    credentials: "include",
-    body: fd,
-  });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(typeof data.error === "string" ? data.error : "Upload failed");
-  }
-  const data = (await res.json()) as { url: string };
-  return data.url;
+  return postImage(`/api/admin/upload-logo?${params}`, "logo", file);
 }
 
 /** Use an image already saved in data/images (searches primary folder/name plus extras). */

@@ -24,7 +24,7 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-08-08T18:11:21.051Z",
-    "updatedAt": "2026-10-18T03:14:49.016Z",
+    "updatedAt": "2026-12-29T11:24:05.734Z",
     "lumaLink": "https://luma.com/i8976ew3789",
     "eventbriteLink": null,
     "pageLinks": [],
@@ -54,8 +54,8 @@
       "id": "fbbd4113-c306-42d8-a151-c131891cc2b8",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "resources": [],
       "representatives": [
         {
@@ -69,7 +69,7 @@
       "id": "bbce1ce2-cbac-4b61-9ce4-fa20dfda7719",
       "companyName": "Tenki",
       "companyWebsite": "https://tenki.cloud/",
-      "companyLogo": "/images/companies/tenki.jpg",
+      "companyLogo": "/images/companies/tenki.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -99,7 +99,7 @@
       "id": "93c97153-c1bc-487f-a34f-04f98c7f3ed1",
       "companyName": "AISA One",
       "companyWebsite": "https://aisa.one/",
-      "companyLogo": "/images/companies/aisa-one.jpg",
+      "companyLogo": "/images/companies/aisa-one.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -182,7 +182,7 @@
       "customType": null,
       "companyName": "AI Global Campus",
       "companyWebsite": "https://aiglobalcampus.com/",
-      "companyLogo": "/images/companies/ai-global-campus.jpg",
+      "companyLogo": "/images/companies/ai-global-campus.png",
       "companyDescription": null,
       "representatives": [
         {
@@ -243,7 +243,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Coding with AdaL",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Colin Lowenberg",
@@ -263,7 +263,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Yezhisai Murugesan",
@@ -333,7 +333,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Selina Bian",
@@ -354,7 +354,33 @@
   ],
   "volunteers": [],
   "team": [],
-  "links": [],
-  "photos": [],
+  "links": [
+    {
+      "id": "a5e8ea48-e1fa-48bf-94e4-a915d100c749",
+      "label": "Post",
+      "url": "https://lnkd.in/p/gqC9S8uw",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "d277834c-46c8-4f7d-a661-31b10b11929e",
+      "imageUrl": "/images/events/build-your-co-founder-hackathon/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "7e7682a5-f698-41a0-bf81-25ed3140ebec",
+      "imageUrl": "/images/events/build-your-co-founder-hackathon/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "d10bf6dd-6e0b-4ade-88c0-bad326312157",
+      "imageUrl": "/images/events/build-your-co-founder-hackathon/3.png",
+      "caption": null,
+      "sortOrder": 2
+    }
+  ],
   "sponsorPackages": []
 }

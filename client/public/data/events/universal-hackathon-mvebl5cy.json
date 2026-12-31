@@ -22,7 +22,7 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-08-08T18:13:05.987Z",
-    "updatedAt": "2026-10-18T21:12:23.867Z",
+    "updatedAt": "2026-12-29T11:20:09.313Z",
     "lumaLink": null,
     "eventbriteLink": null,
     "pageLinks": [],
@@ -87,7 +87,7 @@
       "id": "811261cc-5770-424f-8083-c3066c91caa5",
       "companyName": "Tenki",
       "companyWebsite": "https://tenki.cloud/",
-      "companyLogo": "/images/companies/tenki.jpg",
+      "companyLogo": "/images/companies/tenki.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -102,8 +102,8 @@
       "id": "09019841-9e1a-4d91-8a41-d6d5b06c81ad",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "resources": [],
       "representatives": [
         {
@@ -130,16 +130,16 @@
     },
     {
       "id": "e55eaebc-56e7-41e6-ad86-3821d559c429",
-      "companyName": "Finchip AI",
-      "companyWebsite": "https://finchip.ai/",
-      "companyLogo": "/images/companies/finchip-ai.jpg",
-      "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "companyName": "Finch AI",
+      "companyWebsite": "https://finchtech.ai/",
+      "companyLogo": "/images/companies/finch-ai.png",
+      "companyDescription": "​Finch AI helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, ​Finch AI opens up a new way to think about software as something agents can own and invoke.",
       "resources": [],
       "representatives": [
         {
           "username": "Chelsey Huang",
           "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ]
     },
@@ -147,7 +147,7 @@
       "id": "896c3274-b147-419d-8c25-7e2db1b3cb0a",
       "companyName": "Flatkey",
       "companyWebsite": "https://flatkey.ai/",
-      "companyLogo": "/images/companies/flatkey.jpg",
+      "companyLogo": "/images/companies/flatkey.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -292,7 +292,7 @@
       "id": "5aa8a38b-c1b3-4fec-a233-57071f3af422",
       "companyName": "RocketRide",
       "companyWebsite": "https://cloud.rocketride.ai/",
-      "companyLogo": "/images/companies/rocketride.jpg",
+      "companyLogo": "/images/companies/rocketride.png",
       "companyDescription": "RocketRide is an open-source AI workflow platform that enables developers to build, debug, and deploy AI applications without ever leaving their IDE. Its powerful meta-harness streamlines the entire development lifecycle, making it easy to create, test, and optimize AI workflows in one place.",
       "resources": [],
       "representatives": [
@@ -322,7 +322,7 @@
       "id": "a4f9430b-8d5f-44fd-83ed-06eaa567745a",
       "companyName": "Glasser",
       "companyWebsite": "https://glasser.ai/",
-      "companyLogo": "/images/companies/glasser.jpg",
+      "companyLogo": "/images/companies/glasser.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -383,7 +383,7 @@
       "customType": null,
       "companyName": "AI Collective",
       "companyWebsite": "https://www.aicollective.com/",
-      "companyLogo": "/images/companies/ai-collective.jpg",
+      "companyLogo": "/images/companies/ai-collective.png",
       "companyDescription": null,
       "representatives": [
         {
@@ -567,7 +567,7 @@
       "username": "Gary Yang",
       "linkedin": "https://www.linkedin.com/in/gary-yangge/",
       "topic": "Agents and Skills marketplace in Finch",
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Aniket Maurya",
@@ -633,19 +633,19 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Create AI Agent Team to run a Business in Kylon",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Create No code pipelines in cloud using N8N",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Communication between Agents using BAND",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ash Kumara",
@@ -671,7 +671,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Sumit Jadgale",
@@ -707,7 +707,7 @@
       "username": "Chelsey Huang",
       "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Ali Amjad",
@@ -719,7 +719,7 @@
       "username": "Clarie Kwon",
       "linkedin": "https://www.linkedin.com/in/hayoungclairekwon/",
       "role": null,
-      "companyName": "San Francisco General Intelligence Laboratory"
+      "companyName": null
     },
     {
       "username": "Irka Pawloski",
@@ -837,7 +837,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Selina Bian",
@@ -877,7 +877,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Mansi More",
@@ -890,7 +890,105 @@
   ],
   "volunteers": [],
   "team": [],
-  "links": [],
-  "photos": [],
+  "links": [
+    {
+      "id": "e71ed3f0-7dad-4b22-b30e-fa4bdaa7fd95",
+      "label": "Post1",
+      "url": "https://lnkd.in/p/gUVPVV3N",
+      "sortOrder": 0
+    },
+    {
+      "id": "efd89a7d-4526-4176-880f-3f2d998585a5",
+      "label": "Post2",
+      "url": "https://lnkd.in/p/gavaCXpd",
+      "sortOrder": 1
+    }
+  ],
+  "photos": [
+    {
+      "id": "d0ca5e16-f152-47b4-b186-3a603a73363f",
+      "imageUrl": "/images/events/universal-hackathon/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "74b135cf-19a4-4ff4-bf7c-6f61da2b58ad",
+      "imageUrl": "/images/events/universal-hackathon/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "fd8de5a0-edc4-43e0-b362-60f89e5b97d4",
+      "imageUrl": "/images/events/universal-hackathon/3.png",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "d00b0652-7b00-4087-a7fd-981494979e9b",
+      "imageUrl": "/images/events/universal-hackathon/4.png",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "9ade1f40-10e2-4d78-8bac-de1a24dd8030",
+      "imageUrl": "/images/events/universal-hackathon/5.png",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "77aa004b-fa53-4589-a91a-51892283df8a",
+      "imageUrl": "/images/events/universal-hackathon/6.png",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "5c85b8b1-7f26-4c30-892a-71425aa3a9fb",
+      "imageUrl": "/images/events/universal-hackathon/7.png",
+      "caption": null,
+      "sortOrder": 6
+    },
+    {
+      "id": "fa68ff39-5fba-4b4a-9df6-fc995f30ce93",
+      "imageUrl": "/images/events/universal-hackathon/8.png",
+      "caption": null,
+      "sortOrder": 7
+    },
+    {
+      "id": "8380cbc4-6880-4e37-a187-0953e18b3c36",
+      "imageUrl": "/images/events/universal-hackathon/9.png",
+      "caption": null,
+      "sortOrder": 8
+    },
+    {
+      "id": "9962e5c1-a2ff-4da7-816b-f8853c6be2ec",
+      "imageUrl": "/images/events/universal-hackathon/10.png",
+      "caption": null,
+      "sortOrder": 9
+    },
+    {
+      "id": "0460fc5f-2de5-4515-91cb-d761f6fb9dad",
+      "imageUrl": "/images/events/universal-hackathon/11.png",
+      "caption": null,
+      "sortOrder": 10
+    },
+    {
+      "id": "9886e470-8e8b-464c-adeb-464215e16f72",
+      "imageUrl": "/images/events/universal-hackathon/12.png",
+      "caption": null,
+      "sortOrder": 11
+    },
+    {
+      "id": "61521c60-4558-4437-ad38-df40004d9051",
+      "imageUrl": "/images/events/universal-hackathon/13.png",
+      "caption": null,
+      "sortOrder": 12
+    },
+    {
+      "id": "ca077e0c-cb33-433f-b090-5d84f8842e8f",
+      "imageUrl": "/images/events/universal-hackathon/14.png",
+      "caption": null,
+      "sortOrder": 13
+    }
+  ],
   "sponsorPackages": []
 }

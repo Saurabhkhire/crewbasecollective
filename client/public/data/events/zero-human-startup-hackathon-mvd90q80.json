@@ -22,7 +22,7 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-08-18T21:55:33.302Z",
-    "updatedAt": "2026-10-18T03:11:13.346Z",
+    "updatedAt": "2026-12-29T11:22:46.298Z",
     "lumaLink": null,
     "eventbriteLink": null,
     "pageLinks": [],
@@ -52,7 +52,7 @@
       "id": "24a0c048-dd14-439b-be74-d9717e347c23",
       "companyName": "Tenki",
       "companyWebsite": "https://tenki.cloud/",
-      "companyLogo": "/images/companies/tenki.jpg",
+      "companyLogo": "/images/companies/tenki.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -65,16 +65,16 @@
     },
     {
       "id": "48f929cb-928a-4191-90ab-457cec218c8f",
-      "companyName": "Finchip AI",
-      "companyWebsite": "https://finchip.ai/",
-      "companyLogo": "/images/companies/finchip-ai.jpg",
-      "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "companyName": "Finch AI",
+      "companyWebsite": "https://finchtech.ai/",
+      "companyLogo": "/images/companies/finch-ai.png",
+      "companyDescription": "​Finch AI helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, ​Finch AI opens up a new way to think about software as something agents can own and invoke.",
       "resources": [],
       "representatives": [
         {
           "username": "Chelsey Huang",
           "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "id": "fefe0b80-8602-46fc-864a-cd15a495d1d2",
       "companyName": "RocketRide",
       "companyWebsite": "https://cloud.rocketride.ai/",
-      "companyLogo": "/images/companies/rocketride.jpg",
+      "companyLogo": "/images/companies/rocketride.png",
       "companyDescription": "RocketRide is an open-source AI workflow platform that enables developers to build, debug, and deploy AI applications without ever leaving their IDE. Its powerful meta-harness streamlines the entire development lifecycle, making it easy to create, test, and optimize AI workflows in one place.",
       "resources": [],
       "representatives": [
@@ -97,8 +97,8 @@
       "id": "4b215c74-7d7b-44d9-b3db-65f39b699354",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "resources": [],
       "representatives": [
         {
@@ -186,7 +186,7 @@
       "id": "7ffed172-9a26-4435-8c41-bf26662913ec",
       "companyName": "Querit",
       "companyWebsite": "https://www.querit.ai/",
-      "companyLogo": "/images/companies/image.png",
+      "companyLogo": "/images/companies/querit.png",
       "companyDescription": null,
       "resources": [],
       "representatives": []
@@ -225,7 +225,7 @@
       "id": "cb75bcb2-0c1e-410c-aedd-08dd0fd43639",
       "companyName": "Glasser",
       "companyWebsite": "https://glasser.ai/",
-      "companyLogo": "/images/companies/glasser.jpg",
+      "companyLogo": "/images/companies/glasser.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -260,7 +260,7 @@
       "customType": null,
       "companyName": "NerdConf",
       "companyWebsite": "https://www.nerdconf.com/",
-      "companyLogo": "/images/companies/nerdconf.jpg",
+      "companyLogo": "/images/companies/nerdconf.png",
       "companyDescription": null,
       "representatives": [
         {
@@ -451,7 +451,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Coding with Agents in AdaL",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Christina Bowllan",
@@ -481,7 +481,7 @@
       "username": "Chelsey Huang",
       "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
       "topic": "Agents and Skills marketplace with Finch",
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Tony Chwang",
@@ -493,7 +493,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Communication between agents using BAND",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Sahar Mor",
@@ -567,7 +567,7 @@
       "username": "Clarie Kwon",
       "linkedin": "https://www.linkedin.com/in/hayoungclairekwon/",
       "role": null,
-      "companyName": "San Francisco General Intelligence Laboratory"
+      "companyName": null
     },
     {
       "username": "Aria Shi",
@@ -661,7 +661,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Dwyane Campbell",
@@ -709,12 +709,74 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     }
   ],
   "volunteers": [],
   "team": [],
-  "links": [],
-  "photos": [],
+  "links": [
+    {
+      "id": "a991fe52-ac4b-4a4f-9cfc-ec4aa6a9053e",
+      "label": "Post",
+      "url": "https://lnkd.in/p/g-ynqTGR",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "c59fb2ab-6364-45f7-86c0-475888ccaf49",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "34c45ee0-45d4-4796-b646-d4fcd9ab9bb6",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "7e5d2b15-d230-440c-a1ab-93e2dc172afd",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/3.png",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "66e01625-289c-47c4-bef7-561bff77a337",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/4.png",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "f5239ec9-2779-43bc-83f3-dc389f423702",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/5.png",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "84eef810-0c17-41c2-b79f-4576eebf110f",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/6.png",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "3ee28276-2974-4a3b-b540-342280891a09",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/7.png",
+      "caption": null,
+      "sortOrder": 6
+    },
+    {
+      "id": "3da5ff78-b90e-40a7-a7fa-f0e84eef9139",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/8.png",
+      "caption": null,
+      "sortOrder": 7
+    },
+    {
+      "id": "9d46e500-d089-4eb9-8ebf-2bcd1be9aea9",
+      "imageUrl": "/images/events/zero-human-startup-hackathon/9.png",
+      "caption": null,
+      "sortOrder": 8
+    }
+  ],
   "sponsorPackages": []
 }

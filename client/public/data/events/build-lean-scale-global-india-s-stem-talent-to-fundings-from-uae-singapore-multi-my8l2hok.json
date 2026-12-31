@@ -1,0 +1,146 @@
+{
+  "event": {
+    "id": "810c3f34-e00b-4afb-a1cd-9f79c438f9e9",
+    "slug": "build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi-my8l2hok",
+    "name": "Build Lean, Scale Global: India’s STEM Talent to Fundings from UAE & Singapore (Multiplayer AI Special Session)",
+    "type": "workshop",
+    "description": "Part of the Multiplayer AI Hackathon at AWS Builder Loft.\n\nBuilt something at the hackathon that could become your next startup? Already running an AI company and looking for your next growth opportunity?\n\nJoin us for a founder-focused session on taking your startup beyond the demo. Learn how to build lean teams, explore international markets, connect with the right investors and VCs, and discover new pathways to funding and growth.\n\nWhat we'll cover\n- Build lean, ship faster: how early-stage AI startups can access vetted remote engineering talent through Partnr's Indian STEM talent network while reducing operational costs.\n- Explore the UAE startup ecosystem: what Abu Dhabi and Dubai offer AI founders, including startup incentives, business licenses, compute infrastructure, customers, and funding opportunities.\n- Expand into Southeast Asia: how the UAE can become a strategic stepping stone into Singapore and the wider region.\n- Access funding in the UAE and Singapore: government-backed startup programmes and incentives, accelerators, and introductions to regional investors and VCs.\n- Funding, investors and founder office hours: bring your startup ideas, hiring needs, and expansion questions for an interactive discussion.\n\nWho should attend\nStartup founders, aspiring entrepreneurs, hackathon builders looking to turn projects into companies, early-stage teams, investors, and mentors.\n\nAbout Partnr\nPartnr Network connects Indian STEM talent with remote roles at companies around the world, supporting companies across the whole journey, from upskilling to after the hire joins. Its talent pool in India is 1.5M+ strong. In the UAE (Dubai and Abu Dhabi) and Singapore, it has built relationships with accelerators, incubators and government-backed funds, which is how it helps startups find funding in both markets.",
+    "theme": "",
+    "dayLabel": "Mon, Nov 23",
+    "eventDate": "2026-11-23",
+    "endDate": null,
+    "startTime": "15:30",
+    "endTime": "17:00",
+    "location": "AWS Builder Loft, 525 Market St, San Francisco, CA 94105",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": "/images/covers/build-lean-scale-global-india-s-stem-talent-to-fundings-from-uae-singapore-multi.png",
+    "coverPageUrl": "",
+    "lumaLinks": [
+      "https://luma.com/18a4j4gu"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null,
+    "groupLink": "",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-29T10:48:47.108Z",
+    "updatedAt": "2026-12-31T20:59:59.699Z",
+    "lumaLink": "https://luma.com/18a4j4gu",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [],
+  "partners": [
+    {
+      "id": "ceb88b26-2404-484b-b7e6-a9c5dd56b8e2",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Partnr Network",
+      "companyWebsite": null,
+      "companyLogo": "/images/companies/partnr-network.png",
+      "companyDescription": "Partnr Network is building India's official International Remote Jobs Portal. They give AI teams anywhere access to role-ready engineers from 2M+ STEM graduates a year.",
+      "representatives": []
+    },
+    {
+      "id": "3e8c8bab-0cc6-49e9-818b-59b77a17c724",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Teamily AI",
+      "companyWebsite": "https://teamily.ai/",
+      "companyLogo": "/images/companies/teamily-ai.png",
+      "companyDescription": "​Teamily AI is a human-AI social platform and AI-native workspace where people and always-on AI agents collaborate in one unified messaging environment",
+      "representatives": []
+    },
+    {
+      "id": "43ead4d4-c77a-41ef-b834-d6830c888190",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Bond AI",
+      "companyWebsite": "https://bondcommunity.ai/",
+      "companyLogo": "/images/companies/bond-ai.png",
+      "companyDescription": null,
+      "representatives": []
+    },
+    {
+      "id": "1bacf480-fd6b-4560-8758-4ef6bd74100e",
+      "partnerType": "venue",
+      "customType": null,
+      "companyName": "Amazon",
+      "companyWebsite": "https://www.amazon.com/",
+      "companyLogo": "/images/companies/amazon.png",
+      "companyDescription": "Amazon Web Services (AWS) is a leading cloud computing platform that provides on-demand infrastructure, storage, databases, AI services, and developer tools. It enables businesses and developers to build, deploy, and scale applications without managing physical servers.",
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [],
+  "speakers": [],
+  "judges": [],
+  "hosts": [
+    {
+      "username": "Kritika Ravichandran",
+      "linkedin": "https://www.linkedin.com/in/kritika-ravichandran-740578104/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Partnr Network"
+    },
+    {
+      "username": "Lily",
+      "linkedin": "https://www.linkedin.com/in/huili-chen-a0b99784/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Benjamin Toney",
+      "linkedin": "https://www.linkedin.com/in/benjamin-toney/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Connie Lin",
+      "linkedin": "https://www.linkedin.com/in/wenqi-lin-174b2b263/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Sahar Mor",
+      "linkedin": "​ https://www.linkedin.com/in/sahar-mor",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Bond AI"
+    },
+    {
+      "username": "Summer Chen",
+      "linkedin": "https://www.linkedin.com/in/chen-zhe/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [
+    {
+      "id": "f737d8f7-355b-4c5b-91b9-0e79993a34d4",
+      "label": "Main event: Multiplayer AI Hackathon",
+      "url": "https://luma.com/finch-jd7i",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [],
+  "sponsorPackages": []
+}

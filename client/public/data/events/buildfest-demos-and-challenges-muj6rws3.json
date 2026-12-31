@@ -24,7 +24,7 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-09-05T14:44:22.471Z",
-    "updatedAt": "2026-09-27T02:15:17.428Z",
+    "updatedAt": "2026-12-30T00:03:23.924Z",
     "lumaLink": "https://luma.com/5agzmgqu",
     "eventbriteLink": null,
     "pageLinks": [],
@@ -46,7 +46,7 @@
         {
           "username": "Saurabh Khire",
           "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-          "companyName": "Kylon"
+          "companyName": "Govia"
         },
         {
           "username": "Christina Bowllan",
@@ -59,7 +59,7 @@
       "id": "96800e4e-29a5-447d-b28a-f5630ff4ca4c",
       "companyName": "Tenki",
       "companyWebsite": "https://tenki.cloud/",
-      "companyLogo": "/images/companies/tenki.jpg",
+      "companyLogo": "/images/companies/tenki.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -74,7 +74,7 @@
       "id": "f35f1f26-2c6b-4c8c-aee1-39b6295b952d",
       "companyName": "Wasmer",
       "companyWebsite": "https://wasmer.io/",
-      "companyLogo": "/images/companies/wasmer.jpg",
+      "companyLogo": "/images/companies/wasmer.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -104,7 +104,7 @@
       "id": "0c63cc7f-0b8d-4a65-9747-e0cfe3d7fd08",
       "companyName": "RocketRide",
       "companyWebsite": "https://cloud.rocketride.ai/",
-      "companyLogo": "/images/companies/rocketride.jpg",
+      "companyLogo": "/images/companies/rocketride.png",
       "companyDescription": "RocketRide is an open-source AI workflow platform that enables developers to build, debug, and deploy AI applications without ever leaving their IDE. Its powerful meta-harness streamlines the entire development lifecycle, making it easy to create, test, and optimize AI workflows in one place.",
       "resources": [],
       "representatives": [
@@ -117,21 +117,21 @@
     },
     {
       "id": "862ad805-820a-46d0-b147-aa087cf4d2ea",
-      "companyName": "Finchip AI",
-      "companyWebsite": "https://finchip.ai/",
-      "companyLogo": "/images/companies/finchip-ai.jpg",
-      "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "companyName": "Finch AI",
+      "companyWebsite": "https://finchtech.ai/",
+      "companyLogo": "/images/companies/finch-ai.png",
+      "companyDescription": "​Finch AI helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, ​Finch AI opens up a new way to think about software as something agents can own and invoke.",
       "resources": [],
       "representatives": [
         {
           "username": "Gary Yang",
           "linkedin": "https://www.linkedin.com/in/gary-yangge/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "username": "Martina Beg",
           "linkedin": "https://www.linkedin.com/in/martinabeg/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ]
     },
@@ -139,7 +139,7 @@
       "id": "125208c0-de83-439c-9ea9-4067a77418d4",
       "companyName": "Flatkey",
       "companyWebsite": "https://flatkey.ai/",
-      "companyLogo": "/images/companies/flatkey.jpg",
+      "companyLogo": "/images/companies/flatkey.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -214,8 +214,8 @@
       "id": "95729269-d7c2-4534-9c2a-43fecddd6519",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "resources": [],
       "representatives": [
         {
@@ -259,7 +259,7 @@
       "id": "c2c29f86-614f-407d-8e27-45594b826469",
       "companyName": "Massive",
       "companyWebsite": "https://www.joinmassive.com/",
-      "companyLogo": "/images/companies/massive.jpg",
+      "companyLogo": "/images/companies/massive.png",
       "companyDescription": null,
       "resources": [],
       "representatives": [
@@ -278,7 +278,7 @@
       "customType": null,
       "companyName": "Builder Base",
       "companyWebsite": "https://builderbase.com/",
-      "companyLogo": "/images/companies/builder-base.jpg",
+      "companyLogo": "/images/companies/builder-base.png",
       "companyDescription": null,
       "representatives": [
         {
@@ -310,7 +310,7 @@
       "customType": null,
       "companyName": "NerdConf",
       "companyWebsite": "https://www.nerdconf.com/",
-      "companyLogo": "/images/companies/nerdconf.jpg",
+      "companyLogo": "/images/companies/nerdconf.png",
       "companyDescription": null,
       "representatives": [
         {
@@ -410,7 +410,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Create AI Agents team using Kylon",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Colin Lowenberg",
@@ -428,7 +428,7 @@
       "username": "Gary Yang",
       "linkedin": "https://www.linkedin.com/in/gary-yangge/",
       "topic": "Give AI agents reusable skills to perform specific tasks more reliably using Finchip",
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Yezhisai Murugesan",
@@ -499,7 +499,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",
@@ -577,6 +577,43 @@
   "volunteers": [],
   "team": [],
   "links": [],
-  "photos": [],
+  "photos": [
+    {
+      "id": "d5b36f14-bbcf-4402-988d-fc1bb62f3ca7",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/1.jpg",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "755e8a4d-10bd-4bc3-93da-a34d19f66a4d",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/2.jpg",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "a7724c93-8323-45c5-9eff-74715c9f5fbe",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/3.jpg",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "7e0887a1-6186-439c-9255-8a709b84ea4d",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/4.jpg",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "d8190e22-8a58-4fc0-94b3-e1c19970f240",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/5.jpg",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "5d83509a-23a0-472f-8e2d-3db13bd70c5a",
+      "imageUrl": "/images/events/buildfest-demos-and-challenges/6.jpg",
+      "caption": null,
+      "sortOrder": 5
+    }
+  ],
   "sponsorPackages": []
 }

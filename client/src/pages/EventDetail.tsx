@@ -12,10 +12,10 @@ import {
   Loader2,
   Handshake,
   Link2,
-  Play,
   type LucideIcon,
 } from "lucide-react";
 import { loadData } from "@/lib/api";
+import { SPONSORSHIP_EMAIL, sponsorshipMailto } from "@/lib/sponsor-packages";
 import {
   formatDate,
   formatTime,
@@ -761,37 +761,6 @@ export default function EventDetailPage() {
             </EventBand>
           )}
 
-          {!!data.sponsorPackages?.length && (
-            <EventBand title="Sponsor deck" icon={Play} tone="sponsors">
-              <div className="space-y-5">
-                {data.sponsorPackages.map((p) => (
-                  <Link
-                    key={p.slug}
-                    to={`/packages/${p.slug}`}
-                    className="group grid items-center gap-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-                  >
-                    {p.coverImageUrl && (
-                      <img
-                        src={p.coverImageUrl}
-                        alt=""
-                        loading="lazy"
-                        className="aspect-video w-full rounded-xl object-cover"
-                      />
-                    )}
-                    <div>
-                      <h3 className="text-lg font-semibold text-white">{p.title}</h3>
-                      {p.tagline && <p className="mt-1 text-[15px] text-[var(--muted)]">{p.tagline}</p>}
-                      <p className="mt-1 text-sm text-[var(--muted)]">Tiers: {p.tierNames.join(", ")}</p>
-                      <span className="btn-secondary mt-4 inline-flex items-center gap-2">
-                        <Play size={16} /> Play the deck
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </EventBand>
-          )}
-
           {event.theme && (
             <EventBand title="Theme" tone="default">
               <p className="text-lg font-medium text-white">{event.theme}</p>
@@ -1160,6 +1129,28 @@ export default function EventDetailPage() {
             </EventBand>
           )}
         </div>
+
+        <section aria-labelledby="event-sponsorship" className="mt-8 border-t border-[var(--border)] pt-5">
+          <h2 id="event-sponsorship" className="text-sm font-semibold text-white">Want to sponsor this event?</h2>
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            {(data.sponsorPackages?.length ? data.sponsorPackages : [null]).map((deck) => (
+              <Link
+                key={deck?.slug ?? "general"}
+                to={deck ? `/packages/${encodeURIComponent(deck.slug)}` : "/packages"}
+                className="rounded-md border border-[var(--border)] px-3 py-1.5 text-[var(--muted)] hover:text-white"
+                aria-label={deck && (data.sponsorPackages?.length ?? 0) > 1 ? `Read sponsor deck: ${deck.title}` : undefined}
+              >
+                {deck && (data.sponsorPackages?.length ?? 0) > 1 ? `Read sponsor deck: ${deck.title}` : "Read sponsor deck"}
+              </Link>
+            ))}
+            <p className="text-[var(--muted)]">
+              Email to{" "}
+              <a href={sponsorshipMailto(event.name)} className="hover:text-white hover:underline">
+                {SPONSORSHIP_EMAIL}
+              </a>
+            </p>
+          </div>
+        </section>
 
         <div className="mt-10">
           <Link to="/events" className="text-sm text-[var(--cyan)] hover:underline">

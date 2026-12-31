@@ -1,0 +1,173 @@
+{
+  "event": {
+    "id": "d50ba830-cc73-49d0-9210-9494f7b1fc48",
+    "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+    "name": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+    "type": "workshop",
+    "description": "Part of the Trading Agents Winterhack (Christmas Edition) at AWS Builder Loft.\n\nBuilt an agent, skill, or tool at Winterhack that other builders actually wanted to buy? That's an early signal of demand, and it could become your next startup. Already running an AI company and looking for your next growth opportunity?\n\nJoin us for a founder-focused session on turning what you built into a fundable, scalable business. Explore how to find your first users, build lean teams, acquire customers, connect with the right investors, and unlock international growth opportunities across the UAE and Singapore.\n\nWhat we'll cover\n- Acquiring first customers and building sustainable growth\n- What makes a startup attractive and ready for investment\n- Fundraising strategies, investor expectations, and common pitching mistakes\n- Opportunities to raise capital and expand into the UAE and Singapore\n- Building lean teams, accessing talent, and scaling efficiently\n\nHow Partnr supports founders\n- Hiring: build lean with vetted remote engineering talent from Partnr's 1.5M+ strong Indian STEM talent network.\n- Adoption: pilot your product with a cohort of students, and get 1:1 time with the top submissions and most active users.\n- Funding: get guidance and introductions to raise in the UAE and Singapore.\n\nWho should attend\nStartup founders and early-stage AI teams, hackathon builders turning agents and tools into startups, entrepreneurs exploring fundraising and international expansion, investors, VCs, and mentors.\n\nAbout Partnr\nPartnr Network connects Indian STEM talent with remote roles at companies around the world, supporting companies across the whole journey, from upskilling to after the hire joins. Its talent pool in India is 1.5M+ strong. In the UAE (Dubai and Abu Dhabi) and Singapore, it has built relationships with accelerators, incubators and government-backed funds, which is how it helps startups find funding in both markets.",
+    "theme": "",
+    "dayLabel": "Fri, Dec 18",
+    "eventDate": "2026-12-18",
+    "endDate": null,
+    "startTime": "15:30",
+    "endTime": "17:00",
+    "location": "AWS Builder Loft, 525 Market St, San Francisco, CA 94105",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": "/images/covers/build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin.png",
+    "coverPageUrl": "",
+    "lumaLinks": [
+      "https://luma.com/partnr-hlc7"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null,
+    "groupLink": "",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-29T10:48:47.037Z",
+    "updatedAt": "2026-12-31T20:57:05.751Z",
+    "lumaLink": "https://luma.com/partnr-hlc7",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [],
+  "partners": [
+    {
+      "id": "dd8ded4d-c5d1-4054-ada3-6e91496cbb98",
+      "companyId": "13e2b37f-2610-464b-b3d5-71fb32a29f6e",
+      "customName": null,
+      "partnerType": "host",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 0,
+      "representatives": []
+    },
+    {
+      "id": "ad7403de-3808-40e0-b9a2-3fe09fbd461f",
+      "companyId": "f8d0ad39-c8ad-4daf-a653-ec12d80cc222",
+      "customName": null,
+      "partnerType": "venue",
+      "customType": null,
+      "status": "confirmed",
+      "sortOrder": 1,
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [],
+  "speakers": [
+    {
+      "id": "2cdf01a2-7dd0-45fc-8050-11281d129fa3",
+      "userId": "b99a7683-b4ef-481e-a890-d4b81087e96a",
+      "topic": "Panel: From First Users to Global Funding",
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "a93b2353-d546-41e1-b189-96518ca08b40",
+      "userId": "2b63cb5a-8116-4d84-aed4-ad94ae770be3",
+      "topic": "Panel: From First Users to Global Funding",
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "50dbd7dd-e04a-4b78-90ff-1b4ec4e99907",
+      "userId": "e280f837-5eaa-4a14-aa8b-ca5cd450d5cd",
+      "topic": "Panel: From First Users to Global Funding",
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "8cbaf732-252c-44d1-9878-6b3af7024535",
+      "userId": "39125e97-a561-4e63-b1f8-2fb5f0d1c2b9",
+      "topic": "Panel: From First Users to Global Funding",
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "b3f35b74-e034-46eb-a0df-c43da306a513",
+      "userId": "86608069-a905-4455-89f4-d3ccdeec4e69",
+      "topic": "Panel: From First Users to Global Funding",
+      "status": "confirmed",
+      "sortOrder": 4
+    },
+    {
+      "id": "ec9652f5-e7c5-4ac5-82eb-1b64606cee2b",
+      "userId": "71fda600-99d7-423c-a98b-bf83055beaf1",
+      "topic": "Panel: From First Users to Global Funding",
+      "status": "confirmed",
+      "sortOrder": 5
+    }
+  ],
+  "judges": [],
+  "hosts": [
+    {
+      "id": "9e75d267-b100-4132-a490-ed29baacbe8d",
+      "userId": "7b46857b-3399-4387-9097-6de69d0f70c1",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 0
+    },
+    {
+      "id": "5f0f421f-557a-409a-8ac3-a7c7269f0e24",
+      "userId": "b99a7683-b4ef-481e-a890-d4b81087e96a",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 1
+    },
+    {
+      "id": "38782b3f-abdf-4dcf-86b1-0064cddf9ac9",
+      "userId": "00c97243-f173-4d48-a919-24ec0fac8a35",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 2
+    },
+    {
+      "id": "d35c17c0-d9c7-4460-b132-a371878a3aa2",
+      "userId": "71fda600-99d7-423c-a98b-bf83055beaf1",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 3
+    },
+    {
+      "id": "d76653c8-2b77-415e-8625-6e3bcda63676",
+      "userId": "31a6e5c3-6983-4023-9e81-4df2e7cc1f6d",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "status": "confirmed",
+      "sortOrder": 4
+    }
+  ],
+  "associated": [],
+  "staffRoles": [],
+  "links": [
+    {
+      "id": "f56f889b-451a-4b1b-86d3-e6869daa6cd8",
+      "label": "Partnr Q&A & follow-up form",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScnDXrUhMgzFctMCVc0Aq_gpOoq9Yo0B4SMTUOsxytOZZFBow/viewform",
+      "sortOrder": 0
+    },
+    {
+      "id": "256cd9c9-7591-465b-9332-944c061ff1c9",
+      "label": "Main event: Trading Agents Winterhack",
+      "url": "https://luma.com/finch-yeg0",
+      "sortOrder": 1
+    }
+  ],
+  "photos": [],
+  "liveState": null,
+  "externals": []
+}

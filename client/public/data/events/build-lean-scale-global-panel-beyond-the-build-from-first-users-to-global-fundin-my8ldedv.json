@@ -1,0 +1,161 @@
+{
+  "event": {
+    "id": "d50ba830-cc73-49d0-9210-9494f7b1fc48",
+    "slug": "build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin-my8ldedv",
+    "name": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding (AgentVerse Winterhack Special Session)",
+    "type": "workshop",
+    "description": "Part of the Trading Agents Winterhack (Christmas Edition) at AWS Builder Loft.\n\nBuilt an agent, skill, or tool at Winterhack that other builders actually wanted to buy? That's an early signal of demand, and it could become your next startup. Already running an AI company and looking for your next growth opportunity?\n\nJoin us for a founder-focused session on turning what you built into a fundable, scalable business. Explore how to find your first users, build lean teams, acquire customers, connect with the right investors, and unlock international growth opportunities across the UAE and Singapore.\n\nWhat we'll cover\n- Acquiring first customers and building sustainable growth\n- What makes a startup attractive and ready for investment\n- Fundraising strategies, investor expectations, and common pitching mistakes\n- Opportunities to raise capital and expand into the UAE and Singapore\n- Building lean teams, accessing talent, and scaling efficiently\n\nHow Partnr supports founders\n- Hiring: build lean with vetted remote engineering talent from Partnr's 1.5M+ strong Indian STEM talent network.\n- Adoption: pilot your product with a cohort of students, and get 1:1 time with the top submissions and most active users.\n- Funding: get guidance and introductions to raise in the UAE and Singapore.\n\nWho should attend\nStartup founders and early-stage AI teams, hackathon builders turning agents and tools into startups, entrepreneurs exploring fundraising and international expansion, investors, VCs, and mentors.\n\nAbout Partnr\nPartnr Network connects Indian STEM talent with remote roles at companies around the world, supporting companies across the whole journey, from upskilling to after the hire joins. Its talent pool in India is 1.5M+ strong. In the UAE (Dubai and Abu Dhabi) and Singapore, it has built relationships with accelerators, incubators and government-backed funds, which is how it helps startups find funding in both markets.",
+    "theme": "",
+    "dayLabel": "Fri, Dec 18",
+    "eventDate": "2026-12-18",
+    "endDate": null,
+    "startTime": "15:30",
+    "endTime": "17:00",
+    "location": "AWS Builder Loft, 525 Market St, San Francisco, CA 94105",
+    "locationLat": null,
+    "locationLng": null,
+    "coverImageUrl": "/images/covers/build-lean-scale-global-panel-beyond-the-build-from-first-users-to-global-fundin.png",
+    "coverPageUrl": "",
+    "lumaLinks": [
+      "https://luma.com/partnr-hlc7"
+    ],
+    "eventbriteLinks": [],
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null,
+    "groupLink": "",
+    "isPartnerEvent": false,
+    "isPublished": true,
+    "createdAt": "2026-12-29T10:48:47.037Z",
+    "updatedAt": "2026-12-31T20:57:05.751Z",
+    "lumaLink": "https://luma.com/partnr-hlc7",
+    "eventbriteLink": null
+  },
+  "tracks": [],
+  "sponsors": [],
+  "partners": [
+    {
+      "id": "dd8ded4d-c5d1-4054-ada3-6e91496cbb98",
+      "partnerType": "host",
+      "customType": null,
+      "companyName": "Partnr Network",
+      "companyWebsite": null,
+      "companyLogo": "/images/companies/partnr-network.png",
+      "companyDescription": "Partnr Network is building India's official International Remote Jobs Portal. They give AI teams anywhere access to role-ready engineers from 2M+ STEM graduates a year.",
+      "representatives": []
+    },
+    {
+      "id": "ad7403de-3808-40e0-b9a2-3fe09fbd461f",
+      "partnerType": "venue",
+      "customType": null,
+      "companyName": "Amazon",
+      "companyWebsite": "https://www.amazon.com/",
+      "companyLogo": "/images/companies/amazon.png",
+      "companyDescription": "Amazon Web Services (AWS) is a leading cloud computing platform that provides on-demand infrastructure, storage, databases, AI services, and developer tools. It enables businesses and developers to build, deploy, and scale applications without managing physical servers.",
+      "representatives": []
+    }
+  ],
+  "prizes": [],
+  "schedule": [],
+  "speakers": [
+    {
+      "username": "Kate Yanchenko",
+      "linkedin": "https://www.linkedin.com/in/kateyan/",
+      "topic": "Panel: From First Users to Global Funding",
+      "companyName": null
+    },
+    {
+      "username": "Serephina Ha",
+      "linkedin": null,
+      "topic": "Panel: From First Users to Global Funding",
+      "companyName": null
+    },
+    {
+      "username": "Maggie Sin",
+      "linkedin": null,
+      "topic": "Panel: From First Users to Global Funding",
+      "companyName": null
+    },
+    {
+      "username": "Sumit Jagdale",
+      "linkedin": null,
+      "topic": "Panel: From First Users to Global Funding",
+      "companyName": null
+    },
+    {
+      "username": "Martin Beck",
+      "linkedin": null,
+      "topic": "Panel: From First Users to Global Funding",
+      "companyName": null
+    },
+    {
+      "username": "Mariane Bekker",
+      "linkedin": "https://www.linkedin.com/in/marianebekker/",
+      "topic": "Panel: From First Users to Global Funding",
+      "companyName": "You.com"
+    }
+  ],
+  "judges": [],
+  "hosts": [
+    {
+      "username": "Kritika Ravichandran",
+      "linkedin": "https://www.linkedin.com/in/kritika-ravichandran-740578104/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "Partnr Network"
+    },
+    {
+      "username": "Kate Yanchenko",
+      "linkedin": "https://www.linkedin.com/in/kateyan/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Vibha Choudhary",
+      "linkedin": "https://www.linkedin.com/in/vibha-choudhary-product-manager/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    },
+    {
+      "username": "Mariane Bekker",
+      "linkedin": "https://www.linkedin.com/in/marianebekker/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": "You.com"
+    },
+    {
+      "username": "Kathy Wang",
+      "linkedin": "https://www.linkedin.com/in/kathytwang/",
+      "hostType": "host",
+      "customType": null,
+      "role": null,
+      "companyName": null
+    }
+  ],
+  "volunteers": [],
+  "team": [],
+  "links": [
+    {
+      "id": "f56f889b-451a-4b1b-86d3-e6869daa6cd8",
+      "label": "Partnr Q&A & follow-up form",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScnDXrUhMgzFctMCVc0Aq_gpOoq9Yo0B4SMTUOsxytOZZFBow/viewform",
+      "sortOrder": 0
+    },
+    {
+      "id": "256cd9c9-7591-465b-9332-944c061ff1c9",
+      "label": "Main event: Trading Agents Winterhack",
+      "url": "https://luma.com/finch-yeg0",
+      "sortOrder": 1
+    }
+  ],
+  "photos": [],
+  "sponsorPackages": []
+}

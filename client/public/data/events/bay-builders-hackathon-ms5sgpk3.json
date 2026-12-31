@@ -164,7 +164,7 @@
       "id": "a7538f70-6613-4f1d-b971-6f5b878dce52",
       "companyName": "GrowthMasters",
       "companyWebsite": "https://growthmasters.io/",
-      "companyLogo": "/images/companies/growthmasters.jpg",
+      "companyLogo": "/images/companies/growthmasters.png",
       "companyDescription": "GrowthMasters is a growth-focused platform that helps businesses and startups accelerate their growth through strategic marketing, sales, and business development solutions. It focuses on helping companies improve customer acquisition, optimize growth strategies, and build scalable systems for long-term success.",
       "resources": [],
       "representatives": [
@@ -249,7 +249,7 @@
       "id": "29f6992f-451d-4865-aa7a-a469c460682f",
       "companyName": "RocketRide",
       "companyWebsite": "https://cloud.rocketride.ai/",
-      "companyLogo": "/images/companies/rocketride.jpg",
+      "companyLogo": "/images/companies/rocketride.png",
       "companyDescription": "RocketRide is an open-source AI workflow platform that enables developers to build, debug, and deploy AI applications without ever leaving their IDE. Its powerful meta-harness streamlines the entire development lifecycle, making it easy to create, test, and optimize AI workflows in one place.",
       "resources": [],
       "representatives": [
@@ -267,21 +267,21 @@
     },
     {
       "id": "3f1ca1b9-d576-4b88-aac0-85f04b9d5324",
-      "companyName": "Finchip AI",
-      "companyWebsite": "https://finchip.ai/",
-      "companyLogo": "/images/companies/finchip-ai.jpg",
-      "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "companyName": "Finch AI",
+      "companyWebsite": "https://finchtech.ai/",
+      "companyLogo": "/images/companies/finch-ai.png",
+      "companyDescription": "​Finch AI helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, ​Finch AI opens up a new way to think about software as something agents can own and invoke.",
       "resources": [],
       "representatives": [
         {
           "username": "Coco Wang",
           "linkedin": "https://www.linkedin.com/in/coco-wang-28781b87/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "username": "Chelsey Huang",
           "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ]
     },
@@ -304,7 +304,7 @@
       "id": "7cd20ab7-4621-43b8-b0d2-a57c714e237b",
       "companyName": "Agent OS",
       "companyWebsite": "https://app.theagentos.space/",
-      "companyLogo": "/images/companies/agent-os.jpg",
+      "companyLogo": "/images/companies/agent-os.png",
       "companyDescription": "​AgentOS is an operating system for AI agents, built around runtime, observability, security, and evals. It helps teams build agents that are easier to trace, monitor, test, and deploy with more confidence.",
       "resources": [],
       "representatives": [
@@ -496,13 +496,13 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Safety app for police encounters using Govia",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Chelsey Huang",
       "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
       "topic": "AI Skills in FinChip",
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Mansi More",
@@ -520,19 +520,19 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Web search to AI applications in You.com",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Enterprise AI collaboration platform in BAND",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Persistent memory for AI agents in Cognee",
-      "companyName": null
+      "companyName": "Govia"
     }
   ],
   "judges": [
@@ -606,7 +606,7 @@
       "username": "Chelsey Huang",
       "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Amitabh Das",
@@ -630,7 +630,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Anya Ozmen",
@@ -750,7 +750,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     }
   ],
   "hosts": [
@@ -768,7 +768,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Coco Wang",
@@ -776,7 +776,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Saurabh Khire",
@@ -784,7 +784,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",

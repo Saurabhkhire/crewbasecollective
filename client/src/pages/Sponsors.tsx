@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { Loader2, Play } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { SponsorDisplay } from "@/components/SponsorDisplay";
 import { loadData } from "@/lib/api";
 import { PARTNER_TYPE_LABELS } from "@/lib/utils";
@@ -62,7 +61,7 @@ export default function SponsorsPage() {
       .then((raw) => {
         setSponsors(raw.sponsors || []);
         if (Array.isArray(raw.partners) && raw.partners.length) {
-          setPartners(raw.partners.filter((p) => (p.companies || []).length > 0));
+          setPartners(raw.partners.filter((p) => p.partnerType !== "host" && (p.companies || []).length > 0));
         } else {
           // Legacy shape
           const legacy: PartnerSection[] = [];
@@ -89,9 +88,6 @@ export default function SponsorsPage() {
       <p className="section-subtitle">
         Organizations that have sponsored and partnered on live Crewbase Collective events.
       </p>
-      <Link to="/packages" className="btn-primary mt-6">
-        <Play size={16} /> See sponsor packages
-      </Link>
 
       {!loaded ? (
         <div className="mt-12 flex justify-center">

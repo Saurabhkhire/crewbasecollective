@@ -88,7 +88,7 @@
       "id": "59635313-1e18-4cc4-a010-a8f2ef5f7272",
       "companyName": "Lyzr",
       "companyWebsite": "https://www.lyzr.ai/",
-      "companyLogo": "/images/companies/lyzr.jpg",
+      "companyLogo": "/images/companies/lyzr.png",
       "companyDescription": "Build production-grade, multi-agent AI workflows for sports analytics or coaching insights using a low-code agentic framework.",
       "resources": [],
       "representatives": []
@@ -178,7 +178,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Zhi Ling",
@@ -206,7 +206,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",

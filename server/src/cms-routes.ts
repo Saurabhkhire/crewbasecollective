@@ -13,6 +13,7 @@ import {
   deleteSponsorPackage,
   getEventRecord,
   listCompanies,
+  reorderCompanies,
   listEventRecords,
   listPeople,
   listSponsorPackages,
@@ -33,6 +34,7 @@ import {
   publicAdminSettings,
 } from "./data/repository.js";
 import {
+  DECK_SECTION_TYPES,
   isCompetitionEvent,
   newId,
   normalizeRoleStatus,
@@ -55,6 +57,7 @@ import {
   logoUploadMiddleware,
   multiImageUpload,
   singleImageUpload,
+  handleUploadError,
 } from "./local-upload.js";
 import {
   applyEmailPlaceholders,
@@ -104,6 +107,7 @@ cmsRouter.post("/upload-image", singleImageUpload, (req, res) => {
 cmsRouter.post("/upload-images", multiImageUpload, (req, res) => {
   handleMultiImageUpload(req, res).then(rebuild);
 });
+cmsRouter.use(["/upload-logo", "/upload-image", "/upload-images"], handleUploadError);
 cmsRouter.get("/resolve-image", handleResolveImage);
 cmsRouter.get("/list-images", handleListImages);
 
@@ -188,7 +192,6 @@ cmsRouter.get("/companies", (_req, res) => {
           ),
         };
       })
-      .sort((a, b) => a.name.localeCompare(b.name))
   );
 });
 
@@ -237,6 +240,17 @@ cmsRouter.put("/companies", (req, res) => {
   res.json(row);
 });
 
+cmsRouter.put("/companies/order", (req, res) => {
+  const parsed = z.object({ ids: z.array(z.string()).min(1) }).safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "The new order is missing" });
+    return;
+  }
+  reorderCompanies(parsed.data.ids);
+  rebuild();
+  res.json({ success: true });
+});
+
 cmsRouter.delete("/companies", (req, res) => {
   const { id } = req.body ?? {};
   if (!id) {
@@ -249,6 +263,115 @@ cmsRouter.delete("/companies", (req, res) => {
 });
 
 // ─── Sponsor packages ────────────────────────────────────────────────────────
+
+const deckText = z.string().trim().max(5000, "Keep each text under 5,000 characters");
+const deckId = z.string().min(1);
+const deckDate = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, "Pick a valid date");
+
+/** Blank, a page on this site ("/events/..."), or a web address; https:// is added when missing. */
+const deckUrl = z
+  .string()
+  .trim()
+  .transform((v) => (!v || /^\/(?!\/)/.test(v) || /^[a-z][a-z\d+.-]*:\/\//i.test(v) ? v : `https://${v}`))
+  .refine((v) => {
+    if (!v || v.startsWith("/")) return true;
+    try {
+      return /^https?:$/.test(new URL(v).protocol);
+    } catch {
+      return false;
+    }
+  }, "One of the links is not a valid web address");
+const deckLinks = z.array(z.object({ title: deckText, url: deckUrl }));
+
+const deckWhenSchema = z
+  .object({
+    dateMode: z.enum(["none", "date", "month", "between"]),
+    date: deckDate,
+    endDate: deckDate,
+    month: z.string().regex(/^(\d{4}-\d{2})?$/, "Write the month as YYYY-MM"),
+    weekday: deckText,
+    dateTargeted: z.boolean(),
+    startTime: z.string(),
+    endTime: z.string(),
+    timeTargeted: z.boolean(),
+    venue: deckText,
+    venueTargeted: z.boolean(),
+  })
+  .refine(
+    (w) => !["date", "between"].includes(w.dateMode) || !w.date || !w.endDate || w.date <= w.endDate,
+    "The end date is before the start date"
+  );
+
+const deckBoxes = z.array(z.object({ id: deckId, label: deckText, value: deckText }));
+
+const deckSectionSchema = z.object({
+  id: deckId,
+  type: z.enum(DECK_SECTION_TYPES),
+  hidden: z.boolean(),
+  place: z.enum(["flow", "top", "end"]),
+  title: deckText,
+  text: deckText,
+  boxes: deckBoxes,
+  events: z.array(z.object({ id: deckId, title: deckText, url: deckUrl, boxes: deckBoxes })),
+  logos: z.array(
+    z.object({
+      id: deckId,
+      companyId: z.string().nullable(),
+      name: deckText,
+      website: deckUrl,
+      imageUrl: z.string(),
+    })
+  ),
+  links: deckLinks,
+  photos: z.array(z.string().min(1)).max(24, "Use at most 24 photos per section"),
+  photoPosition: z.enum(["top", "above", "between", "below", "left", "right"]),
+  photoLayout: z.enum(["grid", "strip", "large"]),
+});
+
+const wholeDollars = z.number().int("Use whole dollars").min(0, "Amounts can't be negative");
+
+/** What a tier, an add-on and a sub-tier have in common. */
+const tierFields = (what: string) => ({
+  id: deckId,
+  name: z.string().trim().min(1, `Every ${what} needs a name`),
+  amount: wholeDollars,
+  prizeAmount: wholeDollars,
+  customSplit: z.array(
+    z.object({
+      id: deckId,
+      name: z.string().trim().min(1, "Every part of a distribution needs a name"),
+      percent: z.number().min(0, "Percentages can't be negative").max(100, "A percentage can't be over 100"),
+    })
+  ),
+  benefits: z.array(
+    z.object({
+      id: deckId,
+      title: z.string().trim().min(1, "Every benefit needs text"),
+      detail: z
+        .string()
+        .trim()
+        .nullish()
+        .transform((v) => v || null),
+    })
+  ),
+});
+
+function checkSplit(
+  t: { name: string; amount: number; prizeAmount: number; customSplit: { percent: number }[] },
+  ctx: z.RefinementCtx
+) {
+  if (t.prizeAmount > t.amount) {
+    ctx.addIssue({ code: "custom", message: "Prizes can't be more than the tier amount" });
+  }
+  const total = t.customSplit.reduce((sum, part) => sum + part.percent, 0);
+  // Thirds written as 33.33 or 33.3 are fine.
+  if (t.customSplit.length && Math.abs(total - 100) > 0.11) {
+    ctx.addIssue({
+      code: "custom",
+      message: `The distribution of ${t.name} adds up to ${Number(total.toFixed(2))}%. It has to be 100%`,
+    });
+  }
+}
 
 const sponsorPackageSchema = z.object({
   title: z.string().trim().min(1, "Give the package a title"),
@@ -266,28 +389,31 @@ const sponsorPackageSchema = z.object({
     .string()
     .nullish()
     .transform((v) => v || null),
-  photos: z.array(z.string().min(1)).max(24, "Use at most 24 photos").default([]),
+  links: deckLinks.default([]),
+  background: z.object({
+    preset: z.string().regex(/^(#[0-9a-f]{6}|[a-z-]+)$/i, "Pick a background style or color"),
+    imageUrl: z.string(),
+    fade: z.number().min(0).max(100),
+  }),
+  when: deckWhenSchema.nullable(),
+  sections: z
+    .array(deckSectionSchema)
+    .refine((all) => all.filter((s) => s.type === "tiers").length === 1, "The deck needs one tiers section"),
+  contact: z.object({
+    text: deckText,
+    emails: z.array(z.string().trim().email("One of the contact emails is not valid")),
+    linkedin: deckLinks,
+  }),
   tiers: z.array(
     z
       .object({
-        id: z.string().min(1),
-        name: z.string().trim().min(1, "Every tier needs a name"),
-        amount: z.number().int("Use whole dollars").min(0, "Amounts can't be negative"),
-        prizeAmount: z.number().int("Use whole dollars").min(0, "Amounts can't be negative"),
-        benefits: z.array(
-          z.object({
-            id: z.string().min(1),
-            title: z.string().trim().min(1, "Every benefit needs text"),
-            detail: z
-              .string()
-              .trim()
-              .nullish()
-              .transform((v) => v || null),
-          })
-        ),
+        ...tierFields("tier"),
+        kind: z.enum(["tier", "addon"]),
+        subTiers: z.array(z.object(tierFields("sub-tier")).superRefine(checkSplit)),
       })
-      .refine((t) => t.prizeAmount <= t.amount, "Prizes can't be more than the tier amount")
+      .superRefine(checkSplit)
   ),
+  customSponsorship: z.boolean(),
 });
 
 /** Validates the body; on failure sends a 400 and returns null. */
@@ -297,8 +423,11 @@ function parseSponsorPackage(req: Request, res: Response) {
     res.status(400).json({ error: parsed.error.issues[0].message });
     return null;
   }
-  if (parsed.data.isPublished && !parsed.data.tiers.length) {
-    res.status(400).json({ error: "Add at least one tier before publishing" });
+  const showsTiers = parsed.data.sections.some((s) => s.type === "tiers" && !s.hidden);
+  if (parsed.data.isPublished && showsTiers && !parsed.data.tiers.length && !parsed.data.customSponsorship) {
+    res.status(400).json({
+      error: "Add at least one tier or turn on custom sponsorship before publishing, or hide the sponsorship options section",
+    });
     return null;
   }
   return parsed.data;

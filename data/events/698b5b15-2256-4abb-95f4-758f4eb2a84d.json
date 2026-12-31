@@ -24,9 +24,14 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-07-31T09:47:07.256Z",
-    "updatedAt": "2026-08-08T05:36:57.102Z",
+    "updatedAt": "2026-12-30T00:04:11.719Z",
     "lumaLink": "https://luma.com/vsl63ftr",
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -41,7 +46,8 @@
           "userId": "6a0cdb5d-4781-4dc9-b308-bc978015a90e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "a6689078-6ecf-4221-94b4-4d5a422012e1",
@@ -49,7 +55,8 @@
       "personId": null,
       "status": "confirmed",
       "sortOrder": 1,
-      "representatives": []
+      "representatives": [],
+      "resources": []
     }
   ],
   "partners": [],
@@ -123,7 +130,70 @@
     }
   ],
   "links": [],
-  "photos": [],
+  "photos": [
+    {
+      "id": "e43dd35f-5c12-4ed9-8ff6-e8a8b9cd1bea",
+      "imageUrl": "/images/events/builders-campfire/1.jpg",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "d86b2d26-ddc0-4706-a9db-4b233adb4c3f",
+      "imageUrl": "/images/events/builders-campfire/2.jpg",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "dcd81c95-7062-4c70-ae81-e8646fb80a00",
+      "imageUrl": "/images/events/builders-campfire/3.jpg",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "d100394b-2b12-4559-a697-2a6d24b1538a",
+      "imageUrl": "/images/events/builders-campfire/4.jpg",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "1bc2f125-a4e4-4e5f-81cf-6783a57bbea2",
+      "imageUrl": "/images/events/builders-campfire/5.jpg",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "35c1d761-770e-4a6f-9fe8-c4f8ace1e0c5",
+      "imageUrl": "/images/events/builders-campfire/6.jpg",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "bfce71a0-c941-42a6-82da-7625b8b5a6dd",
+      "imageUrl": "/images/events/builders-campfire/7.jpg",
+      "caption": null,
+      "sortOrder": 6
+    },
+    {
+      "id": "997bf2ab-0250-4926-8164-128cf25c4cd8",
+      "imageUrl": "/images/events/builders-campfire/8.jpg",
+      "caption": null,
+      "sortOrder": 7
+    },
+    {
+      "id": "992ed2c7-8036-4c60-9c37-fc49e34ae419",
+      "imageUrl": "/images/events/builders-campfire/9.jpg",
+      "caption": null,
+      "sortOrder": 8
+    },
+    {
+      "id": "8142577f-efaf-431b-81a4-f1feebb7b19d",
+      "imageUrl": "/images/events/builders-campfire/10.jpg",
+      "caption": null,
+      "sortOrder": 9
+    }
+  ],
   "liveState": null,
-  "staffRoles": []
+  "staffRoles": [],
+  "externals": [],
+  "associated": []
 }

@@ -38,7 +38,7 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 
 ## WF-04 — Add photos to an event gallery
 
-1. Event → **photos** tab → paste/upload images (sequential naming → `images/events/{event-name}/1.jpg, 2.jpg…`)
+1. Event → **photos** tab → paste/upload images (sequential naming → `images/events/{event-name}/1.jpg, 2.jpg…`). Any number at once; photos over 3 MB are shrunk in the browser first (longest side 2560 px). iPhone HEIC files must be saved as JPG first. Photos that fail are listed by name and the rest still upload
 2. Or drop files into `data/images/events/{event-name}/` by hand, then use **Sync gallery** (`entity: "sync_gallery"`) to renumber and import them into `photos`
 
 ---
@@ -62,7 +62,7 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 
 ## WF-07 — Request forms (Get Involved page)
 
-1. Visitor picks a form (sponsorship, judging/speaking, partnership, member/host, volunteer, contact us) and events (from `/data/events-index.json`)
+1. Visitor picks one of the options under "Work with us" (sponsors and partners, individual involvement, or contact us) and fills in its form. Card text and form fields are in `client/src/lib/work-with-us.ts`; the "Work with us" deck window and its PDF use the same text
 2. `POST /api/requests` → Zod validation → HTML email to `NOTIFY_EMAIL`
 3. Nothing is stored. Without SMTP env, the payload is only logged
 
@@ -100,11 +100,18 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 ## WF-12 — Create a sponsor package / pitch deck
 
 1. For one event: Events → **Manage** → **Sponsor packages** tab. For a generic package: **Sponsor Packages** in the menu
-2. For each tier: name, amount, split between prizes and operation costs (slider or dollars), and benefit blocks
-3. Add a cover picture and past event pictures (upload, paste or pick from an event)
-4. **Preview deck** plays it with unsaved changes included
-5. Tick **Show in public** (in the editor or directly in the list; untick to hide it again), then `npm run publish:content`
-6. Send sponsors `/packages/{slug}`. Event packages also show as "Sponsor deck" on the event page; generic ones only at `/packages`
+2. Fill in the title, date, time and venue. Leave parts blank, give only a month or a range, or mark them as a target. Add a cover picture
+3. Open each **section** and fill it in: texts, expected audience, past turnout (any number of events, from your list or written by hand, each with its own boxes), community recap, past sponsors, community partners, photos, past links. Add, reorder, hide or remove sections; empty ones stay off the deck. Any section, and the deck title, can have any number of links. Any section can have photos at its top, in between, at the bottom or beside it, and a photos section can go anywhere in the deck. **Background** has plain, gradient and pattern styles, any color and any picture, with a live preview of the deck
+4. For each tier or add-on: name, amount, distribution (prizes and operation costs, or **Custom distribution** with your own names and percentages), benefits and optional sub-tiers with the same fields. **Offer a custom sponsorship** is on by default. Then the contact text, emails and LinkedIn
+5. **Preview deck** and **Download PDF** include unsaved changes
+6. Tick **Show in public** (in the editor or directly in the list; untick to hide it again), then `npm run publish:content`
+7. Send sponsors `/packages/{slug}`, or the PDF. They can also press **Download PDF** on that page. Sponsors pick one tier, sub-tier or custom sponsorship, plus any add-ons, and the email draft lists them. At the bottom of every event page, "Want to sponsor this event?" links to that event's deck, or to `/packages` when it has none. `/packages` shows the generic deck and lists the event decks
+
+---
+
+### Decks made by other people
+
+`/pitch-deck-create` has the same editor for anyone who knows the address; no page links to it. Everything stays in the visitor's browser tab: nothing is uploaded or saved, and the only result is the PDF. Keep it that way: no API calls and no link to it.
 
 ---
 

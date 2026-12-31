@@ -24,9 +24,14 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-08-08T18:11:21.051Z",
-    "updatedAt": "2026-10-18T03:14:49.016Z",
+    "updatedAt": "2026-12-29T11:24:05.734Z",
     "lumaLink": "https://luma.com/i8976ew3789",
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [],
   "sponsors": [
@@ -41,7 +46,8 @@
           "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "bbce1ce2-cbac-4b61-9ce4-fa20dfda7719",
@@ -54,7 +60,8 @@
           "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "fbbd4113-c306-42d8-a151-c131891cc2b8",
@@ -67,7 +74,8 @@
           "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "1addb8b0-69d1-4054-8098-36feda0c3d46",
@@ -80,7 +88,8 @@
           "userId": "a0e5bad4-947c-4169-8c72-7cc7206a7870",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "93c97153-c1bc-487f-a34f-04f98c7f3ed1",
@@ -93,7 +102,8 @@
           "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     }
   ],
   "partners": [
@@ -374,8 +384,34 @@
     }
   ],
   "staffRoles": [],
-  "links": [],
-  "photos": [],
+  "links": [
+    {
+      "id": "a5e8ea48-e1fa-48bf-94e4-a915d100c749",
+      "label": "Post",
+      "url": "https://lnkd.in/p/gqC9S8uw",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "d277834c-46c8-4f7d-a661-31b10b11929e",
+      "imageUrl": "/images/events/build-your-co-founder-hackathon/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "7e7682a5-f698-41a0-bf81-25ed3140ebec",
+      "imageUrl": "/images/events/build-your-co-founder-hackathon/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "d10bf6dd-6e0b-4ade-88c0-bad326312157",
+      "imageUrl": "/images/events/build-your-co-founder-hackathon/3.png",
+      "caption": null,
+      "sortOrder": 2
+    }
+  ],
   "liveState": null,
   "externals": [],
   "associated": []

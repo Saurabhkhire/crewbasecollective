@@ -32,7 +32,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | Path | Purpose |
 |------|---------|
 | `companies.json` | All sponsor/partner companies |
-| `sponsor-packages.json` | Sponsor packages: tiers, amounts, split, benefits (created on first save) |
+| `sponsor-packages.json` | Sponsor packages: deck sections, date/venue, contact, tiers and add-ons (created on first save) |
 | `people.json` | All people (includes private email/phone/notes/roles) |
 | `events/{uuid}.json` | One full `EventRecord` per event |
 | `settings.json` | Sub-roles, community links, SMTP config, email templates |
@@ -53,7 +53,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | File | Purpose |
 |------|---------|
 | `main.tsx` | React entry, wraps `App` in `BrowserRouter` |
-| `App.tsx` | Public routes: `/`, `/events`, `/events/:slug`, `/sponsors`, `/people`, `/packages`, `/packages/:slug` (full-screen deck), `/get-involved` (`/join` redirects), 404 |
+| `App.tsx` | Public routes: `/`, `/events`, `/events/:slug`, `/sponsors`, `/people`, `/packages`, `/packages/:slug` (one-page deck), `/get-involved` (`/join` redirects), 404 |
 | `index.css` | Dark theme CSS variables + shared utility classes |
 
 ### `client/src/pages/` (public)
@@ -63,8 +63,9 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `Events.tsx` | events-index | Upcoming / past event lists |
 | `EventDetail.tsx` | `events/{slug}.json` (falls back to index lookup) | Full event page: schedule, sponsors, partners, prizes, judges, speakers, hosts, photos, links; hides empty sections |
 | `Sponsors.tsx` | sponsors | Sponsors, partners, venue & community partners |
-| `SponsorPackages.tsx` | sponsor-packages | `/packages`: list of public packages |
-| `SponsorDeck.tsx` | sponsor-packages | `/packages/:slug`: plays one package with `PitchDeck` |
+| `SponsorPackages.tsx` | sponsor-packages | `/packages`: the generic deck, then a list of event decks. Linked from event pages, not from the menu, footer or Get Involved |
+| `PitchDeckCreate.tsx` | none | `/pitch-deck-create`: anyone can make a deck and download it as PDF. Saves and sends nothing; not linked on purpose |
+| `SponsorDeck.tsx` | sponsor-packages | `/packages/:slug`: one package on one page with `PitchDeck` |
 | `People.tsx` | people | Directory grouped by involvement (uses `PeopleList`) |
 | `GetInvolved.tsx` | community-links | Community links (Discord, WhatsApp, Luma) + the request forms (`RequestForms`) |
 | `NotFound.tsx` | — | 404 |
@@ -76,7 +77,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `Events.tsx` | Event list, create, delete, filters |
 | `EventDetail.tsx` | Big event editor with tabs: basics, rules & judging, tracks, sponsors, hosts (companies), partners, prizes, schedule, speakers, judges, hosted by (people), volunteers, associated, people, links, photos. Talks to `/api/admin/events/:id/detail` |
 | `Companies.tsx` | Company CRUD + logo upload + involvement view |
-| `SponsorPackages.tsx` | Sponsor package list + editor (tiers, split slider, benefit blocks), show/hide in public, deck preview. `SponsorPackagesManager` is also the "Sponsor packages" tab in `EventDetail.tsx` |
+| `SponsorPackages.tsx` | Sponsor package list, saving, show/hide in public, preview and PDF. The form itself is `components/admin/DeckEditor.tsx`. `SponsorPackagesManager` is also the "Sponsor packages" tab in `EventDetail.tsx` |
 | `People.tsx` | People CRUD, role assignments, filters, Send email |
 | `Settings.tsx` | Sub-roles, community links, SMTP, email templates, pitch-deck upload |
 
@@ -85,11 +86,12 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 |------|---------|
 | `Navbar.tsx`, `Footer.tsx` | Site header; footer with community links + newsletter subscribe (`POST /api/subscribe`) |
 | `EventCard.tsx` | One event tile |
-| `RequestForms.tsx` | The 6 request forms (modal) → `POST /api/requests` |
+| `RequestForms.tsx` | "Work with us" cards in 2 groups and the request forms (modal) → `POST /api/requests`. Text and fields come from `lib/work-with-us.ts` |
+| `WorkDeck.tsx` | "Work with us" deck: the window and PDF button on Get Involved; text from `lib/work-with-us.ts` |
 | `EventMultiSelect.tsx` | Pick events inside request forms |
 | `PeopleList.tsx` | Grouped people directory |
 | `SponsorDisplay.tsx` | Sponsor/partner block (name, logo on light plate, description) |
-| `PitchDeck.tsx`, `pitch-deck.css` | Playable sponsor deck (autoplay, arrow keys, swipe, full screen); used by the public page and the CMS preview |
+| `PitchDeck.tsx` | One-page sponsor deck: sections in the chosen order, background, selectable tiers, sub-tiers and add-ons that fill the email draft, `DownloadDeckButton`; used by the public page, the CMS preview, `/pitch-deck-create` and the PDF |
 | `LocationPicker.tsx` | Place search (via `/api/places/search`) + `mapsUrlForLocation()` |
 | `Modal.tsx` | Generic modal |
 | `BrandLogo.tsx` | Logo (`mark` or `full`) |
@@ -106,6 +108,8 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `RowsField.tsx` | Small list of rows in a form: subtracks, sponsor resource links |
 | `RulesFields.tsx` | Rules / submission / judging text boxes, in Add Event and the "Rules & judging" tab |
 | `MainRecordFields.tsx` | Company / person details inside event forms; saves to Companies / People |
+| `DeckEditor.tsx` | The whole deck form (title, background, tiers, sections…), shared by the CMS and `/pitch-deck-create`; `previewDeck()` turns it into what the deck shows |
+| `DeckFields.tsx` | Parts of the sponsor package editor: date/time/venue, deck sections (`SECTION_INFO` holds the suggested titles and boxes), contact |
 | `SortableList.tsx` | Drag-and-drop reorder |
 | `MultiFilterSelect.tsx` | Multi-value filter dropdown + `matchesAnyFilter()` |
 | `SubRoleMultiSelect.tsx` | Sub-role chips |
@@ -116,7 +120,10 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `api.ts` | `api()` — JSON fetch for `/api/*`; `loadData()` — no-cache fetch for `/data/*.json` |
 | `upload.ts` | Client helpers for CMS upload endpoints |
 | `utils.ts` | `cn()`, local-date parsing/formatting, past/upcoming split, enum label maps |
-| `sponsor-packages.ts` | Public package types, `formatMoney()`, `priceRange()` |
+| `sponsor-packages.ts` | Public package types, `formatMoney()`, `whenItems()` (date/time/venue text), `splitParts()`, `sponsorshipMailto()` |
+| `deck-theme.ts` | Deck background styles and their colors |
+| `work-with-us.ts` | Every "Work with us" option: card text and form fields. Must match both forms APIs |
+| `deck-pdf.tsx` | Makes the deck PDF in the browser: A4 pages, clickable links, selectable text. Loaded only when someone downloads |
 | `roles.ts` | Fixed roles, sub-role helpers (client copy of server logic) |
 | `event-people.ts` | Aggregates all of an event's role rows into one row per person (admin People tab) |
 | `event-links.ts` | Normalize Luma/Eventbrite links (array or legacy single field) |

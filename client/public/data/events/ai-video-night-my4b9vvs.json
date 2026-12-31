@@ -5,7 +5,7 @@
     "name": "AI Video Night",
     "type": "workshop",
     "description": "Make a launch video with AI, live with AdaL\n\nEver wondered how to make a launch video for your product with AI? Join us for a hands-on night where Saurabh shows how he made his hackathon videos with AdaL, then you make one for your own product.\n\nNo video-making experience needed. Bring your laptop and your product, and leave with a launch video you can post the same night.\n\nPrizes\n🥇 Best launch video: 12 months of AdaL Pro\n🙌 People's choice: 6 months of AdaL Pro\n😂 Funniest video: 3 months of AdaL Pro\nEveryone else who makes a video: 2 months of AdaL Pro\n\nWhat to bring\n- Your laptop and charger\n- Your product (a GitHub repo or live link is perfect), or an idea to build on the spot",
-    "theme": null,
+    "theme": "",
     "dayLabel": "Tue, Nov 3",
     "eventDate": "2026-11-03",
     "endDate": null,
@@ -14,8 +14,8 @@
     "location": "AI Start Academy, 1769 15th St, San Francisco, CA 94103",
     "locationLat": null,
     "locationLng": null,
-    "coverImageUrl": null,
-    "coverPageUrl": null,
+    "coverImageUrl": "/images/covers/ai-video-night.png",
+    "coverPageUrl": "",
     "lumaLinks": [
       "https://luma.com/adalagent-hrp8"
     ],
@@ -29,7 +29,7 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-12-26T11:03:31.240Z",
-    "updatedAt": "2026-12-26T11:03:31.250Z",
+    "updatedAt": "2026-12-31T21:05:30.438Z",
     "lumaLink": "https://luma.com/adalagent-hrp8",
     "eventbriteLink": null
   },
@@ -39,8 +39,8 @@
       "id": "02a3f2ab-79f8-4fe4-8061-4976d338fbb7",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "resources": [
         {
           "label": "Download AdaL Desktop",
@@ -61,8 +61,8 @@
       "customType": null,
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "representatives": []
     },
     {
@@ -71,7 +71,7 @@
       "customType": null,
       "companyName": "AI Start Academy",
       "companyWebsite": null,
-      "companyLogo": null,
+      "companyLogo": "/images/companies/ai-start-academy.png",
       "companyDescription": null,
       "representatives": []
     },
@@ -81,7 +81,7 @@
       "customType": null,
       "companyName": "NerdConf",
       "companyWebsite": "https://www.nerdconf.com/",
-      "companyLogo": "/images/companies/nerdconf.jpg",
+      "companyLogo": "/images/companies/nerdconf.png",
       "companyDescription": null,
       "representatives": []
     }
@@ -133,7 +133,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Alex Marin",
@@ -162,7 +162,45 @@
   ],
   "volunteers": [],
   "team": [],
-  "links": [],
-  "photos": [],
+  "links": [
+    {
+      "id": "a15385cb-254b-450f-8b5f-2e896ecb5aa2",
+      "label": "Post",
+      "url": "https://lnkd.in/p/gQjxBwWb",
+      "sortOrder": 0
+    }
+  ],
+  "photos": [
+    {
+      "id": "8c0dba60-e31e-4225-962e-3a9ab87e523b",
+      "imageUrl": "/images/events/ai-video-night/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "67ecea4a-fa8f-4d37-8927-12c5c6d47d5c",
+      "imageUrl": "/images/events/ai-video-night/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "08d64384-ec31-456e-b413-9a75d2fbceb4",
+      "imageUrl": "/images/events/ai-video-night/3.png",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "fe10a28b-5026-46af-9426-4c1772310971",
+      "imageUrl": "/images/events/ai-video-night/4.png",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "6e702d51-0f84-4775-862f-ca7241c68013",
+      "imageUrl": "/images/events/ai-video-night/5.png",
+      "caption": null,
+      "sortOrder": 4
+    }
+  ],
   "sponsorPackages": []
 }

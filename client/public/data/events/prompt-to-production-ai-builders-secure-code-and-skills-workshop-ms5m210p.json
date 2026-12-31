@@ -75,21 +75,21 @@
     },
     {
       "id": "d9fd880c-5fa7-4c28-857a-d09ea52c61a2",
-      "companyName": "Finchip AI",
-      "companyWebsite": "https://finchip.ai/",
-      "companyLogo": "/images/companies/finchip-ai.jpg",
-      "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "companyName": "Finch AI",
+      "companyWebsite": "https://finchtech.ai/",
+      "companyLogo": "/images/companies/finch-ai.png",
+      "companyDescription": "​Finch AI helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, ​Finch AI opens up a new way to think about software as something agents can own and invoke.",
       "resources": [],
       "representatives": [
         {
           "username": "Coco Wang",
           "linkedin": "https://www.linkedin.com/in/coco-wang-28781b87/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "username": "Chelsey Huang",
           "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ]
     }
@@ -117,7 +117,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",
@@ -141,7 +141,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Chelsey Huang",
@@ -149,7 +149,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Ali Can Acar",

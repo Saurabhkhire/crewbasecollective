@@ -92,7 +92,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",
@@ -140,7 +140,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Coco Wang",
@@ -148,7 +148,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     }
   ],
   "volunteers": [],

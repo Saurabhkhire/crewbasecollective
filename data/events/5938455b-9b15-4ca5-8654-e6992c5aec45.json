@@ -22,52 +22,64 @@
     "isPartnerEvent": false,
     "isPublished": true,
     "createdAt": "2026-08-08T18:13:05.987Z",
-    "updatedAt": "2026-10-18T21:12:23.867Z",
+    "updatedAt": "2026-12-29T11:20:09.313Z",
     "lumaLink": null,
-    "eventbriteLink": null
+    "eventbriteLink": null,
+    "pageLinks": [],
+    "tracksText": null,
+    "rules": null,
+    "submission": null,
+    "judging": null
   },
   "tracks": [
     {
       "id": "2afb6bbd-c163-4341-a269-99388106b631",
       "name": "​Climate, Sustainability & Impact",
       "description": "​Build AI solutions for a healthier planet and stronger communities.  ​Examples: climate, sustainability, agriculture, disaster response, smart cities, social impact.",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "subtracks": []
     },
     {
       "id": "7d83c5be-4489-4051-8669-844acac7e3ca",
       "name": "​Health, Wellness & Care",
       "description": "Build AI solutions that improve health, wellbeing, and quality of life.  ​Examples: healthcare, fitness, nutrition, mental wellness, elder care.",
-      "sortOrder": 1
+      "sortOrder": 1,
+      "subtracks": []
     },
     {
       "id": "d9ebc788-e8aa-4e9c-8356-9be957f937cb",
       "name": "​Education, Learning & Research",
       "description": "​Build AI solutions that make learning, education, and research better.  ​Examples: tutoring, personalized learning, professional training, research, career development.",
-      "sortOrder": 2
+      "sortOrder": 2,
+      "subtracks": []
     },
     {
       "id": "503cdb6d-dde2-4ae6-aaff-50c104cbb469",
       "name": "​Business, Growth & Productivity",
       "description": "​Build AI solutions that help businesses work smarter, grow faster, and operate better.  ​Examples: sales, marketing, CRM, analytics, productivity, automation, business operations.",
-      "sortOrder": 3
+      "sortOrder": 3,
+      "subtracks": []
     },
     {
       "id": "c8595431-65d6-487f-92f3-5320763ac970",
       "name": "Media, Entertainment & Creators",
       "description": "Build AI solutions for creativity, entertainment, and digital experiences.  ​Examples: film, music, gaming, content creation, creator tools, social media.",
-      "sortOrder": 4
+      "sortOrder": 4,
+      "subtracks": []
     },
     {
       "id": "2853724c-890b-46c3-afae-979d4da587d4",
       "name": "​Commerce, Retail & Consumer",
       "description": "​Build AI solutions that transform how people shop and how businesses sell.  ​Examples: e-commerce, marketplaces, retail, logistics, inventory, personalized shopping.",
-      "sortOrder": 5
+      "sortOrder": 5,
+      "subtracks": []
     },
     {
       "id": "d084c7a2-9ab6-403f-9842-e7c7fedac19e",
       "name": "Build the Future",
       "description": "​Don't just build multiple AI agents. Give them characters, a mission, a workplace, and the tools to work together. Show us what they can accomplish as a team.",
-      "sortOrder": 6
+      "sortOrder": 6,
+      "subtracks": []
     }
   ],
   "sponsors": [
@@ -82,7 +94,8 @@
           "userId": "16ce7875-f4d2-4fbe-9ba3-b385dc226fd0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "09019841-9e1a-4d91-8a41-d6d5b06c81ad",
@@ -95,7 +108,8 @@
           "userId": "3beab1c8-0b4f-412f-b387-ca3305558114",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "d4494da5-f3a3-4d6c-b814-c4f53821f42c",
@@ -108,7 +122,8 @@
           "userId": "6a0cdb5d-4781-4dc9-b308-bc978015a90e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "e55eaebc-56e7-41e6-ad86-3821d559c429",
@@ -121,7 +136,8 @@
           "userId": "2bf73a5a-0a21-4efb-96ed-4560a0e2044c",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "896c3274-b147-419d-8c25-7e2db1b3cb0a",
@@ -134,7 +150,8 @@
           "userId": "e4c98c71-6202-403c-8642-ee0a92ddb1f0",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "83d7d0a9-e976-4037-8bd9-5b011f6b00c8",
@@ -147,7 +164,8 @@
           "userId": "9f5f0ff5-b502-4277-a350-f2644fa4dffa",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "f31af475-f53e-4dc5-9ac2-37a85b8b738f",
@@ -160,7 +178,8 @@
           "userId": "012d2990-720c-4054-9f42-7079ff65d67c",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "d35bf48f-2349-476b-beb4-b36c8c59d4de",
@@ -177,7 +196,8 @@
           "userId": "20377afb-57ed-4a14-b323-64e8460e44f7",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "c6a4d7ad-e9f3-468f-a235-d88d0514c343",
@@ -190,7 +210,8 @@
           "userId": "47b22c7f-d158-4ab3-b4e9-d60014f79d1e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "2c0f54b4-c21b-48ef-9fe7-ec7efdb762e2",
@@ -203,7 +224,8 @@
           "userId": "20ebdb4b-22c7-4d7c-8e05-87f940bbb6f2",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "ffc377dc-e661-4d19-a099-27b895e294f7",
@@ -216,7 +238,8 @@
           "userId": "fe33565d-c604-4e00-a041-810631800cfe",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "f2a79400-9ace-43c9-a2c2-d1a529ed6792",
@@ -229,7 +252,8 @@
           "userId": "a0e5bad4-947c-4169-8c72-7cc7206a7870",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "729ee307-aa3f-4aef-8495-b65a3c5c55b2",
@@ -246,7 +270,8 @@
           "userId": "5cb2660f-1902-47cb-a980-c96be49be67e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "5aa8a38b-c1b3-4fec-a233-57071f3af422",
@@ -259,7 +284,8 @@
           "userId": "310cd184-dcaf-4d74-ac3a-0032c4b9239e",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "bb68ba2e-0d48-4d87-aee4-7ecea193b393",
@@ -272,7 +298,8 @@
           "userId": "ccf7f874-970c-43af-8bf6-655b51200ed2",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "id": "a4f9430b-8d5f-44fd-83ed-06eaa567745a",
@@ -285,7 +312,8 @@
           "userId": "757e6817-2578-4d89-ada3-b0fd365c76bd",
           "status": "confirmed"
         }
-      ]
+      ],
+      "resources": []
     }
   ],
   "partners": [
@@ -969,8 +997,106 @@
     }
   ],
   "staffRoles": [],
-  "links": [],
-  "photos": [],
+  "links": [
+    {
+      "id": "e71ed3f0-7dad-4b22-b30e-fa4bdaa7fd95",
+      "label": "Post1",
+      "url": "https://lnkd.in/p/gUVPVV3N",
+      "sortOrder": 0
+    },
+    {
+      "id": "efd89a7d-4526-4176-880f-3f2d998585a5",
+      "label": "Post2",
+      "url": "https://lnkd.in/p/gavaCXpd",
+      "sortOrder": 1
+    }
+  ],
+  "photos": [
+    {
+      "id": "d0ca5e16-f152-47b4-b186-3a603a73363f",
+      "imageUrl": "/images/events/universal-hackathon/1.png",
+      "caption": null,
+      "sortOrder": 0
+    },
+    {
+      "id": "74b135cf-19a4-4ff4-bf7c-6f61da2b58ad",
+      "imageUrl": "/images/events/universal-hackathon/2.png",
+      "caption": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "fd8de5a0-edc4-43e0-b362-60f89e5b97d4",
+      "imageUrl": "/images/events/universal-hackathon/3.png",
+      "caption": null,
+      "sortOrder": 2
+    },
+    {
+      "id": "d00b0652-7b00-4087-a7fd-981494979e9b",
+      "imageUrl": "/images/events/universal-hackathon/4.png",
+      "caption": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "9ade1f40-10e2-4d78-8bac-de1a24dd8030",
+      "imageUrl": "/images/events/universal-hackathon/5.png",
+      "caption": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "77aa004b-fa53-4589-a91a-51892283df8a",
+      "imageUrl": "/images/events/universal-hackathon/6.png",
+      "caption": null,
+      "sortOrder": 5
+    },
+    {
+      "id": "5c85b8b1-7f26-4c30-892a-71425aa3a9fb",
+      "imageUrl": "/images/events/universal-hackathon/7.png",
+      "caption": null,
+      "sortOrder": 6
+    },
+    {
+      "id": "fa68ff39-5fba-4b4a-9df6-fc995f30ce93",
+      "imageUrl": "/images/events/universal-hackathon/8.png",
+      "caption": null,
+      "sortOrder": 7
+    },
+    {
+      "id": "8380cbc4-6880-4e37-a187-0953e18b3c36",
+      "imageUrl": "/images/events/universal-hackathon/9.png",
+      "caption": null,
+      "sortOrder": 8
+    },
+    {
+      "id": "9962e5c1-a2ff-4da7-816b-f8853c6be2ec",
+      "imageUrl": "/images/events/universal-hackathon/10.png",
+      "caption": null,
+      "sortOrder": 9
+    },
+    {
+      "id": "0460fc5f-2de5-4515-91cb-d761f6fb9dad",
+      "imageUrl": "/images/events/universal-hackathon/11.png",
+      "caption": null,
+      "sortOrder": 10
+    },
+    {
+      "id": "9886e470-8e8b-464c-adeb-464215e16f72",
+      "imageUrl": "/images/events/universal-hackathon/12.png",
+      "caption": null,
+      "sortOrder": 11
+    },
+    {
+      "id": "61521c60-4558-4437-ad38-df40004d9051",
+      "imageUrl": "/images/events/universal-hackathon/13.png",
+      "caption": null,
+      "sortOrder": 12
+    },
+    {
+      "id": "ca077e0c-cb33-433f-b090-5d84f8842e8f",
+      "imageUrl": "/images/events/universal-hackathon/14.png",
+      "caption": null,
+      "sortOrder": 13
+    }
+  ],
   "liveState": null,
   "externals": [],
   "associated": []

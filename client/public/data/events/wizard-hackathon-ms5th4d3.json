@@ -156,7 +156,7 @@
       "id": "7727eb21-86ba-4dea-855d-8a41847e40f5",
       "companyName": "TRAE",
       "companyWebsite": "https://www.trae.ai/",
-      "companyLogo": "/images/companies/trae.jpg",
+      "companyLogo": "/images/companies/trae.png",
       "companyDescription": "Trae supports builders with AI-powered coding tools to help participants move faster while building their hackathon projects.",
       "resources": [],
       "representatives": [
@@ -171,7 +171,7 @@
       "id": "eb862ba9-4437-40a8-8dc2-0487dfab3134",
       "companyName": "Growing Pies",
       "companyWebsite": "https://growingpies.ai/",
-      "companyLogo": "/images/companies/growing-pies.jpg",
+      "companyLogo": "/images/companies/growing-pies.png",
       "companyDescription": "​Growing Pies is supporting builders at Wizard Hackathon with a dedicated winning prize and helping bring more energy, opportunity, and momentum to the builder community.",
       "resources": [],
       "representatives": [
@@ -193,32 +193,32 @@
         {
           "username": "Saurabh Khire",
           "linkedin": "https://www.linkedin.com/in/saurabhkhire",
-          "companyName": "Homebrew Club"
+          "companyName": "Govia"
         }
       ]
     },
     {
       "id": "7ee1241e-d8d2-4f64-9f75-894da42f4685",
-      "companyName": "Finchip AI",
-      "companyWebsite": "https://finchip.ai/",
-      "companyLogo": "/images/companies/finchip-ai.jpg",
-      "companyDescription": "​FinChip helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, FinChip opens up a new way to think about software as something agents can own and invoke.",
+      "companyName": "Finch AI",
+      "companyWebsite": "https://finchtech.ai/",
+      "companyLogo": "/images/companies/finch-ai.png",
+      "companyDescription": "​Finch AI helps turn AI skills into ownable digital assets that can be launched, discovered, used, and traded. For builders exploring agent capabilities, skill marketplaces, and programmable AI services, ​Finch AI opens up a new way to think about software as something agents can own and invoke.",
       "resources": [],
       "representatives": [
         {
           "username": "Gary Yang",
           "linkedin": "https://www.linkedin.com/in/gary-yangge/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "username": "Coco Wang",
           "linkedin": "https://www.linkedin.com/in/coco-wang-28781b87/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         },
         {
           "username": "Chelsey Huang",
           "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
-          "companyName": "Finchip AI"
+          "companyName": "Finch AI"
         }
       ]
     }
@@ -343,19 +343,19 @@
       "username": "Gary Yang",
       "linkedin": "https://www.linkedin.com/in/gary-yangge/",
       "topic": "AI Skills in FinChip",
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Deploy apps in Replit",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Safety app for police encounters using Govia",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Gary Qi",
@@ -379,7 +379,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "topic": "Web search to AI applications in You.com",
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",
@@ -393,7 +393,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Abhi Vasanth",
@@ -435,13 +435,13 @@
       "username": "Gary Yang",
       "linkedin": "https://www.linkedin.com/in/gary-yangge/",
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Chelsey Huang",
       "linkedin": "https://www.linkedin.com/in/chenxi-huang-017107327/",
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Ayush Ojha",
@@ -549,7 +549,7 @@
       "username": "Saurabh Khire",
       "linkedin": "https://www.linkedin.com/in/saurabhkhire",
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     }
   ],
   "hosts": [
@@ -567,7 +567,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Coco Wang",
@@ -575,7 +575,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Finchip AI"
+      "companyName": "Finch AI"
     },
     {
       "username": "Saurabh Khire",
@@ -583,7 +583,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",

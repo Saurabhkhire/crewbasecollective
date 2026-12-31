@@ -37,7 +37,7 @@
       "id": "b09b8272-a085-4580-bfb8-9868ada2a5a9",
       "companyName": "O1 Assist",
       "companyWebsite": "https://o1assist.com/",
-      "companyLogo": "/images/companies/o1-assist.jpg",
+      "companyLogo": "/images/companies/o1-assist.png",
       "companyDescription": "O-1 Assist is an AI-powered platform that helps exceptional professionals prepare strong O-1, EB-1A, and Global Talent visa applications. It streamlines the entire petition process by helping applicants build qualifying evidence, organize documentation, and connect with experienced immigration attorneys for filing.",
       "resources": [],
       "representatives": []
@@ -66,7 +66,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Ayush Ojha",

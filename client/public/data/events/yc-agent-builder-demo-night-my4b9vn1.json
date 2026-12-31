@@ -39,7 +39,7 @@
       "id": "f2130944-3416-4092-99f6-a92e0af430d2",
       "companyName": "Agent37",
       "companyWebsite": "https://www.agent37.com",
-      "companyLogo": null,
+      "companyLogo": "/images/companies/agent37.png",
       "companyDescription": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
       "resources": [
         {
@@ -51,10 +51,10 @@
     },
     {
       "id": "d5b25bfb-0b91-4a84-a0ca-6979415afd82",
-      "companyName": "Auth0",
-      "companyWebsite": "https://auth0.com/",
+      "companyName": "Unknown",
+      "companyWebsite": null,
       "companyLogo": null,
-      "companyDescription": "Auth0 helps developers add secure authentication and authorization to their apps and agents.",
+      "companyDescription": null,
       "resources": [
         {
           "label": "Apply for 12 months free",
@@ -67,8 +67,8 @@
       "id": "110d9795-eac8-4d58-9266-86c4ec4c6b12",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "resources": [
         {
           "label": "Download AdaL Desktop",
@@ -89,7 +89,7 @@
       "customType": null,
       "companyName": "Agent37",
       "companyWebsite": "https://www.agent37.com",
-      "companyLogo": null,
+      "companyLogo": "/images/companies/agent37.png",
       "companyDescription": "Agent37 gives every AI agent its own computer in the cloud that keeps its files and tools between sessions. It provides ready-to-use, isolated sandboxes for agents like Claude Code, Codex, Hermes and OpenClaw, with persistent memory, tools and integrations.",
       "representatives": []
     },
@@ -97,30 +97,30 @@
       "id": "0f7973a9-3871-4f49-ad8e-c2282b012d2d",
       "partnerType": "host",
       "customType": null,
-      "companyName": "Auth0",
-      "companyWebsite": "https://auth0.com/",
+      "companyName": null,
+      "companyWebsite": null,
       "companyLogo": null,
-      "companyDescription": "Auth0 helps developers add secure authentication and authorization to their apps and agents.",
+      "companyDescription": null,
       "representatives": []
     },
     {
       "id": "1a5435d5-da35-40f8-93b6-5e29474246f2",
       "partnerType": "host",
       "customType": null,
-      "companyName": "Omnara",
-      "companyWebsite": "https://www.omnara.com/",
+      "companyName": null,
+      "companyWebsite": null,
       "companyLogo": null,
-      "companyDescription": "Omnara is an open-source, model-agnostic API for building and running agents in production.",
+      "companyDescription": null,
       "representatives": []
     },
     {
       "id": "6a4fe936-3118-4a0d-a945-ff7e3c8fe895",
       "partnerType": "host",
       "customType": null,
-      "companyName": "Supabase",
-      "companyWebsite": "https://supabase.com/",
+      "companyName": null,
+      "companyWebsite": null,
       "companyLogo": null,
-      "companyDescription": "Supabase is an open-source Postgres development platform with a database, authentication, storage and edge functions in one place.",
+      "companyDescription": null,
       "representatives": []
     },
     {
@@ -129,18 +129,18 @@
       "customType": null,
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
-      "companyLogo": "/images/companies/adal.jpg",
-      "companyDescription": null,
+      "companyLogo": "/images/companies/adal.png",
+      "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
       "representatives": []
     },
     {
       "id": "e7767e09-1c25-4d46-b7c7-25ed16a4910b",
       "partnerType": "host",
       "customType": null,
-      "companyName": "Inflect",
-      "companyWebsite": "https://joininflect.com",
+      "companyName": null,
+      "companyWebsite": null,
       "companyLogo": null,
-      "companyDescription": "Tracky by Inflect is building infrastructure to help businesses track sales and traffic from AI platforms like Muse, Instinct, ChatGPT, and more.",
+      "companyDescription": null,
       "representatives": []
     },
     {
@@ -159,7 +159,7 @@
       "customType": null,
       "companyName": "NerdConf",
       "companyWebsite": "https://www.nerdconf.com/",
-      "companyLogo": "/images/companies/nerdconf.jpg",
+      "companyLogo": "/images/companies/nerdconf.png",
       "companyDescription": null,
       "representatives": []
     }
@@ -218,126 +218,126 @@
   ],
   "speakers": [
     {
-      "username": "Sarah Wang",
-      "linkedin": "https://www.linkedin.com/in/sarahq-wang/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Fireside chat: What investors want from AI agent companies right now",
       "companyName": null
     },
     {
-      "username": "Vishnu Krishnaprasad",
-      "linkedin": "https://www.linkedin.com/in/vishnukrishnaprasad/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Fireside chat moderator",
-      "companyName": "Agent37"
+      "companyName": null
     },
     {
-      "username": "Selçuk Atlı",
-      "linkedin": "https://www.linkedin.com/in/selcukatli/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Hypersocial (HyperCoder)",
       "companyName": null
     },
     {
-      "username": "Faiyam Rahman",
-      "linkedin": "https://www.linkedin.com/in/faiyam-rahman/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Blaze",
       "companyName": null
     },
     {
-      "username": "Bailey Spell",
-      "linkedin": "https://www.linkedin.com/in/bailey-spell-b487ab149/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: LedgerUp",
       "companyName": null
     },
     {
-      "username": "Kobe Wang",
-      "linkedin": "https://www.linkedin.com/in/agentmemory/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Echo",
       "companyName": null
     },
     {
-      "username": "Syrus Akbary",
-      "linkedin": "https://www.linkedin.com/in/syrusakbary/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Wasmer",
-      "companyName": "Wasmer"
+      "companyName": null
     },
     {
-      "username": "Pandelis Zembashis",
-      "linkedin": "https://www.linkedin.com/in/pandelis/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Composal",
       "companyName": null
     },
     {
-      "username": "Arushi Jain",
-      "linkedin": "https://www.linkedin.com/in/arushijain273/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Quivly",
       "companyName": null
     },
     {
-      "username": "Om Agarwal",
-      "linkedin": "https://www.linkedin.com/in/omagarwal02/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Minerva",
       "companyName": null
     },
     {
-      "username": "Ian Chou",
-      "linkedin": "https://www.linkedin.com/in/ian-chou/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: NitroLens AI",
       "companyName": null
     },
     {
-      "username": "Yura Riphyak",
-      "linkedin": "https://www.linkedin.com/in/riphyak/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Alphie",
       "companyName": null
     },
     {
-      "username": "Runding Wang",
-      "linkedin": "https://www.linkedin.com/in/runding-wang/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: SobelAI",
       "companyName": null
     },
     {
-      "username": "Diana Munoz Laredo",
-      "linkedin": "https://www.linkedin.com/in/diana-munoz-lar/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Buivo",
       "companyName": null
     },
     {
-      "username": "Vivek Shukla",
-      "linkedin": "https://www.linkedin.com/in/vivek-shukla-354977163/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: xulux",
       "companyName": null
     },
     {
-      "username": "Liming Wu",
-      "linkedin": "https://www.linkedin.com/in/liming-wu-387bb0151/",
+      "username": "Unknown",
+      "linkedin": null,
       "topic": "Main stage pitch: Bitewise",
       "companyName": null
     }
   ],
   "judges": [
     {
-      "username": "Sarah Wang",
-      "linkedin": "https://www.linkedin.com/in/sarahq-wang/",
+      "username": "Unknown",
+      "linkedin": null,
       "role": null,
       "companyName": null
     },
     {
-      "username": "Shogo Minami",
-      "linkedin": "https://www.linkedin.com/in/shogo-minami-854aa3126/",
+      "username": "Unknown",
+      "linkedin": null,
       "role": null,
       "companyName": null
     },
     {
-      "username": "Ishaan Sehgal",
-      "linkedin": "https://www.linkedin.com/in/ishaan-sehgal/",
+      "username": "Unknown",
+      "linkedin": null,
       "role": null,
-      "companyName": "Omnara"
+      "companyName": null
     },
     {
-      "username": "Adam O'Donnell",
-      "linkedin": "https://www.linkedin.com/in/adamfodonnell/",
+      "username": "Unknown",
+      "linkedin": null,
       "role": null,
-      "companyName": "Auth0"
+      "companyName": null
     },
     {
       "username": "Vince Kohli",
@@ -346,8 +346,8 @@
       "companyName": null
     },
     {
-      "username": "Bernhard Hausleitner",
-      "linkedin": "https://www.linkedin.com/in/hausleitnerb/",
+      "username": "Unknown",
+      "linkedin": null,
       "role": null,
       "companyName": null
     }
@@ -359,7 +359,7 @@
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": null
+      "companyName": "Govia"
     },
     {
       "username": "Amarachi Amaechi",
@@ -370,20 +370,20 @@
       "companyName": null
     },
     {
-      "username": "Adam O'Donnell",
-      "linkedin": "https://www.linkedin.com/in/adamfodonnell/",
+      "username": "Unknown",
+      "linkedin": null,
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Auth0"
+      "companyName": null
     },
     {
-      "username": "Ishaan Sehgal",
-      "linkedin": "https://www.linkedin.com/in/ishaan-sehgal/",
+      "username": "Unknown",
+      "linkedin": null,
       "hostType": "host",
       "customType": null,
       "role": null,
-      "companyName": "Omnara"
+      "companyName": null
     },
     {
       "username": "Aria Shi",

@@ -52,7 +52,7 @@ Think of it as a filing cabinet with three drawers:
 3. **`events/`** — one file **per event**. Inside each file is *everything* about that event: date, place, tracks, sponsors, prizes, schedule, judges, speakers, hosts, photos, links.
 
 Plus:
-- **`sponsor-packages.json`** — sponsor packages: tiers, prices and benefits. Public ones play like a slideshow at `/packages`.
+- **`sponsor-packages.json`** — sponsor packages: the deck's sections (overview, expected audience, past sponsors, photos…), tiers, prices and benefits. Public ones are one-page decks at `/packages`.
 - **`images/`** — logos (`companies/`), event cover pictures (`covers/`), and event photo galleries (`events/{event-name}/`).
 - **`settings.json`** — CMS settings: extra role names (MC, photographer…), community links (Discord, Luma), email setup, email templates.
 - **`assets/`** — the sponsorship pitch-deck PDF attached to sponsor emails.
@@ -71,7 +71,7 @@ Events don't copy a person's details. They just say "person **#abc123** is a jud
 
 No server thinking is needed — it's just reading files. That's why the site is fast and cheap.
 
-### …someone fills the "Sponsor us" form (on the Get Involved page)?
+### …someone fills a "Work with us" form (sponsor, co-host, volunteer… on the Get Involved page)?
 1. The form sends the answers to `POST /api/requests`.
 2. The server checks the answers make sense (using a checker called **Zod**).
 3. It writes a nice email and sends it to the organiser's inbox (`NOTIFY_EMAIL`).
