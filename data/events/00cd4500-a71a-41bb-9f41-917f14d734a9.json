@@ -106,16 +106,6 @@
       "representatives": []
     },
     {
-      "id": "77100899-a9c3-4194-806e-ef3486fa3046",
-      "companyId": "279bcd4e-d16b-4918-b2c0-974a35d5ec47",
-      "customName": null,
-      "partnerType": "venue",
-      "customType": null,
-      "status": "confirmed",
-      "sortOrder": 1,
-      "representatives": []
-    },
-    {
       "id": "014ca815-9e23-4c0b-a2a6-137d377495c7",
       "companyId": "0465a7df-ba22-4853-a13c-c75ab3b274cb",
       "customName": null,

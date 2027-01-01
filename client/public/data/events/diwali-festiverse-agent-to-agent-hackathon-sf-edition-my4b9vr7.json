@@ -99,15 +99,6 @@
       "representatives": []
     },
     {
-      "id": "11846313-0f82-47e5-968f-5db2687a0023",
-      "companyName": "Unknown",
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "resources": [],
-      "representatives": []
-    },
-    {
       "id": "4b80aa57-7e8e-4702-b869-50c6d9baf975",
       "companyName": "Lyzr",
       "companyWebsite": "https://www.lyzr.ai/",
@@ -135,16 +126,6 @@
       "companyWebsite": "https://www.aihouze.xyz/",
       "companyLogo": "/images/companies/aihouse.png",
       "companyDescription": "​AIHouse is the community layer powering this ecosystem. Built for founders, researchers, engineers, students, and AI enthusiasts, AI House creates a space where people consistently learn, share, collaborate, and grow together.",
-      "representatives": []
-    },
-    {
-      "id": "45071513-9b28-4bfc-9abe-29a810fbfc81",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
       "representatives": []
     }
   ],
@@ -402,5 +383,6 @@
       "sortOrder": 6
     }
   ],
+  "videos": [],
   "sponsorPackages": []
 }

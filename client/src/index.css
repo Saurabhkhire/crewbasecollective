@@ -205,35 +205,12 @@
     font-size: 18px;
     line-height: 1.7;
   }
-
-  .stats-bar {
-    position: relative;
-    z-index: 5;
-    width: 90%;
-    max-width: 72rem;
-    margin: 0 auto 70px;
-    padding: 24px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: rgba(6, 17, 28, 0.88);
-    backdrop-filter: blur(15px);
-    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.28);
-  }
-
-  .stat-cell {
-    padding: 8px 30px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .stat-cell:last-child {
-    border-right: 0;
-  }
 }
 
 /* Hero — same structure as the reference */
 .hero {
   position: relative;
+  overflow-x: clip;
   min-height: 760px;
   display: grid;
   grid-template-columns: minmax(420px, 580px) 1fr;
@@ -335,6 +312,47 @@
   }
 }
 
+/* Logos gliding right and back. The row is at least as wide as the track, so a short one stands still. */
+.logo-track {
+  container-type: inline-size;
+  overflow: hidden;
+  padding: 24px 0;
+  border-block: 4px solid #fff;
+}
+
+.logo-track-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: max-content;
+  min-width: 100%;
+  padding: 4px 16px;
+  animation: logo-glide linear infinite alternate;
+}
+
+.logo-track:hover .logo-track-row,
+.logo-track:focus-within .logo-track-row {
+  animation-play-state: paused;
+}
+
+@keyframes logo-glide {
+  from {
+    transform: translateX(calc(100cqw - 100%));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    overflow-x: auto;
+  }
+  .logo-track-row {
+    animation: none;
+  }
+}
+
 @keyframes wire-blink {
   0%,
   100% {
@@ -360,26 +378,6 @@
     inset: 270px -25% 80px 20%;
   }
 
-  .stats-bar {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .stat-cell:nth-child(2) {
-    border-right: 0;
-  }
-
-  .stat-cell:nth-child(-n + 2) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding-bottom: 22px;
-  }
-
-  .stat-cell:nth-child(n + 3) {
-    padding-top: 22px;
-  }
-
-  .stat-cell:nth-child(3) {
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-  }
 }
 
 @media (max-width: 560px) {
@@ -399,20 +397,6 @@
 
   .wire-stage {
     inset: 340px -70% 70px 5%;
-  }
-
-  .stats-bar {
-    grid-template-columns: 1fr;
-  }
-
-  .stat-cell {
-    border-right: 0 !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 16px 8px;
-  }
-
-  .stat-cell:last-child {
-    border-bottom: 0;
   }
 }
 

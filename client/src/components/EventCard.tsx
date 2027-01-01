@@ -51,17 +51,17 @@ export function EventCard({
             <Calendar size={48} />
           </div>
         )}
+        {isPartnerEvent && (
+          <span className="absolute left-3 top-3 rounded-full bg-[var(--cyan)] px-3 py-1 text-xs font-bold text-[#001012] shadow-lg">
+            Partner Event
+          </span>
+        )}
       </div>
       <div className="p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-[var(--border)] bg-[var(--panel)] px-3 py-1 text-xs font-semibold text-[var(--cyan)]">
             {EVENT_TYPE_LABELS[type] || type}
           </span>
-          {isPartnerEvent && (
-            <span className="rounded-full border border-[var(--cyan)]/45 bg-[var(--cyan)]/20 px-4 py-1.5 text-sm font-semibold text-white">
-              Partner Event
-            </span>
-          )}
         </div>
         <h3 className="text-lg font-semibold leading-snug text-white group-hover:text-[var(--cyan)]">
           {name}

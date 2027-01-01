@@ -28,6 +28,8 @@ import {
   externalUrl,
 } from "@/lib/utils";
 import { mapsUrlForLocation } from "@/components/LocationPicker";
+import { LinkedText } from "@/components/LinkedText";
+import { VideoGrid } from "@/components/VideoGrid";
 import { SponsorDisplay } from "@/components/SponsorDisplay";
 import { linksFromEvent, type EventLink } from "@/lib/event-links";
 
@@ -36,6 +38,7 @@ interface EventDetail {
     id: string;
     name: string;
     type: string;
+    isPartnerEvent?: boolean;
     description: string | null;
     theme: string | null;
     eventDate: string;
@@ -147,6 +150,7 @@ interface EventDetail {
   }[];
   links: { id: string; label: string; url: string }[];
   photos: { id: string; imageUrl: string; caption: string | null }[];
+  videos?: { id: string; videoUrl: string; caption: string | null }[];
 }
 
 type BandTone = "default" | "sponsors" | "people" | "prizes";
@@ -259,21 +263,11 @@ function PersonLink({ name, linkedin }: { name: string; linkedin: string | null 
   return <span className="font-medium text-white">{name}</span>;
 }
 
-const LINK_RE = /(https?:\/\/[^\s()<>]+[^\s()<>.,;:!?])/g;
-
 /** Text as it was written, with web addresses made clickable. */
 function BandText({ text }: { text: string }) {
   return (
     <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-[var(--muted)]">
-      {text.split(LINK_RE).map((part, i) =>
-        i % 2 ? (
-          <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="text-[var(--cyan)] hover:underline">
-            {part}
-          </a>
-        ) : (
-          part
-        )
-      )}
+      <LinkedText text={text} />
     </p>
   );
 }
@@ -286,6 +280,8 @@ function roleAtCompany(role?: string | null, company?: string | null) {
   if (c) return c;
   return "";
 }
+
+const PEOPLE_COLUMNS = "grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 [&>li]:border-0 [&>li]:py-2";
 
 function PersonRow({
   name,
@@ -673,6 +669,11 @@ export default function EventDetailPage() {
           <span className="inline-block rounded-full border border-[var(--border)] bg-[rgba(9,247,223,0.1)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--cyan)]">
             {EVENT_TYPE_LABELS[event.type] || event.type}
           </span>
+          {event.isPartnerEvent && (
+            <span className="ml-2 inline-block rounded-full bg-[var(--cyan)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#001012]">
+              Partner Event
+            </span>
+          )}
           <h1 className="section-title mt-4">{event.name}</h1>
 
           <div className="mt-6 space-y-3">
@@ -779,7 +780,7 @@ export default function EventDetailPage() {
                     <h3 className="font-semibold text-white">{track.name}</h3>
                     {track.description && (
                       <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[var(--muted)]">
-                        {track.description}
+                        <LinkedText text={track.description} />
                       </p>
                     )}
                     {!!track.subtracks?.length && (
@@ -789,7 +790,7 @@ export default function EventDetailPage() {
                             <h4 className="text-[15px] font-medium text-white">{sub.name}</h4>
                             {sub.description && (
                               <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[var(--muted)]">
-                                {sub.description}
+                                <LinkedText text={sub.description} />
                               </p>
                             )}
                           </li>
@@ -862,12 +863,12 @@ export default function EventDetailPage() {
           )}
 
           {venuePartners.length > 0 && (
-            <EventBand title="Venue Partner" tone="sponsors">
-              <div className="space-y-6">
+            <EventBand title={venuePartners.length > 1 ? "Venue Partners" : "Venue Partner"} tone="sponsors">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {venuePartners.map((p, i) => (
                   <div
                     key={i}
-                    className="border-b border-[var(--border)] pb-6 last:border-0 last:pb-0"
+                    className="min-h-[240px] rounded-xl border border-[var(--border)] bg-[rgba(2,7,13,0.45)] p-4"
                   >
                     <SponsorDisplay
                       name={p.companyName}
@@ -883,11 +884,11 @@ export default function EventDetailPage() {
 
           {otherPartners.length > 0 && (
             <EventBand title="Partners" tone="sponsors">
-              <div className="space-y-6">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {otherPartners.map((p, i) => (
                   <div
                     key={i}
-                    className="border-b border-[var(--border)] pb-6 last:border-0 last:pb-0"
+                    className="min-h-[240px] rounded-xl border border-[var(--border)] bg-[rgba(2,7,13,0.45)] p-4"
                   >
                     <SponsorDisplay
                       name={p.companyName}
@@ -1034,7 +1035,7 @@ export default function EventDetailPage() {
 
           {partnerReps.length > 0 && (
             <EventBand title="Partner Representatives" icon={Handshake} tone="people">
-              <ul>
+              <ul className={PEOPLE_COLUMNS}>
                 {partnerReps.map((r, i) => (
                   <PersonRow
                     key={i}
@@ -1049,7 +1050,7 @@ export default function EventDetailPage() {
 
           {regularHosts.length > 0 && (
             <EventBand title="Hosted by" icon={Users} tone="people">
-              <ul>
+              <ul className={PEOPLE_COLUMNS}>
                 {regularHosts.map((h, i) => (
                   <PersonRow
                     key={i}
@@ -1116,6 +1117,12 @@ export default function EventDetailPage() {
                   </figure>
                 ))}
               </div>
+            </EventBand>
+          )}
+
+          {!!data.videos?.length && (
+            <EventBand title="Videos" tone="default">
+              <VideoGrid videos={data.videos.map((v) => ({ videoUrl: v.videoUrl, title: v.caption }))} />
             </EventBand>
           )}
 

@@ -53,7 +53,8 @@ Think of it as a filing cabinet with three drawers:
 
 Plus:
 - **`sponsor-packages.json`** — sponsor packages: the deck's sections (overview, expected audience, past sponsors, photos…), tiers, prices and benefits. Public ones are one-page decks at `/packages`.
-- **`images/`** — logos (`companies/`), event cover pictures (`covers/`), and event photo galleries (`events/{event-name}/`).
+- **`home.json`** — what the home page shows: numbers, photos, videos, featured sponsors and events.
+- **`images/`** — logos (`companies/`), event cover pictures (`covers/`), event photo galleries (`events/{event-name}/`) and short videos (`videos/`).
 - **`settings.json`** — CMS settings: extra role names (MC, photographer…), community links (Discord, Luma), email setup, email templates.
 - **`assets/`** — the sponsorship pitch-deck PDF attached to sponsor emails.
 

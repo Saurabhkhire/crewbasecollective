@@ -50,20 +50,6 @@
       "representatives": []
     },
     {
-      "id": "d5b25bfb-0b91-4a84-a0ca-6979415afd82",
-      "companyName": "Unknown",
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "resources": [
-        {
-          "label": "Apply for 12 months free",
-          "url": "https://autheco.atlassian.net/servicedesk/customer/portal/4/group/9/create/53"
-        }
-      ],
-      "representatives": []
-    },
-    {
       "id": "110d9795-eac8-4d58-9266-86c4ec4c6b12",
       "companyName": "AdaL",
       "companyWebsite": "https://adalagent.ai/",
@@ -94,36 +80,6 @@
       "representatives": []
     },
     {
-      "id": "0f7973a9-3871-4f49-ad8e-c2282b012d2d",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
-      "id": "1a5435d5-da35-40f8-93b6-5e29474246f2",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
-      "id": "6a4fe936-3118-4a0d-a945-ff7e3c8fe895",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
       "id": "39d83687-81de-4877-9be0-b9fb88748f82",
       "partnerType": "host",
       "customType": null,
@@ -131,16 +87,6 @@
       "companyWebsite": "https://adalagent.ai/",
       "companyLogo": "/images/companies/adal.png",
       "companyDescription": "AdaL is the best agentic video editor, helping you make impressive videos to take your product to market. Make your project’s demo video in AdaL Desktop. Check out",
-      "representatives": []
-    },
-    {
-      "id": "e7767e09-1c25-4d46-b7c7-25ed16a4910b",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
       "representatives": []
     },
     {
@@ -216,138 +162,11 @@
       "speakers": []
     }
   ],
-  "speakers": [
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Fireside chat: What investors want from AI agent companies right now",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Fireside chat moderator",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Hypersocial (HyperCoder)",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Blaze",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: LedgerUp",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Echo",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Wasmer",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Composal",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Quivly",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Minerva",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: NitroLens AI",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Alphie",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: SobelAI",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Buivo",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: xulux",
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "topic": "Main stage pitch: Bitewise",
-      "companyName": null
-    }
-  ],
+  "speakers": [],
   "judges": [
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "role": null,
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "role": null,
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "role": null,
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "role": null,
-      "companyName": null
-    },
     {
       "username": "Vince Kohli",
       "linkedin": "https://www.linkedin.com/in/vincekohli/",
-      "role": null,
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
       "role": null,
       "companyName": null
     }
@@ -370,22 +189,6 @@
       "companyName": null
     },
     {
-      "username": "Unknown",
-      "linkedin": null,
-      "hostType": "host",
-      "customType": null,
-      "role": null,
-      "companyName": null
-    },
-    {
-      "username": "Unknown",
-      "linkedin": null,
-      "hostType": "host",
-      "customType": null,
-      "role": null,
-      "companyName": null
-    },
-    {
       "username": "Aria Shi",
       "linkedin": "https://www.linkedin.com/in/aria-ailearning/",
       "hostType": "host",
@@ -402,14 +205,6 @@
       "companyName": "NerdConf"
     },
     {
-      "username": "Jonathan Liem",
-      "linkedin": "https://www.linkedin.com/in/jonathan-liem/",
-      "hostType": "host",
-      "customType": null,
-      "role": null,
-      "companyName": null
-    },
-    {
       "username": "Sahar Mor",
       "linkedin": "​ https://www.linkedin.com/in/sahar-mor",
       "hostType": "host",
@@ -422,5 +217,6 @@
   "team": [],
   "links": [],
   "photos": [],
+  "videos": [],
   "sponsorPackages": []
 }

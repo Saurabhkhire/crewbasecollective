@@ -82,7 +82,7 @@ const ADDRESS_RE =
 
 const EVENT_TYPES: [RegExp, string][] = [
   [/hackathon|\bhack (day|night)\b|buildathon/i, "hackathon"],
-  [/pitch (competition|night|day|battle)/i, "pitch_competition"],
+  [/pitch (competition|event|night|day|battle)/i, "pitch_competition"],
   [/workshop|bootcamp|masterclass/i, "workshop"],
   [/dinner|supper/i, "dinner"],
   [/demo (day|night)|demos?\b/i, "demo"],

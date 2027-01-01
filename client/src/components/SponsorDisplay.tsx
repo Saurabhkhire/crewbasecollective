@@ -1,3 +1,4 @@
+import { LinkedText } from "@/components/LinkedText";
 import { externalUrl } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
@@ -88,7 +89,7 @@ export function SponsorDisplay({
             compact ? "text-sm" : "text-sm sm:text-[15px]"
           )}
         >
-          {description}
+          <LinkedText text={description} />
         </p>
       )}
     </div>

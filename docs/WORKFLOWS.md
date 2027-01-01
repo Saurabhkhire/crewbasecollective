@@ -16,7 +16,7 @@
 
 1. `npm run dev:cms` (or `dev:all`)
 2. Open http://localhost:5174/admin
-3. **Events** → create an event (name, type, date) → open it → fill tabs (basics, tracks, sponsors, hosts, partners, prizes, schedule, speakers, judges, hosted by, volunteers, associated, people, links, photos)
+3. **Events** → create an event (name, type, date) → open it → fill tabs (basics, tracks, sponsors, hosts, partners, prizes, schedule, speakers, judges, hosted by, volunteers, associated, people, links, photos, videos)
 4. **Sponsors & Partners** → companies + logos. **People** → directory + role assignments
 5. Every save writes `data/` and rebuilds `client/public/data` + `client/public/images` immediately
 6. Check the public view at http://localhost:5173 (run `npm run dev` or `dev:all`)
@@ -40,6 +40,14 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 
 1. Event → **photos** tab → paste/upload images (sequential naming → `images/events/{event-name}/1.jpg, 2.jpg…`). Any number at once; photos over 3 MB are shrunk in the browser first (longest side 2560 px). iPhone HEIC files must be saved as JPG first. Photos that fail are listed by name and the rest still upload
 2. Or drop files into `data/images/events/{event-name}/` by hand, then use **Sync gallery** (`entity: "sync_gallery"`) to renumber and import them into `photos`
+3. To reorder, drag a photo (the page scrolls at the top and bottom edges), use its arrows or type its position
+4. Short videos: the **Videos** tab. MP4, MOV or WebM, up to 50 MB each. They are kept in git, so keep them short
+
+---
+
+## WF-14 — Change the home page
+
+CMS → **Home page** → change the numbers, photo box, featured sponsors and partners (up to 8), community moments (up to 6), short videos (up to 3) and featured events → **Save**. Then publish as usual.
 
 ---
 
@@ -48,7 +56,7 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 1. Settings → configure SMTP (Gmail app password or Brevo SMTP key) — or set it in `server/.env`
 2. Settings → edit email templates (placeholders like `{{person_name}}`, `{{event_name}}`); upload pitch-deck PDF for sponsorship emails
 3. People (or an event's People tab) → **Send email** → choose kind + event → preview → send
-4. Certificates attach a PDF generated from the template's certificate text; judge/speaker kinds need a hackathon or pitch competition
+4. Certificates attach a PDF generated from the template's certificate text; judge/speaker kinds need a hackathon or pitch event
 
 ---
 
@@ -62,7 +70,7 @@ Runs `build:data`, stages `data/ client/public/data client/public/images`, commi
 
 ## WF-07 — Request forms (Get Involved page)
 
-1. Visitor picks one of the options under "Work with us" (sponsors and partners, individual involvement, or contact us) and fills in its form. Card text and form fields are in `client/src/lib/work-with-us.ts`; the "Work with us" deck window and its PDF use the same text
+1. Visitor picks one of the options under "Work with us" (become a sponsor or partner, individual involvement, or contact us) and fills in its form. Card text and form fields are in `client/src/lib/work-with-us.ts`; the "Work with us" deck window and its PDF use the same text
 2. `POST /api/requests` → Zod validation → HTML email to `NOTIFY_EMAIL`
 3. Nothing is stored. Without SMTP env, the payload is only logged
 

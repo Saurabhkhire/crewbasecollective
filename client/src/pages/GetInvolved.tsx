@@ -82,7 +82,7 @@ export default function GetInvolvedPage() {
         <div className="mt-4 max-w-3xl space-y-4 text-[15px] leading-relaxed text-[var(--muted)]">
           <p>
             Crewbase Collective is a Bay Area community for builders, founders, and operators who
-            learn by shipping — together. We run hackathons, pitch competitions, workshops, demos,
+            learn by shipping — together. We run hackathons, pitch events, workshops, demos,
             and mixers that turn strangers into teammates and ideas into products.
           </p>
           <p>

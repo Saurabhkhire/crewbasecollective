@@ -332,6 +332,7 @@ async function main() {
         sortOrder: l.sortOrder,
       })),
       photos,
+      videos: [],
       liveState: liveRows[0]
         ? { liveReassignmentAt: iso(liveRows[0].liveReassignmentAt) }
         : null,

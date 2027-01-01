@@ -5,6 +5,8 @@ type UploadOptions = {
   naming?: ImageNaming;
   /** Keep the picture in this browser tab; nothing is sent anywhere. */
   local?: boolean;
+  /** For the home page: no larger than it is shown there, so the page stays quick. */
+  compact?: boolean;
 };
 
 /** Sanitize a display name for image filenames / folders (no URL slug suffix). */
@@ -33,36 +35,38 @@ function uploadQuery(folder: string, opts?: UploadOptions): string {
 
 const SHRINK_ABOVE_BYTES = 3 * 1024 * 1024;
 const MAX_SIDE_PX = 2560;
+const COMPACT_ABOVE_BYTES = 350 * 1024;
+const COMPACT_SIDE_PX = 1400;
 
 /** Shrink big photos before upload: camera files are far larger than the site needs. */
-async function prepareImage(file: File): Promise<File> {
+async function prepareImage(file: File, compact = false): Promise<File> {
   if (/\.hei[cf]$/i.test(file.name) || /^image\/hei[cf]/.test(file.type)) {
     throw new Error("iPhone HEIC photos can't be shown on websites. Save it as JPG first.");
   }
   if (!file.type.startsWith("image/")) throw new Error("This is not an image file.");
   // Redrawing a GIF would lose its animation.
-  if (file.size <= SHRINK_ABOVE_BYTES || file.type === "image/gif") return file;
+  if (file.size <= (compact ? COMPACT_ABOVE_BYTES : SHRINK_ABOVE_BYTES) || file.type === "image/gif") return file;
 
   const bitmap = await createImageBitmap(file).catch(() => {
     throw new Error("This image could not be opened. The file may be damaged.");
   });
-  const scale = Math.min(1, MAX_SIDE_PX / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, (compact ? COMPACT_SIDE_PX : MAX_SIDE_PX) / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
   // JPG has no transparency, so other formats become WebP.
-  const type = file.type === "image/jpeg" ? "image/jpeg" : "image/webp";
-  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, type, 0.88));
+  const type = file.type === "image/jpeg" && !compact ? "image/jpeg" : "image/webp";
+  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, type, compact ? 0.8 : 0.88));
   if (!blob || blob.size >= file.size) return file;
   const stem = file.name.replace(/\.[^.]+$/, "");
   return new File([blob], `${stem}.${type === "image/jpeg" ? "jpg" : "webp"}`, { type });
 }
 
-async function postImage(url: string, field: string, file: File): Promise<string> {
+async function postImage(url: string, field: string, file: File, compact?: boolean): Promise<string> {
   const fd = new FormData();
-  fd.append(field, await prepareImage(file));
+  fd.append(field, await prepareImage(file, compact));
   const noServer = "The CMS server did not answer. Check that npm run dev:cms is running.";
   const res = await fetch(url, { method: "POST", credentials: "include", body: fd }).catch(() => {
     throw new Error(noServer);
@@ -77,7 +81,7 @@ async function postImage(url: string, field: string, file: File): Promise<string
 /** Upload a single image file; returns the stored URL. */
 export async function uploadImage(file: File, folder = "images", opts?: UploadOptions): Promise<string> {
   if (opts?.local) return URL.createObjectURL(await prepareImage(file));
-  return postImage(`/api/admin/upload-image?${uploadQuery(folder, opts)}`, "image", file);
+  return postImage(`/api/admin/upload-image?${uploadQuery(folder, opts)}`, "image", file, opts?.compact);
 }
 
 /**

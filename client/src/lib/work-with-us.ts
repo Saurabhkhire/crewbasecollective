@@ -53,7 +53,7 @@ const eventIdea: FormField = {
   label: "Tell us about the event",
   kind: "textarea",
   required: true,
-  placeholder: "Hackathon, pitch competition, workshop, mixer... and who it is for",
+  placeholder: "Hackathon, pitch event, workshop, mixer... and who it is for",
 };
 const comments: FormField = { key: "comments", label: "Anything else?", kind: "textarea" };
 const events: FormField = {
@@ -94,7 +94,7 @@ export const COHOST_SPLIT: Choice[] = [
 export const WORK_GROUPS: WorkGroup[] = [
   {
     id: "sponsors-and-partners",
-    title: "Sponsors and partners",
+    title: "Become a sponsor or partner",
     blurb: "For companies, communities and organizers. Back an event, or build one with us.",
     options: [
       {

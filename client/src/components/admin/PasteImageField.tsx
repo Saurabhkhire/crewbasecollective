@@ -36,6 +36,8 @@ type PasteImageFieldProps = {
   sync?: boolean;
   /** Keep pictures in this browser tab instead of uploading them. */
   local?: boolean;
+  /** Make pictures small enough for the home page. */
+  compact?: boolean;
 };
 
 export function PasteImageField({
@@ -56,6 +58,7 @@ export function PasteImageField({
   syncLabel,
   sync = true,
   local = false,
+  compact,
 }: PasteImageFieldProps) {
   const zoneRef = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
@@ -81,7 +84,7 @@ export function PasteImageField({
           const { urls, failed } = await uploadImages(
             files,
             folder,
-            { naming, name: fileName || undefined, local },
+            { naming, name: fileName || undefined, local, compact },
             (current, total) => setHint(`Uploading ${current} of ${total}…`)
           );
           if (urls.length) await onMultipleUrls(urls);
@@ -99,12 +102,12 @@ export function PasteImageField({
         const url =
           folder === "companies" && fileName
             ? await uploadCompanyLogo(file, fileName)
-            : await uploadImage(file, folder, { naming, name: fileName || undefined, local });
+            : await uploadImage(file, folder, { naming, name: fileName || undefined, local, compact });
         onImageUrl(url);
         setHint(local ? "Image added." : "Image saved.");
       });
     },
-    [fileName, folder, local, multiple, naming, onImageUrl, onMultipleUrls, run]
+    [compact, fileName, folder, local, multiple, naming, onImageUrl, onMultipleUrls, run]
   );
 
   const onPaste = useCallback(

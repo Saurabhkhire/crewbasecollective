@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpToLine, ChevronDown, Pencil, Plus, Search, Trash2 } from "lucide-react";
-import { SortableList } from "@/components/admin/SortableList";
+import { ArrowUpDown, ChevronDown, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { CompanyOrder } from "@/components/admin/CompanyOrder";
 import { PasteImageField } from "@/components/admin/PasteImageField";
 import { MultiFilterSelect, matchesAnyFilter } from "@/components/admin/MultiFilterSelect";
 import { api } from "@/lib/api";
@@ -182,8 +182,7 @@ export default function AdminCompanies() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
-  /** All companies in the new order, while it is being changed. */
-  const [draftOrder, setDraftOrder] = useState<Company[] | null>(null);
+  const [ordering, setOrdering] = useState(false);
   const [typeFilter, setTypeFilter] = useState<string[]>([]);
   const [statusFilter, setStatusFilter] = useState<RoleStatus[]>([]);
   const [sponsorshipFilter, setSponsorshipFilter] = useState<
@@ -240,7 +239,7 @@ export default function AdminCompanies() {
           (!sponsorshipEventId || inv.eventId === sponsorshipEventId)
       );
 
-    return (draftOrder ?? companies)
+    return companies
       .map((c) => {
         let involvements = c.involvements || [];
         let representatives = c.representatives || [];
@@ -282,7 +281,7 @@ export default function AdminCompanies() {
           (c.representatives || []).some((r) => r.username.toLowerCase().includes(q))
         );
       });
-  }, [companies, draftOrder, query, typeFilter, statusFilter, sponsorshipFilter, sponsorshipEventId]);
+  }, [companies, query, typeFilter, statusFilter, sponsorshipFilter, sponsorshipEventId]);
 
   const save = async () => {
     const name = form.name.trim();
@@ -324,42 +323,8 @@ export default function AdminCompanies() {
     }
   };
 
-  /** `shownIds` are the companies in view. With a filter on, the others keep their places. */
-  const reorderShown = (shownIds: string[]) =>
-    setDraftOrder((prev) => {
-      const all = prev ?? companies;
-      const byId = new Map(all.map((c) => [c.id, c]));
-      const shown = new Set(shownIds);
-      const next = shownIds.map((id) => byId.get(id)!);
-      return all.map((c) => (shown.has(c.id) ? next.shift()! : c));
-    });
-
-  const moveShown = (from: number, to: number) => {
-    const ids = filtered.map((c) => c.id);
-    ids.splice(to, 0, ...ids.splice(from, 1));
-    reorderShown(ids);
-  };
-
-  const saveOrder = async () => {
-    if (!draftOrder) return;
-    setSaving(true);
-    setError("");
-    try {
-      await api("/api/admin/companies/order", {
-        method: "PUT",
-        body: JSON.stringify({ ids: draftOrder.map((c) => c.id) }),
-      });
-      await load();
-      setDraftOrder(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save the order");
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const remove = async (id: string) => {
-    if (!confirm("Delete this sponsor company?")) return;
+    if (!confirm("Delete this company? It is also removed from the sponsors and partners of its events.")) return;
     setError("");
     try {
       await api("/api/admin/companies", { method: "DELETE", body: JSON.stringify({ id }) });
@@ -392,6 +357,18 @@ export default function AdminCompanies() {
     return badges;
   };
 
+  if (ordering) {
+    return (
+      <CompanyOrder
+        companies={companies}
+        onDone={(saved) => {
+          setOrdering(false);
+          if (saved) void load();
+        }}
+      />
+    );
+  }
+
   return (
     <div>
       <div className="flex items-center justify-between gap-4">
@@ -402,16 +379,6 @@ export default function AdminCompanies() {
             representative&apos;s events). Only confirmed roles on published events appear publicly.
           </p>
         </div>
-        {draftOrder ? (
-          <div className="flex shrink-0 gap-2">
-            <button type="button" className="btn-secondary" disabled={saving} onClick={() => setDraftOrder(null)}>
-              Cancel
-            </button>
-            <button type="button" className="btn-primary" disabled={saving} onClick={() => void saveOrder()}>
-              {saving ? "Saving..." : "Save order"}
-            </button>
-          </div>
-        ) : (
           <div className="flex shrink-0 gap-2">
             <button
               type="button"
@@ -422,7 +389,7 @@ export default function AdminCompanies() {
                 setEditId(null);
                 setForm(empty);
                 setError("");
-                setDraftOrder(companies);
+                setOrdering(true);
               }}
             >
               <ArrowUpDown className="mr-1 h-4 w-4" /> Change order
@@ -440,7 +407,6 @@ export default function AdminCompanies() {
               <Plus className="mr-1 h-4 w-4" /> Add Company
             </button>
           </div>
-        )}
       </div>
 
       {error && (
@@ -602,47 +568,8 @@ export default function AdminCompanies() {
         </div>
       </div>
 
-      {draftOrder && (
-        <div className="mt-4">
-          <p className="mb-3 text-sm text-zinc-400">
-            Drag a company or use its arrows. This order is used on the public Sponsors & Partners page and in every
-            list where you pick a company. Filter by type to order only sponsors or one kind of partner.
-          </p>
-          <SortableList
-            items={filtered}
-            onReorder={reorderShown}
-            renderItem={(c, i) => (
-              <div className="flex items-center gap-3">
-                <span className="w-7 shrink-0 text-right text-sm tabular-nums text-zinc-500">{i + 1}</span>
-                <span className="flex h-9 w-14 shrink-0 items-center justify-center rounded bg-white p-1">
-                  {c.logoUrl && <img src={c.logoUrl} alt="" draggable={false} className="max-h-full max-w-full object-contain" />}
-                </span>
-                <span className="min-w-0 flex-1 truncate font-medium text-zinc-100">{c.name}</span>
-                {[
-                  { label: "to the top", Icon: ArrowUpToLine, to: 0, off: i === 0 },
-                  { label: "up", Icon: ArrowUp, to: i - 1, off: i === 0 },
-                  { label: "down", Icon: ArrowDown, to: i + 1, off: i === filtered.length - 1 },
-                ].map(({ label, Icon, to, off }) => (
-                  <button
-                    key={label}
-                    type="button"
-                    title={`Move ${label}`}
-                    aria-label={`Move ${c.name} ${label}`}
-                    disabled={off || saving}
-                    onClick={() => moveShown(i, to)}
-                    className="shrink-0 rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </button>
-                ))}
-              </div>
-            )}
-          />
-        </div>
-      )}
-
       <div className="mt-4 space-y-3">
-        {!draftOrder && filtered.map((c) => {
+        {filtered.map((c) => {
           const badges = typeBadges(c);
           const reps = c.representatives || [];
           const involvements = c.involvements || [];

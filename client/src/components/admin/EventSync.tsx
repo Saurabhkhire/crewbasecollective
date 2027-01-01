@@ -370,7 +370,7 @@ export function useEventSync({
             r.companies && `${r.companies} new in Companies.`,
             r.people && `${r.people} new in People.`,
             r.updated && `${r.updated} saved ${r.updated === 1 ? "record" : "records"} updated.`,
-            r.skipped && `Skipped ${r.skipped}: judges, tracks and prizes need a hackathon or pitch competition.`,
+            r.skipped && `Skipped ${r.skipped}: judges, tracks and prizes need a hackathon or pitch event.`,
           ]
             .filter(Boolean)
             .join(" ")
@@ -568,7 +568,7 @@ export function SyncReview({ sync, eventType }: { sync: EventSyncState; eventTyp
             </h4>
             {!competition && COMPETITION_ONLY.includes(group) && (
               <p className="mt-1 text-sm text-amber-300">
-                Only hackathons and pitch competitions have these. They will be skipped.
+                Only hackathons and pitch events have these. They will be skipped.
               </p>
             )}
             <div className="mt-2 space-y-2">

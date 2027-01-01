@@ -14,6 +14,7 @@ import {
   getEventRecord,
   listCompanies,
   reorderCompanies,
+  companyOrders,
   listEventRecords,
   listPeople,
   listSponsorPackages,
@@ -58,6 +59,8 @@ import {
   multiImageUpload,
   singleImageUpload,
   handleUploadError,
+  handleVideoUpload,
+  videoUpload,
 } from "./local-upload.js";
 import {
   applyEmailPlaceholders,
@@ -72,6 +75,7 @@ import {
   hasUploadedPitchDeck,
   savePitchDeckPdf,
 } from "./pdfs.js";
+import { getHomeSettings, imageExists, saveHomeSettings, thumbUrl } from "./data/home.js";
 import { importRouter } from "./import/routes.js";
 import multer from "multer";
 
@@ -107,7 +111,8 @@ cmsRouter.post("/upload-image", singleImageUpload, (req, res) => {
 cmsRouter.post("/upload-images", multiImageUpload, (req, res) => {
   handleMultiImageUpload(req, res).then(rebuild);
 });
-cmsRouter.use(["/upload-logo", "/upload-image", "/upload-images"], handleUploadError);
+cmsRouter.post("/upload-video", videoUpload, handleVideoUpload);
+cmsRouter.use(["/upload-logo", "/upload-image", "/upload-images", "/upload-video"], handleUploadError);
 cmsRouter.get("/resolve-image", handleResolveImage);
 cmsRouter.get("/list-images", handleListImages);
 
@@ -240,13 +245,19 @@ cmsRouter.put("/companies", (req, res) => {
   res.json(row);
 });
 
+cmsRouter.get("/companies/order", (_req, res) => {
+  res.json({ orders: companyOrders() });
+});
+
 cmsRouter.put("/companies/order", (req, res) => {
-  const parsed = z.object({ ids: z.array(z.string()).min(1) }).safeParse(req.body);
+  const parsed = z
+    .object({ ids: z.array(z.string()).min(1), orders: z.record(z.array(z.string())).optional() })
+    .safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "The new order is missing" });
     return;
   }
-  reorderCompanies(parsed.data.ids);
+  reorderCompanies(parsed.data.ids, parsed.data.orders);
   rebuild();
   res.json({ success: true });
 });
@@ -433,16 +444,25 @@ function parseSponsorPackage(req: Request, res: Response) {
   return parsed.data;
 }
 
-/** Pictures in every event's image folder, newest event first, to pick from for a deck. */
+/**
+ * Every event's photos, then other pictures in its image folder. The folder alone is not enough:
+ * photos of a renamed event stay in the folder with the old name. Newest event first.
+ */
 cmsRouter.get("/event-photos", (_req, res) => {
   res.json(
     listEventRecords()
       .map((r) => ({
         eventId: r.event.id,
         eventName: r.event.name,
-        urls: listEventGalleryImageUrls(eventImageFolder(r.event.name)),
+        urls: [
+          ...new Set([
+            ...[...r.photos].sort((a, b) => a.sortOrder - b.sortOrder).map((p) => p.imageUrl),
+            ...listEventGalleryImageUrls(eventImageFolder(r.event.name)),
+          ]),
+        ].filter(imageExists),
       }))
       .filter((g) => g.urls.length)
+      .map((g) => ({ ...g, thumbs: g.urls.map(thumbUrl) }))
   );
 });
 
@@ -596,8 +616,12 @@ const eventSchema = z.object({
     "hackathon",
     "pitch_competition",
     "workshop",
+    "conference",
+    "panel",
     "mixer",
     "dinner",
+    "happy_hour",
+    "party",
     "demo",
     "other",
   ]),
@@ -932,16 +956,39 @@ cmsRouter.post("/events/:id/detail", (req, res) => {
       case "sync_gallery": {
         const folder = eventImageFolder(record.event.name);
         const urls = renumberEventGalleryFolder(folder);
-        const old = [...record.photos].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-        record.photos = urls.map((imageUrl, i) => ({
-          id: old[i]?.id ?? newId(),
-          imageUrl,
-          caption: old[i]?.caption ?? null,
-          sortOrder: i,
-        }));
+        const sorted = [...record.photos].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+        const inFolder = (url: string) => url.startsWith(`/images/${folder}/`);
+        // Photos from before the event was renamed are in another folder, and stay as they are
+        const elsewhere = sorted.filter((p) => !inFolder(p.imageUrl) && imageExists(p.imageUrl));
+        const old = sorted.filter((p) => inFolder(p.imageUrl));
+        record.photos = [
+          ...elsewhere,
+          ...urls.map((imageUrl, i) => ({
+            id: old[i]?.id ?? newId(),
+            imageUrl,
+            caption: old[i]?.caption ?? null,
+          })),
+        ].map((p, sortOrder) => ({ ...p, sortOrder }));
         saveEventRecord(record);
         rebuild();
         res.json({ success: true, urls, count: urls.length });
+        return;
+      }
+      case "video": {
+        const row = {
+          id: newId(),
+          videoUrl: String(data.videoUrl || ""),
+          caption: data.caption || null,
+          sortOrder: record.videos.length,
+        };
+        if (!row.videoUrl.startsWith("/images/videos/")) {
+          res.status(400).json({ error: "Upload a video first" });
+          return;
+        }
+        record.videos.push(row);
+        saveEventRecord(record);
+        rebuild();
+        res.status(201).json(row);
         return;
       }
       case "photo": {
@@ -1220,6 +1267,18 @@ cmsRouter.put("/events/:id/detail", (req, res) => {
         res.json(row);
         return;
       }
+      case "video": {
+        const row = record.videos.find((v) => v.id === entityId);
+        if (!row) {
+          res.status(404).json({ error: "Not found" });
+          return;
+        }
+        row.caption = data.caption || null;
+        saveEventRecord(record);
+        rebuild();
+        res.json(row);
+        return;
+      }
       case "photo": {
         const row = record.photos.find((p) => p.id === entityId);
         if (!row) {
@@ -1295,6 +1354,11 @@ cmsRouter.delete("/events/:id/detail", (req, res) => {
       case "link":
         record.links = record.links.filter((l) => l.id !== entityId);
         break;
+      case "video": {
+        deleteImageByUrl(record.videos.find((v) => v.id === entityId)?.videoUrl);
+        record.videos = record.videos.filter((v) => v.id !== entityId);
+        break;
+      }
       case "photo": {
         const row = record.photos.find((p) => p.id === entityId);
         if (row?.imageUrl) {
@@ -1314,6 +1378,43 @@ cmsRouter.delete("/events/:id/detail", (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Internal server error" });
   }
+});
+
+// ─── Home page ───────────────────────────────────────────────────────────────
+
+const homeText = z.string().trim().max(200, "Keep titles and labels under 200 characters");
+const homePhotos = z.array(
+  z.object({
+    id: z.string().min(1),
+    imageUrl: z.string().regex(/^(\/images\/|https?:\/\/)/, "One of the photos has no valid address"),
+    title: homeText,
+    source: z.string().nullable(),
+  })
+);
+const homeSchema = z.object({
+  stats: z.array(z.object({ value: homeText, label: homeText })).max(4),
+  photoBox: z.object({ visible: z.boolean(), photos: homePhotos }),
+  featuredCompanyIds: z.array(z.string()).max(8, "Pick up to 8 featured sponsors and partners"),
+  moments: homePhotos.max(6, "Pick up to 6 community moments"),
+  videos: z
+    .array(z.object({ id: z.string().min(1), videoUrl: z.string().startsWith("/images/videos/"), title: homeText }))
+    .max(3, "Add up to 3 videos"),
+  featuredEventIds: z.array(z.string()),
+});
+
+cmsRouter.get("/home", (_req, res) => {
+  res.json(getHomeSettings());
+});
+
+cmsRouter.put("/home", (req, res) => {
+  const parsed = homeSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || "Invalid home page data" });
+    return;
+  }
+  saveHomeSettings(parsed.data);
+  rebuild();
+  res.json(getHomeSettings());
 });
 
 // ─── Site settings (tags + community links) — local CMS only ─────────────────
@@ -1488,7 +1589,7 @@ cmsRouter.post("/emails/send", async (req, res) => {
       const record = eventId ? getEventRecord(eventId) : null;
       if (!record || !isCompetitionEvent(record.event.type)) {
         res.status(400).json({
-          error: "Judge and speaker emails are only for hackathons and pitch competitions",
+          error: "Judge and speaker emails are only for hackathons and pitch events",
         });
         return;
       }

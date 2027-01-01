@@ -41,6 +41,7 @@ import {
   subRoleIsVisible,
 } from "./types.js";
 import { eventImageFolder } from "../image-names.js";
+import { buildHomePublic, buildMomentsPublic, makeThumbs, thumbUrl } from "./home.js";
 import { isConfirmed, normalizeEventRecord, normalizePersonRecord } from "./normalize.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -67,7 +68,8 @@ export type ReorderableCollection =
   | "associated"
   | "staffRoles"
   | "links"
-  | "photos";
+  | "photos"
+  | "videos";
 
 export function reorderEventCollection(
   record: EventRecord,
@@ -88,6 +90,7 @@ export function reorderEventCollection(
     | "staffRoles"
     | "links"
     | "photos"
+    | "videos"
   >;
   const arr = record[key] as { id: string; sortOrder?: number }[];
   const byId = new Map(arr.map((item) => [item.id, item]));
@@ -172,8 +175,17 @@ export function listCompanies(): Company[] {
 
 export function saveCompanies(companies: Company[]) {
   ensureDirs();
-  writeJson(companiesPath(), { companies });
+  writeJson(companiesPath(), { companies, orders: companyOrders() });
 }
+
+/** Own order per group: "sponsor" or a partner type. */
+export function companyOrders(): Record<string, string[]> {
+  return readJson<CompaniesFile>(companiesPath(), { companies: [] }).orders ?? {};
+}
+
+/** Unnamed companies are left out of the public site. */
+const isNamed = (c: Company | undefined | null): c is Company =>
+  Boolean(c?.name.trim() && c.name.trim().toLowerCase() !== "unknown");
 
 export function createCompany(input: Omit<Company, "id" | "createdAt" | "updatedAt">): Company {
   const companies = listCompanies();
@@ -193,13 +205,14 @@ export function updateCompany(id: string, patch: Partial<Company>): Company | nu
   return companies[idx];
 }
 
-/** The order in the file is the order everywhere: public page, CMS list and pickers. */
-export function reorderCompanies(orderedIds: string[]) {
+/** The order in the file is for the CMS list, the pickers and the moving row on the home page. */
+export function reorderCompanies(orderedIds: string[], orders: Record<string, string[]> = {}) {
   const rank = new Map(orderedIds.map((id, i) => [id, i]));
   // Companies that are not in the list keep their order, after the others.
-  saveCompanies(
-    listCompanies().sort((a, b) => (rank.get(a.id) ?? orderedIds.length) - (rank.get(b.id) ?? orderedIds.length))
+  const companies = listCompanies().sort(
+    (a, b) => (rank.get(a.id) ?? orderedIds.length) - (rank.get(b.id) ?? orderedIds.length)
   );
+  writeJson(companiesPath(), { companies, orders: { ...companyOrders(), ...orders } });
 }
 
 export function deleteCompany(id: string): boolean {
@@ -207,6 +220,17 @@ export function deleteCompany(id: string): boolean {
   const next = companies.filter((c) => c.id !== id);
   if (next.length === companies.length) return false;
   saveCompanies(next);
+  // Otherwise its events would keep showing a sponsor without a name.
+  for (const record of listEventRecords()) {
+    const sponsors = record.sponsors.filter((s) => s.companyId !== id);
+    const partners = record.partners.filter((p) => p.companyId !== id);
+    const inPrizes = record.prizes.some((p) => p.companyId === id);
+    if (sponsors.length === record.sponsors.length && partners.length === record.partners.length && !inPrizes) continue;
+    record.sponsors = sponsors;
+    record.partners = partners;
+    record.prizes = record.prizes.map((p) => (p.companyId === id ? { ...p, companyId: null } : p));
+    saveEventRecord(record);
+  }
   return true;
 }
 
@@ -947,7 +971,9 @@ export function buildPublicEventDetail(record: EventRecord) {
   const { event } = record;
   const settings = getSiteSettings();
 
-  const sponsors = sortByOrder(record.sponsors.filter((s) => isConfirmed(s.status))).map((sponsor) => {
+  const sponsors = sortByOrder(
+    record.sponsors.filter((s) => isConfirmed(s.status) && isNamed(companies.get(s.companyId)))
+  ).map((sponsor) => {
     const company = companies.get(sponsor.companyId);
     const reps = [
       ...(sponsor.representatives || [])
@@ -987,7 +1013,7 @@ export function buildPublicEventDetail(record: EventRecord) {
 
     return {
       id: sponsor.id,
-      companyName: company?.name || "Unknown",
+      companyName: company!.name,
       companyWebsite: company?.website || null,
       companyLogo: company?.logoUrl || null,
       companyDescription: company?.information || null,
@@ -1025,7 +1051,7 @@ export function buildPublicEventDetail(record: EventRecord) {
       companyDescription: company?.information || null,
       representatives,
     };
-  });
+  }).filter((p) => p.companyName && p.companyName.trim().toLowerCase() !== "unknown");
 
   const prizes = isCompetitionEvent(event.type)
     ? sortByOrder(record.prizes).map((p) => ({
@@ -1054,7 +1080,7 @@ export function buildPublicEventDetail(record: EventRecord) {
         .filter(Boolean),
     }));
 
-  const speakers = sortByOrder(record.speakers.filter((s) => isConfirmed(s.status)))
+  const speakers = sortByOrder(record.speakers.filter((s) => isConfirmed(s.status) && people.has(s.userId)))
     .map((s) => {
       const person = people.get(s.userId);
       return {
@@ -1066,7 +1092,7 @@ export function buildPublicEventDetail(record: EventRecord) {
     });
 
   const judges = isCompetitionEvent(event.type)
-    ? sortByOrder(record.judges.filter((j) => isConfirmed(j.status))).map((j) => {
+    ? sortByOrder(record.judges.filter((j) => isConfirmed(j.status) && people.has(j.userId))).map((j) => {
         const person = people.get(j.userId);
         return {
           username: person?.username || "Unknown",
@@ -1077,7 +1103,7 @@ export function buildPublicEventDetail(record: EventRecord) {
       })
     : [];
 
-  const confirmedHosts = sortByOrder(record.hosts.filter((h) => isConfirmed(h.status)));
+  const confirmedHosts = sortByOrder(record.hosts.filter((h) => isConfirmed(h.status) && people.has(h.userId)));
   const toPublicHost = (h: (typeof confirmedHosts)[number]) => {
     const person = people.get(h.userId);
     const subRole = h.role?.trim() || null;
@@ -1094,7 +1120,7 @@ export function buildPublicEventDetail(record: EventRecord) {
   const volunteers = confirmedHosts.filter((h) => h.hostType === "volunteer").map(toPublicHost);
 
   const team = sortByOrder(record.staffRoles)
-    .filter((s) => isConfirmed(s.status) && subRoleIsVisible(s.roleKey, settings.subRoles))
+    .filter((s) => isConfirmed(s.status) && people.has(s.userId) && subRoleIsVisible(s.roleKey, settings.subRoles))
     .map((s) => {
       const person = people.get(s.userId);
       return {
@@ -1119,6 +1145,7 @@ export function buildPublicEventDetail(record: EventRecord) {
     team,
     links: record.links,
     photos: record.photos,
+    videos: record.videos,
   };
 }
 
@@ -1217,13 +1244,15 @@ function buildSponsorsPublic() {
     website: string | null;
   };
 
-  const rank = new Map([...companies.keys()].map((id, i) => [id, i]));
-  /** As ordered in the CMS; partners without a saved company go last. */
-  const inOrder = (rows: Iterable<PublicCompany>) =>
-    [...rows].sort(
-      (a, b) =>
-        (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size) || a.name.localeCompare(b.name)
-    );
+  const ranks = (ids: Iterable<string>) => new Map([...ids].map((id, i) => [id, i]));
+  const overall = ranks(companies.keys());
+  const orders = companyOrders();
+  /** In the group's own order from the CMS, then the overall one; partners without a saved company go last. */
+  const inOrder = (rows: Iterable<PublicCompany>, group?: string) => {
+    const own = ranks((group && orders[group]) || []);
+    const place = (c: PublicCompany) => own.get(c.id) ?? own.size + (overall.get(c.id) ?? overall.size);
+    return [...rows].sort((a, b) => place(a) - place(b) || a.name.localeCompare(b.name));
+  };
 
   const sponsors = new Map<string, PublicCompany>();
   const partnersByType = new Map<string, Map<string, PublicCompany>>();
@@ -1239,14 +1268,14 @@ function buildSponsorsPublic() {
     for (const s of record.sponsors) {
       if (!isConfirmed(s.status)) continue;
       const c = companies.get(s.companyId);
-      if (c) sponsors.set(c.id, toPublic(c));
+      if (isNamed(c)) sponsors.set(c.id, toPublic(c));
     }
     for (const p of record.partners) {
       if (!isConfirmed(p.status) || p.partnerType === "host") continue;
       const c = p.companyId ? companies.get(p.companyId) : undefined;
       const name = p.customName?.trim();
-      if (!c && !name) continue;
-      const entry = c
+      if (!isNamed(c) && (!name || name.toLowerCase() === "unknown")) continue;
+      const entry = isNamed(c)
         ? toPublic(c)
         : { id: `named:${name!.toLowerCase()}`, name: name!, logoUrl: null, website: null };
       const typeKey = p.partnerType || "other";
@@ -1269,7 +1298,7 @@ function buildSponsorsPublic() {
     .filter((type) => (partnersByType.get(type)?.size || 0) > 0)
     .map((type) => ({
       partnerType: type,
-      companies: inOrder(partnersByType.get(type)?.values() || []),
+      companies: inOrder(partnersByType.get(type)?.values() || [], type),
     }));
 
   // Any unexpected types
@@ -1277,12 +1306,16 @@ function buildSponsorsPublic() {
     if (partnerTypeOrder.includes(type) || map.size === 0) continue;
     partners.push({
       partnerType: type,
-      companies: inOrder(map.values()),
+      companies: inOrder(map.values(), type),
     });
   }
 
+  const all = new Map([...sponsors, ...partners.flatMap((p) => p.companies.map((c) => [c.id, c] as const))]);
+
   return {
-    sponsors: inOrder(sponsors.values()),
+    /** Sponsors and partners together, once each. */
+    all: inOrder(all.values()),
+    sponsors: inOrder(sponsors.values(), "sponsor"),
     partners,
     // Legacy keys for older clients
     venuePartners: partners.find((p) => p.partnerType === "venue")?.companies || [],
@@ -1556,7 +1589,7 @@ function copyImagesToPublic() {
   copyRecursive(IMAGES_DIR, PUBLIC_IMAGES_DIR);
 }
 
-export function buildDerivedData() {
+export function buildDerivedData(): Promise<void> {
   ensureDirs();
   const events = listEventRecords();
   const published = events.filter((e) => e.event.isPublished);
@@ -1588,7 +1621,15 @@ export function buildDerivedData() {
     });
   }
 
-  writeJson(path.join(PUBLIC_DATA_DIR, "sponsors.json"), buildSponsorsPublic());
+  const { all, ...sponsors } = buildSponsorsPublic();
+  writeJson(path.join(PUBLIC_DATA_DIR, "sponsors.json"), sponsors);
+
+  const named = listCompanies()
+    .filter(isNamed)
+    .map(({ id, name, logoUrl, website }) => [id, { id, name, logoUrl, website }] as const);
+  writeJson(path.join(PUBLIC_DATA_DIR, "home.json"), buildHomePublic(new Map(named), all));
+  const moments = buildMomentsPublic(published);
+  writeJson(path.join(PUBLIC_DATA_DIR, "moments.json"), moments);
 
   writeJson(path.join(PUBLIC_DATA_DIR, "people.json"), {
     people: buildPeoplePublic(),
@@ -1597,6 +1638,8 @@ export function buildDerivedData() {
   writeJson(path.join(PUBLIC_DATA_DIR, "community-links.json"), getSiteSettings().communityLinks);
 
   copyImagesToPublic();
+  /** Resolves when the small copies for the Community Moments page are ready. */
+  return makeThumbs(moments).catch((err) => console.warn("Small photo copies failed:", err));
 }
 
 export function adminEventDetail(record: EventRecord) {
@@ -1726,7 +1769,8 @@ export function adminEventDetail(record: EventRecord) {
     associated,
     staffRoles,
     links: sortByOrder(record.links),
-    photos: sortByOrder(record.photos),
+    photos: sortByOrder(record.photos).map((p) => ({ ...p, thumbUrl: thumbUrl(p.imageUrl) })),
+    videos: sortByOrder(record.videos),
     liveState: record.liveState,
   };
 }

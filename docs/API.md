@@ -37,6 +37,8 @@ Body is a discriminated union on `type`. Common fields: `name` (required), `emai
 | `judging_speaking` | `judgingSpeakingRole`: `judging` \| `speaking` \| `both`, `eventIds?` |
 | `contact_us` | `comments` required |
 
+Every type also takes `eventTypes?`, any of the kinds in `EVENT_KINDS` (`client/src/lib/event-kinds.ts`); the email shows them as "Event Types".
+
 Event names are looked up from `events-index.json`. An HTML email goes to `NOTIFY_EMAIL`.
 - `201 { success: true, emailed: boolean }` — if SMTP isn't configured, payload is logged and `emailed: false`.
 - `400 { error: zodFlatten }` · `500` SMTP configured but send failed.
@@ -59,6 +61,7 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 |--------|------|--------------|
 | POST | `/upload-logo` | multipart `logo`; query `name` → `/images/companies/...` |
 | POST | `/upload-image` | multipart `image` (≤25 MB, no HEIC; errors come back as JSON); query `folder`, `naming` (`random`\|`named`\|`sequential`), `name` |
+| POST | `/upload-video` | multipart `video` (MP4, MOV or WebM, ≤50 MB); query `folder`. Saved in `images/videos/{folder}/` |
 | POST | `/upload-images` | multipart `images` (≤20); same query. The CMS screens send one photo per request through `/upload-image` instead |
 | GET | `/resolve-image` | `folder`, `name`, optional `folders[]`, `names[]` → find existing named image URL |
 | GET | `/list-images` | `folder` → URLs in folder |
@@ -69,8 +72,15 @@ Every write saves to `data/` and calls `buildDerivedData()`.
 | GET | `/companies` | → companies with involvement info |
 | POST | `/companies` | `{ name, logoUrl?, website?, linkedin?, email?, information? }` |
 | PUT | `/companies` | `{ id, ...fields }` |
-| PUT | `/companies/order` | `{ ids }`: every company id in the new order |
-| DELETE | `/companies` | `{ id }` — removes from `companies.json` only; event sponsor/partner rows pointing at it are **not** cleaned up |
+| GET | `/companies/order` | the overall order and the order of each public group |
+| PUT | `/companies/order` | `{ ids, orders }`: every company id in the overall order, and the ids per group (sponsors, venue partners…) |
+| DELETE | `/companies` | `{ id }` — also removes the company from every event |
+
+### Home page
+| Method | Path | Body |
+|--------|------|------|
+| GET | `/home` | → `data/home.json` |
+| PUT | `/home` | the whole file: at most 8 featured companies, 6 moments and 3 videos |
 
 ### Sponsor packages
 | Method | Path | Body |

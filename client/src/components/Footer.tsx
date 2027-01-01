@@ -16,6 +16,7 @@ type CommunityLinks = {
 const exploreLinks = [
   { href: "/events", label: "Events" },
   { href: "/sponsors", label: "Sponsors & Partners" },
+  { href: "/moments", label: "Community Moments" },
   { href: "/people", label: "Community" },
   { href: "/get-involved", label: "Get Involved" },
 ];
@@ -103,44 +104,49 @@ export function Footer() {
     <footer className="relative mt-8 border-t border-[var(--border)] bg-[#02070d] text-white">
       <section className="border-b border-[var(--border)] bg-[linear-gradient(180deg,rgba(8,24,39,0.95),rgba(2,7,13,0.98))]">
         <div className="mx-auto w-[90%] max-w-6xl py-14 md:py-16">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.7px] text-[var(--cyan)]">
-              Newsletter
-            </p>
-            <h2 className="mt-3 text-[clamp(28px,4vw,42px)] font-bold leading-tight tracking-[-0.5px] text-white">
-              Stay in the loop
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--muted)]">
-              Get updates on upcoming hackathons, workshops, and community events across the Bay
-              Area.
-            </p>
-            <form
-              onSubmit={handleSubscribe}
-              className="mx-auto mt-8 flex w-full max-w-xl flex-col gap-3 sm:flex-row"
-            >
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@email.com"
-                className="input-field flex-1 py-3.5 text-base"
-              />
-              <button
-                type="submit"
-                className="btn-primary shrink-0 px-8 py-3.5"
-                disabled={status === "loading"}
-              >
-                {status === "loading" ? "…" : "Subscribe"}
-              </button>
-            </form>
-            {message && (
-              <p
-                className={`mt-3 text-sm ${status === "ok" ? "text-emerald-400" : "text-red-400"}`}
-              >
-                {message}
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
+            <div>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.7px] text-[var(--cyan)]">
+                Newsletter
               </p>
-            )}
+              <h2 className="mt-3 text-[clamp(28px,4vw,42px)] font-bold leading-tight tracking-[-0.5px] text-white">
+                Stay in the loop
+              </h2>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[var(--muted)]">
+                Get updates on upcoming hackathons, workshops, and community events across the Bay
+                Area.
+              </p>
+            </div>
+            <div>
+              <form
+                onSubmit={handleSubscribe}
+                className="flex w-full flex-col gap-3 sm:flex-row"
+              >
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@email.com"
+                  aria-label="Email address"
+                  className="input-field flex-1 py-3.5 text-base"
+                />
+                <button
+                  type="submit"
+                  className="btn-primary shrink-0 px-8 py-3.5"
+                  disabled={status === "loading"}
+                >
+                  {status === "loading" ? "…" : "Subscribe"}
+                </button>
+              </form>
+              {message && (
+                <p
+                  className={`mt-3 text-sm ${status === "ok" ? "text-emerald-400" : "text-red-400"}`}
+                >
+                  {message}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -154,7 +160,7 @@ export function Footer() {
                 <span className="block text-[22px] font-extrabold tracking-[0.8px] text-white">
                   CREW BASE
                 </span>
-                <span className="mt-1.5 block text-[11px] font-semibold tracking-[5px] text-[var(--cyan)]">
+                <span className="mt-1.5 block text-[11px] font-semibold tracking-[5px] text-white">
                   COLLECTIVE
                 </span>
               </span>

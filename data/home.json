@@ -1,0 +1,151 @@
+{
+  "stats": [
+    {
+      "value": "50+",
+      "label": "Events"
+    },
+    {
+      "value": "100+",
+      "label": "Sponsors & Partners"
+    },
+    {
+      "value": "100K+",
+      "label": "People in our network"
+    },
+    {
+      "value": "1000+",
+      "label": "Projects Built"
+    }
+  ],
+  "photoBox": {
+    "visible": true,
+    "photos": [
+      {
+        "id": "61bdf4ce-5c9d-4249-b153-90a0028639b1",
+        "imageUrl": "/images/home/1798773982469-ao1urqw4b4.png",
+        "title": "",
+        "source": null
+      },
+      {
+        "id": "377f364e-7fe8-46a4-b6c0-d0ec1e705c0f",
+        "imageUrl": "/images/home/1798773982960-ggudzwd2lgk.png",
+        "title": "",
+        "source": null
+      },
+      {
+        "id": "0a51d67b-0f82-4760-bb38-17f23de8340c",
+        "imageUrl": "/images/home/1798774000601-qsqsp02e9qa.jpg",
+        "title": "",
+        "source": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/12.jpg"
+      },
+      {
+        "id": "939e880f-248a-48a9-b9a7-fcd6a2a7eb0f",
+        "imageUrl": "/images/home/1798774234389-qolkg8ygqte.png",
+        "title": "",
+        "source": null
+      },
+      {
+        "id": "e1aedfdd-52e9-4bc6-a798-363335c0e2f8",
+        "imageUrl": "/images/home/1798774286763-nip6eala29p.webp",
+        "title": "",
+        "source": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-9.jpg"
+      },
+      {
+        "id": "9747d483-05cd-4d46-bc90-ac835aa33cfc",
+        "imageUrl": "/images/home/1798774056211-kl0x3vsflu.webp",
+        "title": "",
+        "source": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-16.jpg"
+      },
+      {
+        "id": "eaee6c03-efcb-4ca1-8a16-54b24d0d0082",
+        "imageUrl": "/images/home/1798774149809-q8y2zpf3fh.jpg",
+        "title": "",
+        "source": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/3.jpg"
+      },
+      {
+        "id": "62312393-ecd5-49cc-8ac8-9f556fefae2e",
+        "imageUrl": "/images/home/1798774174960-kt36at5cmdm.png",
+        "title": "",
+        "source": "/images/events/zero-human-startup-hackathon/4.png"
+      },
+      {
+        "id": "b31c62d9-8683-4ed3-a089-8b2a1a4ef47b",
+        "imageUrl": "/images/home/1798774263680-umbivwpq2e.webp",
+        "title": "",
+        "source": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-25.jpg"
+      },
+      {
+        "id": "8cc86d92-fa09-4825-bcdb-475b387650c1",
+        "imageUrl": "/images/home/1798774342877-vl8cuj2i849.png",
+        "title": "",
+        "source": null
+      },
+      {
+        "id": "ac63c386-671f-43c0-92f5-0875d7f5b3bd",
+        "imageUrl": "/images/home/1798774343456-v0hvxphienf.webp",
+        "title": "",
+        "source": null
+      },
+      {
+        "id": "e1b995e0-d1ce-469d-9821-fd56be9ca1dc",
+        "imageUrl": "/images/home/1798774410763-aai69og7mp4.jpg",
+        "title": "",
+        "source": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/15.jpg"
+      }
+    ]
+  },
+  "featuredCompanyIds": [
+    "f8d0ad39-c8ad-4daf-a653-ec12d80cc222",
+    "89056968-bf44-4281-a6eb-d7ab03d5aef0",
+    "126c51c7-58af-4afb-a963-7ebb6c70df26",
+    "27dae401-4225-4729-8060-479381908f16",
+    "c21a867a-3e2b-4d9a-ac59-a02556519c2e",
+    "aeeb497e-4490-41cc-a99b-fabafb9de69d",
+    "0fe2c0cc-b4e1-40f6-b905-fddb942e685f",
+    "89e11f70-e77f-4a35-9e2d-c446a62a420e"
+  ],
+  "moments": [
+    {
+      "id": "8d8d1731-33cb-4826-805e-5c1b8fa70d42",
+      "imageUrl": "/images/home/1798773226316-6cwneoqk0gs.webp",
+      "title": "AWS Hackathon",
+      "source": null
+    },
+    {
+      "id": "f29abb61-9089-431d-a34b-3ed44627bc12",
+      "imageUrl": "/images/home/1798773338086-oc0laeoszcl.png",
+      "title": "Christmas Hackathon",
+      "source": null
+    },
+    {
+      "id": "9e5011b6-4943-4da0-8b36-8debfc5e0d74",
+      "imageUrl": "/images/home/1798773368453-hjl60a0a9o.jpg",
+      "title": "Thanksgiving Hackathon",
+      "source": null
+    },
+    {
+      "id": "3de8f4db-7956-4e44-8b5d-123cefea5bb8",
+      "imageUrl": "/images/home/1798773513939-5xvmcpz41no.png",
+      "title": "Prize Distribution",
+      "source": null
+    },
+    {
+      "id": "6121f631-a29b-4727-a00e-fe8df8157741",
+      "imageUrl": "/images/home/1798773935180-5jojlic53p.png",
+      "title": "Panel",
+      "source": null
+    },
+    {
+      "id": "515a55db-b1a9-49c5-942c-21c8f54eb135",
+      "imageUrl": "/images/home/1798774113820-ivr5jg2qazd.webp",
+      "title": "Speech",
+      "source": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-27.jpg"
+    }
+  ],
+  "videos": [],
+  "featuredEventIds": [
+    "dab2fe64-d501-4541-ae62-de744d6e7cb9",
+    "032a02e9-1566-4df6-8fe3-7d0f4e6059ee",
+    "5938455b-9b15-4ca5-8654-e6992c5aec45"
+  ]
+}

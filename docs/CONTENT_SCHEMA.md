@@ -67,9 +67,24 @@ crewbasecollective/
 }
 ```
 
-The order of the list is the order on the public Sponsors & Partners page, in the CMS and in every company picker (CMS → Sponsors & Partners → **Change order**). New companies go last. Inside one event, sponsors and partners have their own `sortOrder`.
+`companies` is the overall order, used in the CMS and in every company picker. Optional `orders` holds a separate list of ids per group on the public Sponsors & Partners page (sponsors, venue partners, community partners…); a group without one follows the overall order. Both are set in CMS → Sponsors & Partners → **Change order**. New companies go last. Inside one event, sponsors and partners have their own `sortOrder`.
 
 **Was Supabase table:** `companies`
+
+---
+
+### `data/home.json`
+
+Edited in CMS → **Home page**.
+
+| Field | What |
+|-------|------|
+| `stats[]` | `{ value, label }`, the numbers under the main title; an empty value hides it |
+| `photoBox` | `{ visible, photos[] }`, the box to the right of the numbers |
+| `featuredCompanyIds[]` | At most 8 |
+| `moments[]` | At most 6 photos: `{ id, imageUrl, title, source }`. Photos picked from an event are copied to `images/home/`; `source` is the original (CMS only) |
+| `videos[]` | Optional, at most 3: `{ id, videoUrl, title }`. Taking one off the page deletes its file |
+| `featuredEventIds[]` | Shown at the end of the home page |
 
 ---
 
@@ -203,6 +218,7 @@ One JSON file per event. Top-level shape:
   "staffRoles": [],
   "links": [],
   "photos": [],
+  "videos": [],
   "liveState": { "liveReassignmentAt": null }
 }
 ```
@@ -235,7 +251,7 @@ One JSON file per event. Top-level shape:
 | `isPublished` | boolean | `is_published` — the only visibility switch; unpublished events aren't in public JSON |
 | `createdAt` / `updatedAt` | ISO string | `created_at` / `updated_at` |
 
-`type` values: `hackathon`, `pitch_competition`, `workshop`, `mixer`, `dinner`, `demo`, `other`
+`type` values: `hackathon`, `pitch_competition` (shown as "Pitch Event"), `workshop`, `conference`, `panel`, `mixer`, `dinner`, `happy_hour`, `party`, `demo`, `other`
 
 #### Assignment status
 
@@ -257,6 +273,7 @@ Sponsors, partners, their `representatives`, judges, speakers, hosts, associated
 | `staffRoles` | — | Legacy sub-role rows; visible ones may appear as public `team` |
 | `links` | `event_links` | |
 | `photos` | `event_photos` | `imageUrl` → `/images/events/{slug}/photos/...` |
+| `videos` | none | Short videos: `{ id, videoUrl, caption, sortOrder }`, files in `images/videos/{event-name}/` |
 | `liveState` | `schedule_live_state` | Optional 1:1 per event |
 
 **Not migrated to static JSON** (were empty / unused in production): `registrations`, `projects`, `track_sponsors`, `track_partners`, `requests`, `request_events`, `admin_users`.
@@ -272,9 +289,13 @@ Built by `buildDerivedData()` in `server/src/data/repository.ts`:
 | `events-index.json` | Published events only (`isPublished: true`) | `/events`, home, request forms |
 | `events/{slug}.json` | Denormalized event (names, logos resolved) | `/events/:slug` |
 | `sponsors.json` | Companies grouped as `sponsors`, `partners`, `venuePartners`, `communityPartners` | `/sponsors`, home |
+| `home.json` | `data/home.json`, with company names and logos | home |
+| `moments.json` | Photos and videos of every published event | `/moments` |
 | `sponsor-packages.json` | Published packages, with event name/date/place and companies resolved | `/packages`, `/packages/:slug` |
 | `people.json` | `id, username, linkedin, companyName` (name of the linked organization) + computed `judged`, `spoke`, `sponsored`, `partnered`, `hosted`, `volunteered` event lists | `/people`, home |
 | `community-links.json` | `settings.json → communityLinks` (`whatsapp`, `discord`, `x`, `lumaCalendar`) | footer, `/get-involved` |
+
+`client/public/images/thumbs/` holds small copies of event photos, also made by the build.
 
 Run manually: `npm run build:data`  
 CMS runs this automatically after every save.
@@ -299,7 +320,7 @@ Defaults: `DEFAULT_SITE_SETTINGS` in `types.ts`; loaded by `getSiteSettings()` i
 
 | Name | Values |
 |------|--------|
-| Event type | `hackathon`, `pitch_competition`, `workshop`, `mixer`, `dinner`, `demo`, `other` |
+| Event type | `hackathon`, `pitch_competition`, `workshop`, `conference`, `panel`, `mixer`, `dinner`, `happy_hour`, `party`, `demo`, `other` |
 | Partner type | `venue`, `technology`, `community`, `media`, `food`, `other`, `custom` |
 | Prize placement | `first`, `second`, `third`, `winning`, `custom` |
 | Host type | `host`, `sponsor`, `venue_partner`, `volunteer`, `other` |

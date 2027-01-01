@@ -106,16 +106,6 @@
       "representatives": []
     },
     {
-      "id": "77100899-a9c3-4194-806e-ef3486fa3046",
-      "partnerType": "venue",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
       "id": "014ca815-9e23-4c0b-a2a6-137d377495c7",
       "partnerType": "venue",
       "customType": null,
@@ -376,5 +366,6 @@
       "sortOrder": 6
     }
   ],
+  "videos": [],
   "sponsorPackages": []
 }

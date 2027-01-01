@@ -50,20 +50,6 @@
       "representatives": []
     },
     {
-      "id": "d5b25bfb-0b91-4a84-a0ca-6979415afd82",
-      "companyId": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
-      "personId": null,
-      "status": "confirmed",
-      "sortOrder": 1,
-      "resources": [
-        {
-          "label": "Apply for 12 months free",
-          "url": "https://autheco.atlassian.net/servicedesk/customer/portal/4/group/9/create/53"
-        }
-      ],
-      "representatives": []
-    },
-    {
       "id": "110d9795-eac8-4d58-9266-86c4ec4c6b12",
       "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
       "personId": null,
@@ -94,36 +80,6 @@
       "representatives": []
     },
     {
-      "id": "0f7973a9-3871-4f49-ad8e-c2282b012d2d",
-      "companyId": "17f061f9-f624-4fdb-8e72-07fe28d999d6",
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "status": "confirmed",
-      "sortOrder": 1,
-      "representatives": []
-    },
-    {
-      "id": "1a5435d5-da35-40f8-93b6-5e29474246f2",
-      "companyId": "621d61fe-1b67-4743-b16a-240c163a59bf",
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "status": "confirmed",
-      "sortOrder": 2,
-      "representatives": []
-    },
-    {
-      "id": "6a4fe936-3118-4a0d-a945-ff7e3c8fe895",
-      "companyId": "f07e1e6b-c801-4137-8fb6-1c3a689e5519",
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "status": "confirmed",
-      "sortOrder": 3,
-      "representatives": []
-    },
-    {
       "id": "39d83687-81de-4877-9be0-b9fb88748f82",
       "companyId": "bee5c2fe-c6c9-4d7f-b81d-14e477752a8d",
       "customName": null,
@@ -131,16 +87,6 @@
       "customType": null,
       "status": "confirmed",
       "sortOrder": 4,
-      "representatives": []
-    },
-    {
-      "id": "e7767e09-1c25-4d46-b7c7-25ed16a4910b",
-      "companyId": "7fc8e3a0-0852-4744-8c81-3379a24061e9",
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "status": "confirmed",
-      "sortOrder": 5,
       "representatives": []
     },
     {

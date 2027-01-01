@@ -149,6 +149,7 @@ export function normalizeEventRecord(record: EventRecord): EventRecord {
     externals: [],
     associated,
     staffRoles,
+    videos: record.videos ?? [],
   };
 }
 

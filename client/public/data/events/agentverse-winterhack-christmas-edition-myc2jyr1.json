@@ -72,29 +72,11 @@
   ],
   "sponsors": [
     {
-      "id": "63f803e9-ff48-4ecb-812f-e33b5d61b97e",
-      "companyName": "Unknown",
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "resources": [],
-      "representatives": []
-    },
-    {
       "id": "1aa0e2fe-7a2b-48c6-bd41-c96a6473f2e5",
       "companyName": "BAND",
       "companyWebsite": "https://www.band.ai/",
       "companyLogo": "/images/companies/band.png",
       "companyDescription": "​BAND is an enterprise-grade interaction layer that enables humans and AI agents to collaborate seamlessly. It provides real-time communication, built-in governance, and a structured framework for managing complex multi-agent systems securely and at scale.",
-      "resources": [],
-      "representatives": []
-    },
-    {
-      "id": "4282038e-ebb1-41b7-96cb-304d9ab91a84",
-      "companyName": "Unknown",
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
       "resources": [],
       "representatives": []
     },
@@ -151,38 +133,9 @@
       "companyDescription": "Riverbit is an AI-powered decentralized exchange built around cryptocurrency perpetual futures trading. It combines AI agents and automated trading strategies to help users analyze markets, develop strategies, and execute trades.",
       "resources": [],
       "representatives": []
-    },
-    {
-      "id": "1f7653f8-7ab0-45cc-904b-bf43557f0886",
-      "companyName": "Unknown",
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "resources": [],
-      "representatives": []
     }
   ],
   "partners": [
-    {
-      "id": "cba1af44-793b-4832-a7a2-b02750942f0f",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
-      "id": "1c8858f3-59cb-414d-b9d9-c85fc6f35104",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
     {
       "id": "35585c1b-b4a0-4e5c-ae89-b04cf53b1fd7",
       "partnerType": "host",
@@ -230,16 +183,6 @@
       "companyName": "NerdConf",
       "companyWebsite": "https://www.nerdconf.com/",
       "companyLogo": "/images/companies/nerdconf.png",
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
-      "id": "5577ee0e-1f6a-466b-89da-2e94faaac153",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
       "companyDescription": null,
       "representatives": []
     }
@@ -815,5 +758,6 @@
       "sortOrder": 27
     }
   ],
+  "videos": [],
   "sponsorPackages": []
 }

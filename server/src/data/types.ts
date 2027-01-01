@@ -4,8 +4,12 @@ export type EventType =
   | "hackathon"
   | "pitch_competition"
   | "workshop"
+  | "conference"
+  | "panel"
   | "mixer"
   | "dinner"
+  | "happy_hour"
+  | "party"
   | "demo"
   | "other";
 
@@ -540,6 +544,14 @@ export interface EventPhoto {
   sortOrder: number;
 }
 
+/** A short video, kept in data/images/videos/{event}/. */
+export interface EventVideo {
+  id: string;
+  videoUrl: string;
+  caption: string | null;
+  sortOrder: number;
+}
+
 export interface EventBasics {
   id: string;
   slug: string;
@@ -596,11 +608,36 @@ export interface EventRecord {
   staffRoles: EventStaffRole[];
   links: EventLink[];
   photos: EventPhoto[];
+  videos: EventVideo[];
   liveState: { liveReassignmentAt: string | null } | null;
 }
 
 export interface CompaniesFile {
   companies: Company[];
+  /** Company ids in their own order for "sponsor" and for each partner type. */
+  orders?: Record<string, string[]>;
+}
+
+export interface HomePhoto {
+  id: string;
+  imageUrl: string;
+  title: string;
+  /** The event photo this is a smaller copy of. CMS only. */
+  source: string | null;
+}
+
+/** data/home.json: what the home page shows, set under "Home page" in the CMS. */
+export interface HomeSettings {
+  stats: { value: string; label: string }[];
+  /** The small photo viewer next to the numbers. */
+  photoBox: { visible: boolean; photos: HomePhoto[] };
+  /** At most 8. */
+  featuredCompanyIds: string[];
+  /** At most 6. */
+  moments: HomePhoto[];
+  /** Optional, at most 3, shown below the moments. */
+  videos: { id: string; videoUrl: string; title: string }[];
+  featuredEventIds: string[];
 }
 
 export interface PeopleFile {
@@ -870,6 +907,7 @@ export function emptyEvent(partial: {
     staffRoles: [],
     links: [],
     photos: [],
+    videos: [],
     liveState: null,
   };
 }

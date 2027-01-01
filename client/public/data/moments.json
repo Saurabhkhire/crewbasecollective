@@ -1,0 +1,1190 @@
+{
+  "events": [
+    {
+      "slug": "agentverse-winterhack-christmas-edition-myc2jyr1",
+      "name": "AgentVerse Winterhack (Christmas Edition)",
+      "eventDate": "2026-12-18",
+      "photos": [
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/8.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/8-207405.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/11.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/11-204114.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/2.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/2-121476.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/7.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/7-228541.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/9.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/9-160895.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/10.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/10-56749.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/12.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/12-203801.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/3.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/3-119221.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/13.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/13-73551.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/4.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/4-63839.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/16.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/16-118429.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/17.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/17-75205.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/18.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/18-66767.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/19.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/19-98459.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/25.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/25-141780.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/20.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/20-1199821.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/21.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/21-1105807.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/22.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/22-1334491.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/23.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/23-989555.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/24.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/24-1396396.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/26.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/26-73467.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/29.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/29-109788.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/27.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/27-146495.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/28.jpg",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/28-138679.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/1.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/1-111993.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/5.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/5-110282.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/6.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/6-283216.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/agentverse-winterhack-christmas-special/30.png",
+          "thumbUrl": "/images/thumbs/events/agentverse-winterhack-christmas-special/30-188023.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "multiplayer-ai-hackathon-thanksgiving-special-my42sp2x",
+      "name": "Multiplayer AI Hackathon (Thanksgiving Special)",
+      "eventDate": "2026-11-23",
+      "photos": [
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/1.png",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/1-124732.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/2.png",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/2-229973.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/3.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/3-116114.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/4.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/4-112875.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/5.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/5-128045.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/6.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/6-120308.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/7.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/7-259360.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/8.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/8-257546.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/9.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/9-121809.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/10.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/10-116953.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/11.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/11-111034.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/12.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/12-114972.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/13.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/13-211499.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/14.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/14-193764.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/15.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/15-180205.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/16.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/16-203933.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/17.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/17-186349.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/18.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/18-289882.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/19.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/19-200298.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/multiplayer-ai-hackathon-thanksgiving-special/20.jpg",
+          "thumbUrl": "/images/thumbs/events/multiplayer-ai-hackathon-thanksgiving-special/20-284973.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "diwali-festiverse-agent-to-agent-hackathon-sf-edition-my4b9vr7",
+      "name": "Diwali Festiverse Agent to Agent Hackathon (SF Edition)",
+      "eventDate": "2026-11-19",
+      "photos": [
+        {
+          "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/1.webp",
+          "thumbUrl": "/images/thumbs/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/1-856586.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/2.webp",
+          "thumbUrl": "/images/thumbs/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/2-966988.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/3.webp",
+          "thumbUrl": "/images/thumbs/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/3-612110.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/4.webp",
+          "thumbUrl": "/images/thumbs/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/4-832862.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/5.webp",
+          "thumbUrl": "/images/thumbs/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/5-725446.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/6.webp",
+          "thumbUrl": "/images/thumbs/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/6-924926.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/7.webp",
+          "thumbUrl": "/images/thumbs/events/diwali-festiverse-agent-to-agent-hackathon-sf-edition/7-753052.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "full-stack-agents-hackathon-my4b9vtj",
+      "name": "Full-Stack Agents Hackathon",
+      "eventDate": "2026-11-13",
+      "photos": [
+        {
+          "imageUrl": "/images/events/full-stack-agents-hackathon/1.webp",
+          "thumbUrl": "/images/thumbs/events/full-stack-agents-hackathon/1-856586.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/full-stack-agents-hackathon/2.webp",
+          "thumbUrl": "/images/thumbs/events/full-stack-agents-hackathon/2-966988.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/full-stack-agents-hackathon/3.webp",
+          "thumbUrl": "/images/thumbs/events/full-stack-agents-hackathon/3-612110.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/full-stack-agents-hackathon/4.webp",
+          "thumbUrl": "/images/thumbs/events/full-stack-agents-hackathon/4-832862.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/full-stack-agents-hackathon/5.webp",
+          "thumbUrl": "/images/thumbs/events/full-stack-agents-hackathon/5-725446.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/full-stack-agents-hackathon/6.webp",
+          "thumbUrl": "/images/thumbs/events/full-stack-agents-hackathon/6-924926.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/full-stack-agents-hackathon/7.webp",
+          "thumbUrl": "/images/thumbs/events/full-stack-agents-hackathon/7-753052.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "diwali-night-for-ai-founders-my4b9vup",
+      "name": "Diwali night for AI founders",
+      "eventDate": "2026-11-06",
+      "photos": [
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/1.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/1-166791.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/2.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/2-171474.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/3.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/3-171222.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/4.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/4-175180.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/5.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/5-176709.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/6.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/6-187527.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/7.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/7-74407.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/8.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/8-134179.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/diwali-night-for-ai-founders/9.png",
+          "thumbUrl": "/images/thumbs/events/diwali-night-for-ai-founders/9-136288.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "ai-video-night-my4b9vvs",
+      "name": "AI Video Night",
+      "eventDate": "2026-11-03",
+      "photos": [
+        {
+          "imageUrl": "/images/events/ai-video-night/1.png",
+          "thumbUrl": "/images/thumbs/events/ai-video-night/1-182843.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/ai-video-night/2.png",
+          "thumbUrl": "/images/thumbs/events/ai-video-night/2-186287.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/ai-video-night/3.png",
+          "thumbUrl": "/images/thumbs/events/ai-video-night/3-120799.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/ai-video-night/4.png",
+          "thumbUrl": "/images/thumbs/events/ai-video-night/4-148400.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/ai-video-night/5.png",
+          "thumbUrl": "/images/thumbs/events/ai-video-night/5-84353.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "universal-hackathon-mvebl5cy",
+      "name": "Universal Hackathon",
+      "eventDate": "2026-10-19",
+      "photos": [
+        {
+          "imageUrl": "/images/events/universal-hackathon/1.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/1-125856.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/2.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/2-102016.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/3.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/3-96356.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/4.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/4-152650.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/5.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/5-120923.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/6.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/6-122175.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/7.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/7-119370.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/8.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/8-127060.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/9.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/9-123067.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/10.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/10-82684.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/11.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/11-88016.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/12.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/12-91585.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/13.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/13-103601.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/universal-hackathon/14.png",
+          "thumbUrl": "/images/thumbs/events/universal-hackathon/14-53971.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "zero-human-startup-hackathon-mvd90q80",
+      "name": "Zero Human Startup Hackathon",
+      "eventDate": "2026-10-07",
+      "photos": [
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/1.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/1-200996.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/2.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/2-163079.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/3.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/3-190003.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/4.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/4-190106.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/5.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/5-178422.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/6.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/6-169771.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/7.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/7-173586.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/8.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/8-167828.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/zero-human-startup-hackathon/9.png",
+          "thumbUrl": "/images/thumbs/events/zero-human-startup-hackathon/9-111065.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "build-your-co-founder-hackathon-mvd95cmu",
+      "name": "Build your Co Founder Hackathon",
+      "eventDate": "2026-09-28",
+      "photos": [
+        {
+          "imageUrl": "/images/events/build-your-co-founder-hackathon/1.png",
+          "thumbUrl": "/images/thumbs/events/build-your-co-founder-hackathon/1-44708.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/build-your-co-founder-hackathon/2.png",
+          "thumbUrl": "/images/thumbs/events/build-your-co-founder-hackathon/2-69795.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/build-your-co-founder-hackathon/3.png",
+          "thumbUrl": "/images/thumbs/events/build-your-co-founder-hackathon/3-85715.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "buildfest-demos-and-challenges-muj6rws3",
+      "name": "BuildFest: Demos and Challenges",
+      "eventDate": "2026-09-10",
+      "photos": [
+        {
+          "imageUrl": "/images/events/buildfest-demos-and-challenges/1.jpg",
+          "thumbUrl": "/images/thumbs/events/buildfest-demos-and-challenges/1-228745.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/buildfest-demos-and-challenges/2.jpg",
+          "thumbUrl": "/images/thumbs/events/buildfest-demos-and-challenges/2-222230.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/buildfest-demos-and-challenges/3.jpg",
+          "thumbUrl": "/images/thumbs/events/buildfest-demos-and-challenges/3-244559.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/buildfest-demos-and-challenges/4.jpg",
+          "thumbUrl": "/images/thumbs/events/buildfest-demos-and-challenges/4-171237.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/buildfest-demos-and-challenges/5.jpg",
+          "thumbUrl": "/images/thumbs/events/buildfest-demos-and-challenges/5-300946.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/buildfest-demos-and-challenges/6.jpg",
+          "thumbUrl": "/images/thumbs/events/buildfest-demos-and-challenges/6-159579.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "builders-campfire-msis058w",
+      "name": "Builders Campfire",
+      "eventDate": "2026-08-17",
+      "photos": [
+        {
+          "imageUrl": "/images/events/builders-campfire/1.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/1-267754.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/2.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/2-1350721.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/3.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/3-2564991.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/4.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/4-2088956.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/5.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/5-2973942.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/6.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/6-941517.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/7.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/7-962439.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/8.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/8-843946.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/9.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/9-1075992.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/builders-campfire/10.jpg",
+          "thumbUrl": "/images/thumbs/events/builders-campfire/10-880308.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "build-your-ai-organization-workshop-ms5lzd54",
+      "name": "Build your AI Organization Workshop",
+      "eventDate": "2026-07-24",
+      "photos": [
+        {
+          "imageUrl": "/images/events/build-your-ai-organization-workshop/1.jpg",
+          "thumbUrl": "/images/thumbs/events/build-your-ai-organization-workshop/1-87550.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/build-your-ai-organization-workshop/2.jpg",
+          "thumbUrl": "/images/thumbs/events/build-your-ai-organization-workshop/2-115127.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/build-your-ai-organization-workshop/3.jpg",
+          "thumbUrl": "/images/thumbs/events/build-your-ai-organization-workshop/3-108525.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/build-your-ai-organization-workshop/4.jpg",
+          "thumbUrl": "/images/thumbs/events/build-your-ai-organization-workshop/4-105064.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/build-your-ai-organization-workshop/5.jpg",
+          "thumbUrl": "/images/thumbs/events/build-your-ai-organization-workshop/5-87837.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/build-your-ai-organization-workshop/6.jpg",
+          "thumbUrl": "/images/thumbs/events/build-your-ai-organization-workshop/6-140517.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "prompt-to-production-ai-builders-secure-code-and-skills-workshop-ms5m210p",
+      "name": "Prompt to Production: AI Builders, Secure Code and Skills Workshop",
+      "eventDate": "2026-07-23",
+      "photos": [
+        {
+          "imageUrl": "/images/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/1.jpg",
+          "thumbUrl": "/images/thumbs/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/1-93071.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/2.jpg",
+          "thumbUrl": "/images/thumbs/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/2-56267.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/3.jpg",
+          "thumbUrl": "/images/thumbs/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/3-87110.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/4.jpg",
+          "thumbUrl": "/images/thumbs/events/prompt-to-production-ai-builders-secure-code-and-skills-workshop/4-69497.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "design-deploy-workshop-ms5mfqce",
+      "name": "Design & Deploy Workshop",
+      "eventDate": "2026-07-19",
+      "photos": [
+        {
+          "imageUrl": "/images/events/design-deploy-workshop/design workshop.jpg",
+          "thumbUrl": "/images/thumbs/events/design-deploy-workshop/design workshop-227137.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "sports-world-cup-hackathon-ms5uqqxw",
+      "name": "Sports World Cup Hackathon",
+      "eventDate": "2026-07-13",
+      "photos": [
+        {
+          "imageUrl": "/images/events/sports-world-cup-hackathon/IMG_3577.jpg",
+          "thumbUrl": "/images/thumbs/events/sports-world-cup-hackathon/IMG_3577-4687789.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/sports-world-cup-hackathon/IMG_3619.jpg",
+          "thumbUrl": "/images/thumbs/events/sports-world-cup-hackathon/IMG_3619-4781405.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/sports-world-cup-hackathon/IMG_3626.jpg",
+          "thumbUrl": "/images/thumbs/events/sports-world-cup-hackathon/IMG_3626-3844707.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/sports-world-cup-hackathon/IMG_3636.jpg",
+          "thumbUrl": "/images/thumbs/events/sports-world-cup-hackathon/IMG_3636-5209327.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/sports-world-cup-hackathon/IMG_3646.jpg",
+          "thumbUrl": "/images/thumbs/events/sports-world-cup-hackathon/IMG_3646-4820557.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/sports-world-cup-hackathon/IMG_3652.jpg",
+          "thumbUrl": "/images/thumbs/events/sports-world-cup-hackathon/IMG_3652-4662424.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/sports-world-cup-hackathon/IMG_3661.jpg",
+          "thumbUrl": "/images/thumbs/events/sports-world-cup-hackathon/IMG_3661-4827688.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "bay-builders-hackathon-ms5sgpk3",
+      "name": "Bay Builders Hackathon",
+      "eventDate": "2026-07-13",
+      "photos": [
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/1.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/1-2379977.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/2.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/2-3459881.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/3.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/3-3497232.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/4.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/4-2720764.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/5.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/5-2771471.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/6.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/6-3428781.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/7.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/7-3841588.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/8.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/8-3219711.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/9.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/9-3224392.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/10.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/10-4131792.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/11.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/11-2845694.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/12.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/12-6113237.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/13.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/13-2541364.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/14.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/14-2873879.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/15.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/15-3570839.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/16.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/16-2231988.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/17.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/17-5866375.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/18.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/18-6606527.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/19.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/19-4412325.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/20.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/20-3834226.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/21.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/21-4282781.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-10.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-10-2503144.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-11.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-11-2803233.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-12.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-12-3341358.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-13.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-13-3287461.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-14.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-14-2499845.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-15.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-15-2456308.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-16.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-16-3334504.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-17.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-17-2208562.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-18.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-18-1170134.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-19.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-19-2867890.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-2.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-2-3459881.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-20.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-20-1283589.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-21.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-21-1155916.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-22.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-22-1866319.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-23.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-23-3908797.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-24.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-24-3249070.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-25.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-25-2769037.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-26.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-26-4591082.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-27.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-27-3268487.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-28.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-28-3992270.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-29.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-29-1837434.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-3.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-3-3497232.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-30.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-30-3937761.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-31.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-31-4581582.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-32.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-32-2926265.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-33.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-33-4963963.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-34.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-34-4782517.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-35.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-35-5537093.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-36.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-36-4207274.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-37.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-37-5293559.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-4.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-4-2720764.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-5.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-5-2771471.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-6.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-6-3428781.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-7.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-7-3841588.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-8.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-8-3219711.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night-9.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-9-3730405.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/AGI Inc. On-Device Night.jpg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/AGI Inc. On-Device Night-2379977.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 11.23.35 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 11.23.35 PM-113320.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 3.44.19 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 3.44.19 PM-152976.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 3.44.20 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 3.44.20 PM-165756.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 3.44.21 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 3.44.21 PM-116351.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.17 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.17 PM-126380.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.18 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.18 PM-134645.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.35 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.35 PM-97330.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.56 PM.jpeg",
+          "thumbUrl": "/images/thumbs/events/bay-builders-hackathon/WhatsApp Image 2026-07-14 at 4.52.56 PM-188934.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    },
+    {
+      "slug": "wizard-hackathon-ms5th4d3",
+      "name": "Wizard Hackathon",
+      "eventDate": "2026-06-28",
+      "photos": [
+        {
+          "imageUrl": "/images/events/wizard-hackathon/1.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/1-160379.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/wizard-hackathon/2.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/2-184509.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/wizard-hackathon/3.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/3-203698.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/wizard-hackathon/4.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/4-158344.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/wizard-hackathon/5.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/5-115843.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/wizard-hackathon/6.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/6-69376.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/wizard-hackathon/7.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/7-168026.webp",
+          "title": null
+        },
+        {
+          "imageUrl": "/images/events/wizard-hackathon/8.jpg",
+          "thumbUrl": "/images/thumbs/events/wizard-hackathon/8-112058.webp",
+          "title": null
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

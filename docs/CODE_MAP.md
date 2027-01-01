@@ -59,7 +59,8 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 ### `client/src/pages/` (public)
 | File | Reads | Purpose |
 |------|-------|---------|
-| `Home.tsx` | events-index, people, sponsors | Hero, featured events, community stats |
+| `Home.tsx` | home, events-index | Hero, numbers, photo box, featured and moving logos, community moments and videos, what we host, featured events |
+| `Moments.tsx` | moments | `/moments`: photos and videos of every event |
 | `Events.tsx` | events-index | Upcoming / past event lists |
 | `EventDetail.tsx` | `events/{slug}.json` (falls back to index lookup) | Full event page: schedule, sponsors, partners, prizes, judges, speakers, hosts, photos, links; hides empty sections |
 | `Sponsors.tsx` | sponsors | Sponsors, partners, venue & community partners |
@@ -90,6 +91,10 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `WorkDeck.tsx` | "Work with us" deck: the window and PDF button on Get Involved; text from `lib/work-with-us.ts` |
 | `EventMultiSelect.tsx` | Pick events inside request forms |
 | `PeopleList.tsx` | Grouped people directory |
+| `LogoRow.tsx` | Home page logos: up to 8 featured, and the moving row of everyone |
+| `PhotoViewer.tsx` | Photo box, large photo view, small photo copies |
+| `VideoGrid.tsx` | Short videos, three per row |
+| `LinkedText.tsx` | Text in which web addresses are links |
 | `SponsorDisplay.tsx` | Sponsor/partner block (name, logo on light plate, description) |
 | `PitchDeck.tsx` | One-page sponsor deck: sections in the chosen order, background, selectable tiers, sub-tiers and add-ons that fill the email draft, `DownloadDeckButton`; used by the public page, the CMS preview, `/pitch-deck-create` and the PDF |
 | `LocationPicker.tsx` | Place search (via `/api/places/search`) + `mapsUrlForLocation()` |
@@ -110,7 +115,9 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `MainRecordFields.tsx` | Company / person details inside event forms; saves to Companies / People |
 | `DeckEditor.tsx` | The whole deck form (title, background, tiers, sections…), shared by the CMS and `/pitch-deck-create`; `previewDeck()` turns it into what the deck shows |
 | `DeckFields.tsx` | Parts of the sponsor package editor: date/time/venue, deck sections (`SECTION_INFO` holds the suggested titles and boxes), contact |
-| `SortableList.tsx` | Drag-and-drop reorder |
+| `SortableList.tsx` | Reorder a list or photo grid: drag (scrolls at the screen edges), arrows, or type a position |
+| `CompanyOrder.tsx` | Order of sponsors and partners, separate per group |
+| `VideoUpload.tsx` | Upload short videos (checks first that a browser can play them) |
 | `MultiFilterSelect.tsx` | Multi-value filter dropdown + `matchesAnyFilter()` |
 | `SubRoleMultiSelect.tsx` | Sub-role chips |
 
@@ -122,6 +129,9 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `utils.ts` | `cn()`, local-date parsing/formatting, past/upcoming split, enum label maps |
 | `sponsor-packages.ts` | Public package types, `formatMoney()`, `whenItems()` (date/time/venue text), `splitParts()`, `sponsorshipMailto()` |
 | `deck-theme.ts` | Deck background styles and their colors |
+| `event-kinds.ts` | The event types on the home page, Get Involved and in every form |
+| `paste-links.ts` | Keeps links when text is pasted into a description |
+| `video-upload.ts` | Checks and uploads one video |
 | `work-with-us.ts` | Every "Work with us" option: card text and form fields. Must match both forms APIs |
 | `deck-pdf.tsx` | Makes the deck PDF in the browser: A4 pages, clickable links, selectable text. Loaded only when someone downloads |
 | `roles.ts` | Fixed roles, sub-role helpers (client copy of server logic) |
@@ -159,6 +169,7 @@ Legend: 🟢 live / used · 🟡 one-off script or tooling · ⚪ legacy (kept, 
 | `src/routes/forms.ts` | 🟢 | `POST /subscribe`, `POST /requests` |
 | `src/data/types.ts` | 🟢 | **Schema**: all types, enums, defaults, `slugify`, `newId`, `emptyEvent` |
 | `src/data/repository.ts` | 🟢 | File I/O for data/, CRUD helpers, role/involvement calculators, `buildDerivedData()` and public builders, settings load/save |
+| `src/data/home.ts` | 🟢 | Home page settings, public `home.json` and `moments.json`, small photo copies |
 | `src/data/normalize.ts` | 🟢 | Upgrades old JSON shapes; `isConfirmed()` |
 | `src/email.ts` | 🟢 | SMTP config resolution, sending, templates/placeholders, request email HTML |
 | `src/pdfs.ts` | 🟢 | Certificate PDFs (pdfkit), pitch-deck storage/attachment |

@@ -146,10 +146,14 @@ export function partitionEventsBySchedule<T extends EventScheduleFields>(
 
 export const EVENT_TYPE_LABELS: Record<string, string> = {
   hackathon: "Hackathon",
-  pitch_competition: "Pitch Competition",
+  pitch_competition: "Pitch Event",
   workshop: "Workshop",
+  conference: "Conference",
+  panel: "Panel",
   mixer: "Mixer",
   dinner: "Dinner",
+  happy_hour: "Happy Hour",
+  party: "Party",
   demo: "Demo",
   other: "Other",
 };

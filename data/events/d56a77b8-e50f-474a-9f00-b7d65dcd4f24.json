@@ -87,16 +87,6 @@
       "representatives": []
     },
     {
-      "id": "1ac5e955-7776-4920-9be4-302eb85bb788",
-      "companyId": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "status": "confirmed",
-      "sortOrder": 4,
-      "representatives": []
-    },
-    {
       "id": "1408dfe1-0ef1-4b7d-a7ab-c0b541808a6b",
       "companyId": "639dff36-56e2-4c49-8708-c6e6572a2319",
       "customName": null,

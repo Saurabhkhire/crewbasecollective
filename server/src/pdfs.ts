@@ -148,7 +148,7 @@ export async function buildFallbackPitchDeckPdf(): Promise<Buffer> {
       .fontSize(11)
       .fillColor("#374151")
       .text(
-        "We run hackathons, workshops, pitch competitions, and community events across the Bay Area — connecting builders, founders, and operators."
+        "We run hackathons, workshops, pitch events, and community events across the Bay Area — connecting builders, founders, and operators."
       );
     doc.moveDown(1);
     doc.fontSize(13).fillColor("#0b1f33").text("Why sponsor");

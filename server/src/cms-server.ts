@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
 import { cmsRouter } from "./cms-routes.js";
-import { IMAGES_DIR, buildDerivedData } from "./data/repository.js";
+import { IMAGES_DIR, PUBLIC_IMAGES_DIR, buildDerivedData } from "./data/repository.js";
 import { publicFormsRouter } from "./routes/forms.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +25,8 @@ app.get("/api/health", (_req, res) => {
 
 // Serve local images for CMS preview
 app.use("/images", express.static(IMAGES_DIR));
+// The small copies of event photos only exist there
+app.use("/images/thumbs", express.static(path.join(PUBLIC_IMAGES_DIR, "thumbs")));
 
 app.use("/api", publicFormsRouter);
 app.use("/api/admin", cmsRouter);

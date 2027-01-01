@@ -10,6 +10,7 @@ import EventDetailPage from "@/pages/EventDetail";
 import SponsorsPage from "@/pages/Sponsors";
 import SponsorPackagesPage from "@/pages/SponsorPackages";
 import SponsorDeckPage from "@/pages/SponsorDeck";
+import MomentsPage from "@/pages/Moments";
 import PeoplePage from "@/pages/People";
 import GetInvolvedPage from "@/pages/GetInvolved";
 import NotFoundPage from "@/pages/NotFound";
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/events/:slug" element={<EventDetailPage />} />
         <Route path="/sponsors" element={<SponsorsPage />} />
         <Route path="/packages" element={<SponsorPackagesPage />} />
+        <Route path="/moments" element={<MomentsPage />} />
         <Route path="/people" element={<PeoplePage />} />
         <Route path="/join" element={<Navigate to="/get-involved" replace />} />
         <Route path="/get-involved" element={<GetInvolvedPage />} />

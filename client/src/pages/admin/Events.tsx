@@ -7,6 +7,7 @@ import { RulesFields } from "@/components/admin/RulesFields";
 import { PasteImageField } from "@/components/admin/PasteImageField";
 import { MultiFilterSelect, matchesAnyFilter } from "@/components/admin/MultiFilterSelect";
 import { api } from "@/lib/api";
+import { pasteWithLinks } from "@/lib/paste-links";
 import { linksToEvent, type EventLink } from "@/lib/event-links";
 import { eventImageFolder, sanitizeImageBasename } from "@/lib/upload";
 import { EVENT_TYPE_LABELS } from "@/lib/utils";
@@ -40,8 +41,12 @@ const EVENT_TYPES = [
   "hackathon",
   "pitch_competition",
   "workshop",
+  "conference",
+  "panel",
   "mixer",
   "dinner",
+  "happy_hour",
+  "party",
   "demo",
   "other",
 ];
@@ -165,6 +170,19 @@ export default function AdminEvents() {
       setError(err instanceof Error ? err.message : "Save failed");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const setPartnerEvent = async (id: string, isPartnerEvent: boolean) => {
+    setError("");
+    const show = (value: boolean) =>
+      setEvents((prev) => prev.map((e) => (e.id === id ? { ...e, isPartnerEvent: value } : e)));
+    show(isPartnerEvent);
+    try {
+      await api("/api/admin/events", { method: "PUT", body: JSON.stringify({ id, isPartnerEvent }) });
+    } catch (err) {
+      show(!isPartnerEvent);
+      setError(err instanceof Error ? err.message : "Could not save the partner tag");
     }
   };
 
@@ -302,7 +320,12 @@ export default function AdminEvents() {
                 rows={3}
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
+                onPaste={(e) => {
+                  const description = pasteWithLinks(e);
+                  if (description !== null) setForm((prev) => ({ ...prev, description }));
+                }}
               />
+              <p className="mt-1 text-xs text-zinc-500">Web addresses become links. You can paste text that has links in it, or select words and paste an address on them.</p>
               <SyncDescriptionButton sync={sync} description={form.description} />
             </div>
             <div className="sm:col-span-2">
@@ -412,6 +435,7 @@ export default function AdminEvents() {
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Type</th>
               <th className="px-4 py-3">Date</th>
+              <th className="px-4 py-3">Partner event</th>
               <th className="px-4 py-3">Actions</th>
             </tr>
           </thead>
@@ -421,6 +445,15 @@ export default function AdminEvents() {
                 <td className="px-4 py-3 font-medium text-zinc-100">{ev.name}</td>
                 <td className="px-4 py-3 text-zinc-300">{EVENT_TYPE_LABELS[ev.type]}</td>
                 <td className="px-4 py-3 text-zinc-400">{ev.eventDate}</td>
+                <td className="px-4 py-3">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 accent-brand-500"
+                    aria-label={`${ev.name} is a partner event`}
+                    checked={ev.isPartnerEvent}
+                    onChange={(e) => void setPartnerEvent(ev.id, e.target.checked)}
+                  />
+                </td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
@@ -439,7 +472,7 @@ export default function AdminEvents() {
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-zinc-500">
+                <td colSpan={5} className="px-4 py-8 text-center text-zinc-500">
                   {hasFilters ? "No events match your filters." : "No events yet"}
                 </td>
               </tr>

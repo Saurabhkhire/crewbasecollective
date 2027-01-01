@@ -1,6 +1,9 @@
 ﻿import { useEffect, useState, useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Plus, Trash2, ArrowLeft, Pencil, Mail } from "lucide-react";
+import { VideoUpload } from "@/components/admin/VideoUpload";
+import { Thumb } from "@/components/PhotoViewer";
+import { pasteWithLinks } from "@/lib/paste-links";
 import { SortableList } from "@/components/admin/SortableList";
 import { EventLinksField } from "@/components/admin/EventLinksField";
 import { SyncDescriptionButton, SyncReview, SyncSources, useEventSync } from "@/components/admin/EventSync";
@@ -42,7 +45,8 @@ type Tab =
   | "associated"
   | "people"
   | "links"
-  | "photos";
+  | "photos"
+  | "videos";
 
 type RoleStatus = "confirmed" | "maybe" | "no_response";
 
@@ -187,14 +191,19 @@ interface SubData {
   staffRoles: Item[];
   links: Item[];
   photos: Item[];
+  videos: Item[];
 }
 
 const EVENT_TYPES = [
   "hackathon",
   "pitch_competition",
   "workshop",
+  "conference",
+  "panel",
   "mixer",
   "dinner",
+  "happy_hour",
+  "party",
   "demo",
   "other",
 ];
@@ -214,6 +223,7 @@ const entityMap: Record<Exclude<Tab, "basics" | "packages" | "rules">, string> =
   people: "staff_role",
   links: "link",
   photos: "photo",
+  videos: "video",
 };
 
 const TAB_HELP: Record<Tab, string> = {
@@ -238,7 +248,8 @@ const TAB_HELP: Record<Tab, string> = {
   people:
     "Add a person with one or more main roles. Sub-roles apply to host, volunteer, and associated. Associated is admin-only.",
   links: "Extra links shown on the event page.",
-  photos: "Drag the grip to reorder. Delete removes the file from the event folder too.",
+  videos: "Short videos, shown on the event page and under Community Moments. Drag to reorder. Delete removes the file too.",
+  photos: "Drag photos to reorder. Delete removes the file from the event folder too.",
 };
 
 /** All dates of the event (inclusive), for day selection on multi-day events. */
@@ -566,6 +577,7 @@ export default function AdminEventDetail() {
           "people",
           "links",
           "photos",
+          "videos",
         ]
       : [
           "basics",
@@ -582,6 +594,7 @@ export default function AdminEventDetail() {
           "people",
           "links",
           "photos",
+          "videos",
         ];
     if (!validTabs.includes(tab)) {
       setTab(validTabs[0]);
@@ -977,7 +990,7 @@ export default function AdminEventDetail() {
       });
       return;
     }
-    if (tab === "photos") {
+    if (tab === "photos" || tab === "videos") {
       setForm({
         caption: (item.caption as string) || "",
       });
@@ -1054,6 +1067,7 @@ export default function AdminEventDetail() {
     { key: "people", label: "People", show: true },
     { key: "links", label: "Links", show: true },
     { key: "photos", label: "Photos", show: true },
+    { key: "videos", label: "Videos", show: true },
   ];
 
   /** Host companies are stored as partners of type "host". */
@@ -1148,7 +1162,12 @@ export default function AdminEventDetail() {
             rows={3}
             value={basicsForm.description || ""}
             onChange={(e) => setBasicsForm({ ...basicsForm, description: e.target.value })}
+            onPaste={(e) => {
+              const description = pasteWithLinks(e);
+              if (description !== null) setBasicsForm((prev) => ({ ...prev, description }));
+            }}
           />
+          <p className="mt-1 text-xs text-zinc-500">Web addresses become links. You can paste text that has links in it, or select words and paste an address on them.</p>
           <SyncDescriptionButton sync={sync} description={basicsForm.description || ""} />
         </Field>
         <Field label="Cover Image" className="sm:col-span-2">
@@ -2635,6 +2654,33 @@ export default function AdminEventDetail() {
             </div>
           </div>
         );
+      case "videos":
+        return (
+          <div className="space-y-3">
+            {editBanner("video title")}
+            {editId ? (
+              <>
+                <Field label="Title">
+                  <input className="input-field max-w-sm" value={form.caption || ""} onChange={(e) => setForm({ ...form, caption: e.target.value })} />
+                </Field>
+                <button type="button" className="btn-primary" onClick={() => saveEntity("video", { caption: form.caption || null })}>
+                  Save title
+                </button>
+              </>
+            ) : (
+              <VideoUpload
+                folder={event.name}
+                onUploaded={async (videoUrl) => {
+                  await api(`/api/admin/events/${eventId}/detail`, {
+                    method: "POST",
+                    body: JSON.stringify({ entity: "video", data: { videoUrl } }),
+                  });
+                  await load();
+                }}
+              />
+            )}
+          </div>
+        );
       case "photos":
         return (
           <div className="space-y-3">
@@ -2881,14 +2927,41 @@ export default function AdminEventDetail() {
       <div>
         {tab === "photos" && items.length > 0 && (
           <p className="mb-3 text-sm text-zinc-500">
-            Drag the grip handle to change order. Trash deletes the image file from{" "}
+            Drag a photo to its new place; the page scrolls when you reach the top or bottom. Or type a position. Trash deletes the image file from{" "}
             <code className="text-zinc-400">data/images/{eventPhotoFolder}</code>.
           </p>
         )}
         <SortableList<Item>
+          key={tab}
+          layout={tab === "photos" || tab === "videos" ? "grid" : "list"}
           items={items}
           onReorder={reorderItems}
-          renderItem={(item: Item, index) => (
+          renderItem={(item: Item, index) => tab === "photos" || tab === "videos" ? (
+            <div>
+              {tab === "videos" ? (
+                <video src={`${item.videoUrl}#t=0.1`} preload="metadata" muted className="aspect-[4/3] w-full bg-black object-contain" />
+              ) : (
+                <Thumb
+                  photo={{ imageUrl: item.imageUrl as string, thumbUrl: item.thumbUrl as string | null }}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              )}
+              <div className="flex items-center gap-2 px-2 py-1.5 text-sm">
+                <span className="min-w-0 flex-1 truncate text-zinc-200">{(item.caption as string) || (tab === "videos" ? "No title" : "No caption")}</span>
+                <button type="button" onClick={() => startEditItem(item)} className="p-1 text-brand-400" title={tab === "videos" ? "Edit title" : "Edit caption"}>
+                  <Pencil className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteEntity(entityMap[tab], item.id as string)}
+                  className="p-1 text-red-400"
+                  title={tab === "videos" ? "Delete video" : "Delete photo and remove file from folder"}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          ) : (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1 text-sm text-zinc-200">
                   {tab === "tracks" && (
@@ -3215,21 +3288,6 @@ export default function AdminEventDetail() {
                       {item.label as string}
                     </a>
                   )}
-                  {tab === "photos" && (
-                    <div className="flex items-center gap-4">
-                      {(item.imageUrl as string) && (
-                        <img
-                          src={item.imageUrl as string}
-                          alt=""
-                          className="h-24 w-36 shrink-0 rounded-lg border border-zinc-700 object-contain bg-zinc-950"
-                        />
-                      )}
-                      <div>
-                        <p className="font-medium text-zinc-100">{(item.caption as string) || `Photo ${index + 1}`}</p>
-                        <p className="mt-1 text-xs text-zinc-500 break-all">{(item.imageUrl as string) || ""}</p>
-                      </div>
-                    </div>
-                  )}
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <button
@@ -3244,7 +3302,7 @@ export default function AdminEventDetail() {
                 type="button"
                 onClick={() => deleteEntity(entityMap[tab], item.id as string)}
                 className="text-red-400 hover:text-red-300"
-                title={tab === "photos" ? "Delete photo and remove file from folder" : "Delete"}
+                title="Delete"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -3262,8 +3320,9 @@ export default function AdminEventDetail() {
         <ArrowLeft className="h-4 w-4" /> Back to Events
       </Link>
       <h1 className="mt-2 text-2xl font-bold text-zinc-100">{event.name}</h1>
-      <p className="text-sm capitalize text-zinc-400">
-        {event.type.replace(/_/g, " ")}
+      <p className="text-sm text-zinc-400">
+        {EVENT_TYPE_LABELS[event.type] || event.type}
+        {event.isPartnerEvent && " · Partner event"}
         {isCompetition
           ? " · Tracks, prizes & judges enabled"
           : " · Workshop/mixer style (no tracks / prizes / judges)"}

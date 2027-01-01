@@ -89,15 +89,6 @@
       "representatives": []
     },
     {
-      "id": "0af34934-10fa-46c7-b029-c9be696b6a80",
-      "companyName": "Unknown",
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "resources": [],
-      "representatives": []
-    },
-    {
       "id": "e4076a39-655f-44e0-9211-4176260a1d5e",
       "companyName": "Casuro",
       "companyWebsite": "https://Casuro.ai",
@@ -144,26 +135,6 @@
     }
   ],
   "partners": [
-    {
-      "id": "c58e301a-3770-49c0-a24c-e890435198ca",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
-      "id": "1127f68f-7c6c-4faf-b799-5c973019c514",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
     {
       "id": "21de0599-8974-4b20-8b57-73b35e2a7fc4",
       "partnerType": "host",
@@ -679,5 +650,6 @@
       "sortOrder": 19
     }
   ],
+  "videos": [],
   "sponsorPackages": []
 }

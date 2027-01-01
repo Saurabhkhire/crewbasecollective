@@ -15,6 +15,9 @@ import {
 } from "./image-names.js";
 
 const MAX_IMAGE_MB = 25;
+/** Videos are kept in git, and GitHub refuses files over 100 MB. Must match client/src/lib/video-upload.ts. */
+const MAX_VIDEO_MB = 50;
+const VIDEO_EXTS: Record<string, string> = { ".mp4": "mp4", ".m4v": "mp4", ".mov": "mp4", ".webm": "webm" };
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -33,19 +36,43 @@ const upload = multer({
   },
 });
 
+export const videoUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_VIDEO_MB * 1024 * 1024 },
+  fileFilter(_req, file, cb) {
+    if (VIDEO_EXTS[path.extname(file.originalname).toLowerCase()]) cb(null, true);
+    else cb(new Error("Use an MP4, MOV or WebM video"));
+  },
+}).single("video");
+
+/** A .mov is saved as .mp4: the contents are laid out the same, and more browsers play it that way. */
+export function handleVideoUpload(req: Request, res: Response) {
+  if (!req.file) {
+    res.status(400).json({ error: "No video uploaded" });
+    return;
+  }
+  const folder = sanitizeBasename(typeof req.query.folder === "string" ? req.query.folder : "");
+  const ext = VIDEO_EXTS[path.extname(req.file.originalname).toLowerCase()];
+  const rel = `videos/${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const abs = path.join(IMAGES_DIR, rel);
+  fs.mkdirSync(path.dirname(abs), { recursive: true });
+  fs.writeFileSync(abs, req.file.buffer);
+  res.json({ url: `/images/${rel}` });
+}
+
 export const singleImageUpload = upload.single("image");
 export const multiImageUpload = upload.array("images", 20);
 export const logoUploadMiddleware = upload.single("logo");
 
 /** Turns a rejected upload into a readable JSON error instead of an HTML error page. */
-export function handleUploadError(err: unknown, _req: Request, res: Response, next: NextFunction) {
+export function handleUploadError(err: unknown, req: Request, res: Response, next: NextFunction) {
   if (res.headersSent) {
     next(err);
     return;
   }
   let message = err instanceof Error ? err.message : "Upload failed";
   if (err instanceof multer.MulterError) {
-    if (err.code === "LIMIT_FILE_SIZE") message = `This image is over ${MAX_IMAGE_MB} MB.`;
+    if (err.code === "LIMIT_FILE_SIZE") message = `This file is over ${req.path.includes("video") ? MAX_VIDEO_MB : MAX_IMAGE_MB} MB.`;
     if (err.code === "LIMIT_UNEXPECTED_FILE") message = "Too many images in one upload (20 at most).";
   }
   res.status(400).json({ error: message });

@@ -79,11 +79,29 @@ const optionalText = z.string().optional();
 const requiredText = z.string().trim().min(1);
 const eventIds = z.array(z.string()).optional().default([]);
 
+const eventTypes = z
+  .array(
+    z.enum([
+      "hackathons",
+      "workshops",
+      "conferences",
+      "panels",
+      "dinners",
+      "mixers",
+      "pitch_events",
+      "happy_hours",
+      "parties",
+    ])
+  )
+  .optional()
+  .default([]);
+
 const person = {
   name: requiredText,
   email: z.string().email(),
   linkedin: optionalText,
   comments: optionalText,
+  eventTypes,
 };
 const organization = { companyName: optionalText, website: optionalText };
 const eventPlan = {
@@ -248,6 +266,7 @@ function requestEmailRows(
     Email: data.email,
     LinkedIn: data.linkedin,
   };
+  rows["Event Types"] = list(data.eventTypes);
   if ("companyName" in data) rows.Organization = data.companyName;
   if ("website" in data) rows.Website = data.website;
   if ("description" in data) rows.Description = data.description;

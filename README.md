@@ -1,6 +1,6 @@
 # Crewbase Collective
 
-Website for Crewbase Collective — hackathons, pitch competitions, workshops and community events — plus a local admin CMS to manage them.
+Website for Crewbase Collective — hackathons, pitch events, workshops and community events — plus a local admin CMS to manage them.
 
 | Piece | Service |
 |-------|---------|
@@ -69,5 +69,5 @@ docs/       Documentation
 
 - Saving in the CMS writes immediately; `isPublished` controls whether an event appears on the site.
 - Companies = sponsors/partners; people can also have a free-text company name.
-- Tracks, prizes and judges exist only for hackathons and pitch competitions.
+- Tracks, prizes and judges exist only for hackathons and pitch events.
 - People page groups by involvement (judged, spoke, sponsored, partnered, hosted, volunteered) with event history.

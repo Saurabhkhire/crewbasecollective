@@ -26,7 +26,7 @@ function WorkDeckContent({ pdf = false }: { pdf?: boolean }) {
       <header>
         <h1 className="break-words text-4xl font-bold tracking-tight">{TITLE}</h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[var(--deck-muted)]">
-          We run hackathons, pitch competitions, workshops and mixers for builders and founders in the Bay Area and
+          We run hackathons, pitch events, workshops and mixers for builders and founders in the Bay Area and
           beyond. Here is every way to be part of it.
         </p>
       </header>

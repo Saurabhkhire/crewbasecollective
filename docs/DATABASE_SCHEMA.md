@@ -10,7 +10,7 @@
 - **Companies** = sponsor / partner orgs only (not every employer).
 - **People (`users`)** can pick a sponsor company *or* type a free-text company name.
 - **Events** go live on save (`is_published` is always set `true` by the API).
-- **Hackathon & pitch competition** get tracks, prizes, and judges.
+- **Hackathon & pitch event** get tracks, prizes, and judges.
 - **Other event types** get schedule, speakers, hosts, sponsors, partners, links, photos only.
 
 ---

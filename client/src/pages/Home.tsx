@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { EventCard } from "@/components/EventCard";
+import { VideoGrid, type Video } from "@/components/VideoGrid";
 import { WireStage } from "@/components/WireStage";
+import { FeaturedLogos, MovingLogos, type LogoCompany } from "@/components/LogoRow";
+import { Lightbox, PhotoBox, type Photo } from "@/components/PhotoViewer";
 import { loadData } from "@/lib/api";
+import { EVENT_KINDS } from "@/lib/event-kinds";
 import { partitionEventsBySchedule } from "@/lib/utils";
 
 interface EventRow {
@@ -42,34 +46,37 @@ function EventGrid({ events }: { events: EventRow[] }) {
   );
 }
 
+/** From data/home.json, edited under "Home page" in the CMS. */
+interface HomeContent {
+  stats: { value: string; label: string }[];
+  /** Empty when the box is turned off. */
+  photoBox: Photo[];
+  featuredCompanies: LogoCompany[];
+  companies: LogoCompany[];
+  moments: Photo[];
+  videos: Video[];
+  featuredEventIds: string[];
+}
+
+const section = "mx-auto mb-20 w-[90%] max-w-6xl";
+
 export default function HomePage() {
   const [events, setEvents] = useState<EventRow[]>([]);
-  const [peopleCount, setPeopleCount] = useState(0);
-  const [sponsorCount, setSponsorCount] = useState(0);
+  const [home, setHome] = useState<HomeContent | null>(null);
+  const [openMoment, setOpenMoment] = useState<number | null>(null);
 
   useEffect(() => {
     loadData<{ events: EventRow[] }>("/data/events-index.json")
       .then((data) => setEvents(data.events || []))
       .catch(() => setEvents([]));
-    loadData<{ people: unknown[] }>("/data/people.json")
-      .then((data) => setPeopleCount(data.people?.length || 0))
-      .catch(() => setPeopleCount(0));
-    loadData<{ sponsors?: unknown[]; venuePartners?: unknown[]; communityPartners?: unknown[] }>(
-      "/data/sponsors.json"
-    )
-      .then((data) =>
-        setSponsorCount(
-          (data.sponsors?.length || 0) +
-            (data.venuePartners?.length || 0) +
-            (data.communityPartners?.length || 0)
-        )
-      )
-      .catch(() => setSponsorCount(0));
+    loadData<HomeContent>("/data/home.json")
+      .then(setHome)
+      .catch(() => undefined);
   }, []);
 
-  const { upcoming, past } = partitionEventsBySchedule(events);
-  const featuredUpcoming = upcoming.slice(0, 3);
-  const featuredPast = past.slice(0, 3);
+  const upcoming = partitionEventsBySchedule(events).upcoming.slice(0, 3);
+  const featured = (home?.featuredEventIds ?? []).flatMap((id) => events.find((e) => e.id === id) ?? []);
+  const hasBox = Boolean(home?.photoBox.length);
 
   return (
     <>
@@ -85,7 +92,7 @@ export default function HomePage() {
           </h1>
           <p className="hero-lead">
             We bring together builders, founders, and innovators through hackathons, pitch
-            competitions, workshops, and community events.
+            events, workshops, and community events.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link to="/people" className="btn-primary">
@@ -97,49 +104,120 @@ export default function HomePage() {
         <WireStage />
       </section>
 
-      <section className="stats-bar">
-        <div className="stat-cell">
-          <strong className="block text-[31px] font-bold text-white">{events.length}+</strong>
-          <span className="mt-[7px] block text-[13px] text-[var(--muted)]">Events</span>
-        </div>
-        <div className="stat-cell">
-          <strong className="block text-[31px] font-bold text-white">{sponsorCount}+</strong>
-          <span className="mt-[7px] block text-[13px] text-[var(--muted)]">Sponsors & Partners</span>
-        </div>
-        <div className="stat-cell">
-          <strong className="block text-[31px] font-bold text-white">{peopleCount}+</strong>
-          <span className="mt-[7px] block text-[13px] text-[var(--muted)]">Community Members</span>
-        </div>
-        <div className="stat-cell">
-          <strong className="block text-[31px] font-bold text-white">SF Bay</strong>
-          <span className="mt-[7px] block text-[13px] text-[var(--muted)]">Based & Growing</span>
-        </div>
-      </section>
+      {home && (
+        <>
+          <section
+            className={`relative z-[5] mb-20 px-[5%] ${
+              hasBox ? "grid items-center gap-12 lg:grid-cols-[minmax(0,540px)_minmax(0,460px)] lg:justify-between lg:gap-24" : ""
+            }`}
+          >
+            {home.stats.length > 0 && (
+              <dl className={`grid grid-cols-2 gap-x-10 gap-y-12 ${hasBox ? "" : "lg:grid-cols-4"}`}>
+                {home.stats.map((stat) => (
+                  <div key={stat.label} className="flex flex-col-reverse justify-end">
+                    <dt className="mt-2 text-[15px] text-[var(--muted)]">{stat.label}</dt>
+                    <dd className="text-[40px] font-bold leading-none text-white sm:text-[48px]">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <PhotoBox photos={home.photoBox} />
+          </section>
 
-      {featuredUpcoming.length > 0 && (
-        <section className={`mx-auto w-[90%] max-w-6xl ${featuredPast.length > 0 ? "mb-16" : "mb-20"}`}>
-          <div className="eyebrow">What&apos;s next</div>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="section-title">Upcoming Events</h2>
-            <Link to="/events" className="btn-outline-pill">
-              All Events <ArrowRight size={14} />
-            </Link>
-          </div>
-          <EventGrid events={featuredUpcoming} />
-        </section>
+          {home.companies.length > 0 && (
+            <section className="mb-20">
+              <div className="mx-auto mb-6 w-[90%] max-w-6xl">
+                <h2 className="section-title">Featured Sponsors &amp; Partners</h2>
+              </div>
+              {home.featuredCompanies.length > 0 && (
+                <div className="mx-auto mb-16 w-[90%]">
+                  <FeaturedLogos companies={home.featuredCompanies} />
+                </div>
+              )}
+              <MovingLogos companies={home.companies} />
+            </section>
+          )}
+
+          {home.moments.length + home.videos.length > 0 && (
+            <section className={section}>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <h2 className="section-title">Community Moments</h2>
+                <Link to="/moments" className="btn-outline-pill">
+                  Show more photos <ArrowRight size={14} />
+                </Link>
+              </div>
+              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {home.moments.map((photo, i) => (
+                  <li key={photo.imageUrl}>
+                    <button type="button" onClick={() => setOpenMoment(i)} className="group block w-full text-left">
+                      <img
+                        src={photo.imageUrl}
+                        alt={photo.title ? "" : "Event photo"}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full rounded-2xl bg-[var(--panel)] object-cover"
+                      />
+                      {photo.title && (
+                        <span className="mt-3 block font-semibold text-white transition group-hover:text-[var(--cyan)]">
+                          {photo.title}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {home.videos.length > 0 && (
+                <div className="mt-10">
+                  <VideoGrid videos={home.videos} />
+                </div>
+              )}
+            </section>
+          )}
+        </>
       )}
 
-      {featuredPast.length > 0 && (
-        <section className="mx-auto mb-20 w-[90%] max-w-6xl">
-          <div className="eyebrow">Recap</div>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="section-title">Past Events</h2>
-            <Link to="/events" className="btn-outline-pill">
-              All Events <ArrowRight size={14} />
+      <section className={section}>
+        <h2 className="section-title mb-6">What we host</h2>
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+          {EVENT_KINDS.map((kind) => (
+            <li key={kind.value} className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-4 sm:p-5">
+              <h3 className="font-semibold text-white">{kind.label}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{kind.about}</p>
+            </li>
+          ))}
+          <li>
+            <Link
+              to="/get-involved"
+              className="flex h-full flex-col rounded-2xl border border-[var(--cyan)] bg-[rgba(9,247,223,0.08)] p-4 sm:p-5 transition hover:bg-[rgba(9,247,223,0.16)]"
+            >
+              <h3 className="font-semibold text-white">Get involved</h3>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-[var(--cyan)]">
+                Find out more <ArrowRight size={14} />
+              </p>
             </Link>
-          </div>
-          <EventGrid events={featuredPast} />
-        </section>
+          </li>
+        </ul>
+      </section>
+
+      {[
+        { title: "Upcoming Events", list: upcoming },
+        { title: "Featured Events", list: featured },
+      ].map(
+        ({ title, list }) =>
+          list.length > 0 && (
+            <section key={title} className={section}>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <h2 className="section-title">{title}</h2>
+                <Link to="/events" className="btn-outline-pill">
+                  All Events <ArrowRight size={14} />
+                </Link>
+              </div>
+              <EventGrid events={list} />
+            </section>
+          )
+      )}
+
+      {home && openMoment !== null && (
+        <Lightbox photos={home.moments} start={openMoment} onClose={() => setOpenMoment(null)} />
       )}
     </>
   );

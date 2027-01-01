@@ -88,7 +88,7 @@ export default function EventsPage() {
       <div className="eyebrow">Community calendar</div>
       <h1 className="section-title">Events</h1>
       <p className="section-subtitle">
-        Hackathons, pitch competitions, workshops, mixers, and more.
+        Hackathons, pitch events, workshops, mixers, and more.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-3">

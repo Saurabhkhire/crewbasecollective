@@ -8,6 +8,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/events", label: "Events" },
   { href: "/sponsors", label: "Sponsors & Partners" },
+  { href: "/moments", label: "Community Moments" },
   { href: "/people", label: "Community" },
   { href: "/get-involved", label: "Get Involved" },
 ];
@@ -25,13 +26,13 @@ export function Navbar() {
             <span className="block text-[22px] font-extrabold tracking-[0.8px] text-white">
               CREW BASE
             </span>
-            <span className="mt-1.5 block text-center text-[11px] font-semibold tracking-[5px] text-[var(--cyan)]">
+            <span className="mt-1.5 block text-center text-[11px] font-semibold tracking-[5px] text-white">
               COLLECTIVE
             </span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-9 lg:flex">
+        <div className="hidden items-center gap-7 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -49,7 +50,7 @@ export function Navbar() {
         </div>
 
         <button
-          className="rounded-lg p-2 text-[#d8e1e8] hover:text-[var(--cyan)] lg:hidden"
+          className="rounded-lg p-2 text-[#d8e1e8] hover:text-[var(--cyan)] xl:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -58,7 +59,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-white/5 bg-[rgba(2,7,13,0.95)] px-[5%] py-4 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-white/5 bg-[rgba(2,7,13,0.95)] px-[5%] py-4 backdrop-blur-xl xl:hidden">
           {navLinks.map((link) => (
             <Link
               key={link.href}

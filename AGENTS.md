@@ -9,7 +9,7 @@
 
 ## 1. What this project is (one paragraph)
 
-Crewbase Collective is a community that runs hackathons, pitch competitions, workshops and mixers.
+Crewbase Collective is a community that runs hackathons, pitch events, workshops and mixers.
 This repo is its **website** (public, on Vercel) plus a **local-only admin CMS** used to edit events, people and sponsor companies.
 Content is **plain JSON files in `data/`** committed to git — there is **no content database**.
 Supabase only stores newsletter email addresses. Request forms just send an email.
@@ -100,12 +100,12 @@ The old "AI Multiplayer Hackathon" site, packed into one file at the repo root. 
 
 1. **Admin UI code lives in `client/`, not `cms/`.** `cms/src/App.tsx` only routes to `client/src/pages/admin/*` via the `@` alias (`cms/vite.config.ts`). Edit admin screens in `client/src/pages/admin/`.
 2. **Vercel's Root Directory is `client/`** (verified 2026-11-08: `/api/index` 404s, `client/api/health.ts` answers, root `vercel.json` rewrites are ignored). So production uses `client/api/*` and `client/public/*` (no `client/vercel.json`; adding one made the deploy fail with STATIC_BUILD_NO_OUT_DIR); the root `vercel.json`, `api/` and `npm run build` only matter if the Root Directory is switched to `.`. Locally `server/src/routes/forms.ts` serves the forms API. Two copies of the forms API exist, so if you change form fields, update both.
-3. **Request form types** and their fields must match in three places: `client/src/lib/work-with-us.ts` (card text + form fields), `server/src/routes/forms.ts`, `client/api/requests.ts`. Types: `cohost`, `managed_event`, `event_support`, `community_partner`, `sponsorship`, `partnership`, `host`, `ambassador`, `volunteer`, `member`, `judging_speaking`, `contact_us`.
+3. **Request form types** and their fields (also the event types in `client/src/lib/event-kinds.ts`) must match in three places: `client/src/lib/work-with-us.ts` (card text + form fields), `server/src/routes/forms.ts`, `client/api/requests.ts`. Types: `cohost`, `managed_event`, `event_support`, `community_partner`, `sponsorship`, `partnership`, `host`, `ambassador`, `volunteer`, `member`, `judging_speaking`, `contact_us`.
 4. **Event slugs have a random suffix** (`slugify()` appends a base-36 timestamp, e.g. `universal-hackathon-mvebl5cy`). Image folders use the **name without suffix** (`events/universal-hackathon/`). Renaming an event changes its slug; saving it under the same name does not → public JSON filename changes.
 5. **`data/settings.json` is committed** and holds SMTP settings. Never put real SMTP passwords there if the repo is shared — use `server/.env` instead (env fills empty fields).
 6. **Event saves are immediate.** Every CMS action writes the file and rebuilds public JSON. There is no draft/undo — git is the undo button.
 7. **Competition-only features**: tracks, prizes, judges, judge/speaker invite & certificate emails only apply when `isCompetitionEvent(type)` (`hackathon` or `pitch_competition`).
-8. **Deleting a person or company doesn't cascade.** `deletePerson` / `deleteCompany` only edit `people.json` / `companies.json`; events keep the dangling IDs, and the public build may show them as **"Unknown"** (e.g. judges). Remove the person from events first, or clean up event rows afterwards.
+8. **Deleting a company also removes it from every event.** Deleting a person does not: `deletePerson` only edits `people.json`, and events keep the ID. The public build hides deleted people.
 9. **Public output shows only `confirmed` assignments** (`isConfirmed()`); `maybe` / `no_response` stay CMS-only.
 10. **Sponsor package slugs never change** after creation (unlike event slugs), so deck links already sent to sponsors keep working. Everything in a published package is public, including the prize / operation cost split. A package whose event was deleted is left out of the public JSON.
 11. **Company hosts are partners** with `partnerType: "host"`; the "Hosts" and "Partners" tabs split the same `partners` array. `record.hosts` are people ("Hosted by"). Hosts are not listed on `/sponsors`.

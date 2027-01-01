@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { IMAGES_DIR } from "./data/repository.js";
+import { IMAGES_DIR, PUBLIC_IMAGES_DIR } from "./data/repository.js";
 
 const IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif"]);
 
@@ -256,12 +256,13 @@ export function removeSameStemFiles(relativeDir: string, stem: string) {
   }
 }
 
-/** Delete a file under data/images from its public /images/... URL. */
+/** Delete a photo or video under data/images, and its public copy, from its /images/... URL. */
 export function deleteImageByUrl(publicUrl: string | null | undefined): boolean {
   if (!publicUrl || !publicUrl.startsWith("/images/")) return false;
   const rel = publicUrl.slice("/images/".length);
   const abs = path.join(IMAGES_DIR, rel);
   if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) return false;
   fs.unlinkSync(abs);
+  fs.rmSync(path.join(PUBLIC_IMAGES_DIR, rel), { force: true });
   return true;
 }

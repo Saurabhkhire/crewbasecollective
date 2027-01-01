@@ -87,16 +87,6 @@
       "representatives": []
     },
     {
-      "id": "1ac5e955-7776-4920-9be4-302eb85bb788",
-      "partnerType": "host",
-      "customType": null,
-      "companyName": null,
-      "companyWebsite": null,
-      "companyLogo": null,
-      "companyDescription": null,
-      "representatives": []
-    },
-    {
       "id": "1408dfe1-0ef1-4b7d-a7ab-c0b541808a6b",
       "partnerType": "host",
       "customType": null,
@@ -322,5 +312,6 @@
       "sortOrder": 8
     }
   ],
+  "videos": [],
   "sponsorPackages": []
 }

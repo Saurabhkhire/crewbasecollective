@@ -39,7 +39,7 @@ export default function SponsorPackagesPage() {
           <p className="eyebrow">Sponsorship deck</p>
           <h1 className="section-title">Sponsor Crewbase Collective</h1>
           <p className="max-w-2xl text-[var(--muted)]">
-            Help bring Bay Area builders and founders together at hackathons, pitch competitions,
+            Help bring Bay Area builders and founders together at hackathons, pitch events,
             workshops, and meetups.
           </p>
           <p className="max-w-2xl text-[var(--muted)]">

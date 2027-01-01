@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { Modal } from "./Modal";
 import { EventMultiSelect } from "./EventMultiSelect";
 import { loadData } from "@/lib/api";
+import { EVENT_KINDS } from "@/lib/event-kinds";
 import {
   COHOST_SPLIT,
   COHOST_TASKS,
@@ -55,6 +57,33 @@ function OptionCard({ option, onOpen }: { option: WorkOption; onOpen: () => void
         {option.button}
       </button>
     </article>
+  );
+}
+
+/** Rounded boxes to pick any number of event types. */
+function KindPicker({ label, value, onChange }: { label: string; value: string[]; onChange: (value: string[]) => void }) {
+  return (
+    <fieldset>
+      <legend className="label">{label}</legend>
+      <div className="relative mt-1 flex flex-wrap gap-2">
+        {EVENT_KINDS.map((kind) => (
+          <label
+            key={kind.value}
+            className="cursor-pointer rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[#d8e1e8] transition focus-within:ring-2 focus-within:ring-[var(--cyan)] hover:border-[var(--cyan)] has-[:checked]:border-[var(--cyan)] has-[:checked]:bg-[rgba(9,247,223,0.14)] has-[:checked]:text-white"
+          >
+            <input
+              type="checkbox"
+              className="sr-only"
+              checked={value.includes(kind.value)}
+              onChange={(e) =>
+                onChange(e.target.checked ? [...value, kind.value] : value.filter((v) => v !== kind.value))
+              }
+            />
+            {kind.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -116,6 +145,8 @@ function SplitField({ value, onChange }: { value: Split; onChange: (value: Split
 
 export function RequestForms() {
   const [active, setActive] = useState<ActiveForm | null>(null);
+  /** Picked above the cards; every form starts with them. */
+  const [kinds, setKinds] = useState<string[]>([]);
   const [values, setValues] = useState<Values>({});
   const [split, setSplit] = useState<Split>(emptySplit);
   const [loading, setLoading] = useState(false);
@@ -140,7 +171,7 @@ export function RequestForms() {
   const show = (form: ActiveForm | null) => {
     session.current += 1;
     setActive(form);
-    setValues({});
+    setValues({ eventTypes: kinds });
     setSplit(emptySplit);
     setError("");
     setSuccess(false);
@@ -164,6 +195,7 @@ export function RequestForms() {
       name: textOf("name"),
       email: textOf("email"),
       linkedin: textOf("linkedin"),
+      eventTypes: listOf("eventTypes"),
     };
     for (const field of active.fields.filter(isShown)) {
       if (field.kind === "split") body[field.key] = splitToList(split);
@@ -291,29 +323,17 @@ export function RequestForms() {
 
   return (
     <>
-      <nav aria-label="Ways to work with us" className="flex flex-wrap gap-3">
-        {WORK_GROUPS.map((group) => (
-          <a
-            key={group.id}
-            href={`#${group.id}`}
-            className="rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[#d8e1e8] transition hover:border-[var(--cyan)] hover:text-white"
-          >
-            {group.title}
-          </a>
-        ))}
-        <button
-          type="button"
-          onClick={() => show(CONTACT_FORM)}
-          className="px-2 py-2 text-sm text-[var(--cyan)] hover:underline"
-        >
-          Not sure? Ask us
-        </button>
-      </nav>
+      <KindPicker label="Pick the events you like. We'll add them to your form." value={kinds} onChange={setKinds} />
 
       {WORK_GROUPS.map((group) => (
         <section key={group.id} id={group.id} className="scroll-mt-28 pt-12">
           <h3 className="text-2xl font-bold text-white">{group.title}</h3>
           <p className="mt-1.5 text-sm text-[var(--muted)]">{group.blurb}</p>
+          {group.id === "sponsors-and-partners" && (
+            <Link to="/packages" className="btn-primary mt-5">
+              See sponsor packages <ArrowRight size={16} />
+            </Link>
+          )}
           <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {group.options.map((option) => (
               <OptionCard key={option.type} option={option} onOpen={() => show(option)} />
@@ -381,6 +401,12 @@ export function RequestForms() {
                 onChange={(e) => setValue("linkedin", e.target.value)}
               />
             </label>
+
+            <KindPicker
+              label="Which types of events? Pick any"
+              value={listOf("eventTypes")}
+              onChange={(next) => setValue("eventTypes", next)}
+            />
 
             {active?.fields.filter(isShown).map(renderField)}
 

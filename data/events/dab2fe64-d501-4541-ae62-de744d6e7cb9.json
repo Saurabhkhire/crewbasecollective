@@ -72,15 +72,6 @@
   ],
   "sponsors": [
     {
-      "id": "63f803e9-ff48-4ecb-812f-e33b5d61b97e",
-      "companyId": "6e280056-35a5-4b33-a5bf-c97f03678bfc",
-      "status": "confirmed",
-      "representatives": [],
-      "resources": [],
-      "personId": null,
-      "sortOrder": 0
-    },
-    {
       "id": "1aa0e2fe-7a2b-48c6-bd41-c96a6473f2e5",
       "companyId": "aeeb497e-4490-41cc-a99b-fabafb9de69d",
       "status": "confirmed",
@@ -88,15 +79,6 @@
       "resources": [],
       "personId": null,
       "sortOrder": 1
-    },
-    {
-      "id": "4282038e-ebb1-41b7-96cb-304d9ab91a84",
-      "companyId": "3bdf17a7-e408-400e-a4d1-9d6c5a13e1f8",
-      "status": "confirmed",
-      "representatives": [],
-      "resources": [],
-      "personId": null,
-      "sortOrder": 2
     },
     {
       "id": "63388b57-7fd5-4a22-bd58-7f3f007c759b",
@@ -151,38 +133,9 @@
       "resources": [],
       "personId": null,
       "sortOrder": 8
-    },
-    {
-      "id": "1f7653f8-7ab0-45cc-904b-bf43557f0886",
-      "companyId": "6a78e5ab-3138-47f6-a09d-fc83d9e51933",
-      "status": "confirmed",
-      "representatives": [],
-      "resources": [],
-      "personId": null,
-      "sortOrder": 9
     }
   ],
   "partners": [
-    {
-      "id": "cba1af44-793b-4832-a7a2-b02750942f0f",
-      "companyId": "b4182af7-92eb-40b3-a715-120af244f0ca",
-      "status": "confirmed",
-      "representatives": [],
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "sortOrder": 0
-    },
-    {
-      "id": "1c8858f3-59cb-414d-b9d9-c85fc6f35104",
-      "companyId": "fdae27e1-f243-4ff0-b99f-a1f571a4dbb0",
-      "status": "confirmed",
-      "representatives": [],
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "sortOrder": 1
-    },
     {
       "id": "35585c1b-b4a0-4e5c-ae89-b04cf53b1fd7",
       "companyId": "c21a867a-3e2b-4d9a-ac59-a02556519c2e",
@@ -232,16 +185,6 @@
       "partnerType": "host",
       "customType": null,
       "sortOrder": 6
-    },
-    {
-      "id": "5577ee0e-1f6a-466b-89da-2e94faaac153",
-      "companyId": "bd12c448-d184-4b26-aa3e-9d42dcdc754d",
-      "status": "confirmed",
-      "representatives": [],
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "sortOrder": 7
     }
   ],
   "prizes": [

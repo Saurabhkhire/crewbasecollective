@@ -99,15 +99,6 @@
       "representatives": []
     },
     {
-      "id": "fbd41653-f34b-424d-ad90-34d629194f45",
-      "companyId": "ea91f80e-9771-4184-8fac-7ef563a23b1c",
-      "personId": null,
-      "status": "confirmed",
-      "sortOrder": 2,
-      "resources": [],
-      "representatives": []
-    },
-    {
       "id": "9195af91-43c1-414f-83bb-96b1d027ded5",
       "companyId": "d23c3043-0393-4395-8740-5531f3e4e190",
       "personId": null,
@@ -135,16 +126,6 @@
       "customType": null,
       "status": "confirmed",
       "sortOrder": 0,
-      "representatives": []
-    },
-    {
-      "id": "f795610d-ad10-4259-845e-62075a0b1d6c",
-      "companyId": "9dc1b8a9-6d85-422a-b3cc-adeff42e5646",
-      "customName": null,
-      "partnerType": "host",
-      "customType": null,
-      "status": "confirmed",
-      "sortOrder": 1,
       "representatives": []
     }
   ],

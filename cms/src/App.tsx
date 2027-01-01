@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import AdminLayout from "@/pages/admin/Layout";
+import AdminHome from "@/pages/admin/Home";
 import AdminCompanies from "@/pages/admin/Companies";
 import AdminPeople from "@/pages/admin/People";
 import AdminEvents from "@/pages/admin/Events";
@@ -14,6 +15,7 @@ export default function App() {
       <Route path="/admin/login" element={<Navigate to="/admin/events" replace />} />
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Navigate to="/admin/events" replace />} />
+        <Route path="home" element={<AdminHome />} />
         <Route path="companies" element={<AdminCompanies />} />
         <Route path="people" element={<AdminPeople />} />
         <Route path="events" element={<AdminEvents />} />

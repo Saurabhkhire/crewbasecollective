@@ -187,7 +187,7 @@ export function SendEmailModal({
     if (selectedMeta?.needsEvent && !eventId) {
       setError(
         kindNeedsCompetition
-          ? "Select a hackathon or pitch competition"
+          ? "Select a hackathon or pitch event"
           : "Select an event"
       );
       return;
@@ -262,14 +262,14 @@ export function SendEmailModal({
                 {opt.label}
                 {JUDGE_SPEAKER_KINDS.has(opt.value) && !fixedEventId && (
                   <span className="mt-1 block text-xs text-zinc-500">
-                    Hackathons & pitch competitions only
+                    Hackathons & pitch events only
                   </span>
                 )}
               </button>
             ))}
             {fixedEventId && !allowJudgeSpeaker && (
               <p className="text-xs text-zinc-500">
-                Judge and speaker emails are only available for hackathons and pitch competitions.
+                Judge and speaker emails are only available for hackathons and pitch events.
               </p>
             )}
           </div>
