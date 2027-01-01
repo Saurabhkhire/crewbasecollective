@@ -29,6 +29,7 @@ function spaFallbacks(): Plugin {
         "sponsors",
         "people",
         "get-involved",
+        "moments",
         "join",
         "packages",
         "pitch-deck-create",
